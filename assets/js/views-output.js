@@ -30,8 +30,7 @@
   ];
 
   window.Views.speaking = function (root) {
-    let filterLv = 'ALL';
-    let activeId = SPEAK_SET[0].id;
+    const st = U.viewState('speaking', { filterLv: 'ALL', activeId: SPEAK_SET[0].id });
     let recorder = null, recording = false, recordedUrl = null, recTimer = null, recSec = 0;
     let recTimerEl = null;
 
@@ -43,11 +42,12 @@
       if (recTimer) { clearInterval(recTimer); recTimer = null; }
       if (clean) recordedUrl = null;
     }
+    App._cleanup = () => stopRec(true);
 
     function draw() {
-      const list = SPEAK_SET.filter(s => filterLv === 'ALL' || U.matchTier(s.lv, filterLv === '1' ? 'L1' : filterLv === '2' ? 'L2' : filterLv === '3' ? 'L3' : 'L4'));
-      if (!list.find(s => s.id === activeId)) activeId = list[0]?.id;
-      const item = SPEAK_SET.find(s => s.id === activeId) || SPEAK_SET[0];
+      const list = SPEAK_SET.filter(s => st.filterLv === 'ALL' || U.matchTier(s.lv, st.filterLv === '1' ? 'L1' : st.filterLv === '2' ? 'L2' : st.filterLv === '3' ? 'L3' : 'L4'));
+      if (!list.find(s => s.id === st.activeId)) st.activeId = list[0]?.id;
+      const item = SPEAK_SET.find(s => s.id === st.activeId) || SPEAK_SET[0];
       const p = App.state.progress;
       const spDone = new Set(p.speakingDone || []);
       const isDone = spDone.has(item.id);
@@ -55,7 +55,7 @@
       root.innerHTML = `
         ${pageBar('跟读练习', 'Sprechen & Schattenlesen', `
           <div class="seg" role="group">
-            ${[['ALL', '全部'], ['1', 'L1'], ['2', 'L2'], ['3', 'L3'], ['4', 'L4']].map(([v, l]) => `<button type="button" class="seg-btn ${filterLv === v ? 'active' : ''}" data-lv="${v}">${l}</button>`).join('')}
+            ${[['ALL', '全部'], ['1', 'L1'], ['2', 'L2'], ['3', 'L3'], ['4', 'L4']].map(([v, l]) => `<button type="button" class="seg-btn ${st.filterLv === v ? 'active' : ''}" data-lv="${v}">${l}</button>`).join('')}
           </div>
         `)}
         <div class="ls-layout">
@@ -97,10 +97,10 @@
         </div>
       `;
 
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { filterLv = b.dataset.lv; draw(); }));
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; draw(); }));
       root.querySelectorAll('[data-sid]').forEach(b => b.addEventListener('click', () => {
         stopRec(true);
-        activeId = b.dataset.sid;
+        st.activeId = b.dataset.sid;
         draw();
       }));
       root.querySelector('#spPlay')?.addEventListener('click', e => {
@@ -220,16 +220,13 @@
       { title: 'B2 · 数字化生活', prompt: 'Schreibe einen Aufsatz zum Thema „Digitalisierung im Alltag – Chance oder Risiko?“ (约 120–160 词).', minWords: 120 },
       { title: 'C1 · 教育与市场', prompt: 'Sollten Universitäten Bildung stärker an wirtschaftlicher Verwertbarkeit ausrichten? (约 180–250 词)', minWords: 180 }
     ];
-    let idx = 0, text = localStorage.getItem('sk_writing_draft') || '';
-    let filterLv = 'ALL';
-    let activeSp = SPEAK_SET[0].id;
+    let text = localStorage.getItem('sk_writing_draft') || '';
+    const st = U.viewState('writing', { idx: 0, speaking: false, activeSp: SPEAK_SET[0].id, report: null, filterLv: 'ALL' });
     let recorder = null, recording = false, recordedUrl = null, recTimer = null, recSec = 0;
-    let report = null;
-    let speaking = false; // view mode toggle
 
     function draw() {
-      if (speaking) return drawSpeaking();
-      const s = samples[idx];
+      if (st.speaking) return drawSpeaking();
+      const s = samples[st.idx] || samples[0];
       const d = diagnoseWriting(text, s.minWords);
       const history = App.state.progress.writingLog || [];
       root.innerHTML = `
@@ -243,7 +240,7 @@
           <section class="panel write-main">
             <div class="filters" style="margin-bottom:14px">
               <div class="seg" role="group">
-                ${samples.map((x, i) => `<button type="button" class="seg-btn ${i === idx ? 'active' : ''}" data-sample="${i}">${esc(x.title.split(' · ')[0])}</button>`).join('')}
+                ${samples.map((x, i) => `<button type="button" class="seg-btn ${i === st.idx ? 'active' : ''}" data-sample="${i}">${esc(x.title.split(' · ')[0])}</button>`).join('')}
               </div>
               <span style="margin-left:auto;font-size:0.9rem;color:var(--text-2)"><strong>${esc(s.title)}</strong></span>
             </div>
@@ -254,15 +251,15 @@
               <button type="button" class="btn" id="wrClear">清空</button>
               <span class="meta-text" style="margin-left:auto;font-size:0.88rem">${d.wc} 词 · 目标 ≥ ${s.minWords} 词</span>
             </div>
-            ${report ? `<div class="type-result" style="margin-top:12px;background:${report.score >= 80 ? 'var(--ok-soft)' : 'var(--warn-soft)'};border-color:${report.score >= 80 ? 'color-mix(in srgb,var(--ok) 40%,transparent)' : 'color-mix(in srgb,var(--warn) 40%,transparent)'}">
-              <h4 style="color:${report.score >= 80 ? 'var(--ok)' : 'var(--warn)'}">诊断得分 ${report.score} / 100</h4>
+            ${st.report ? `<div class="type-result" style="margin-top:12px;background:${st.report.score >= 80 ? 'var(--ok-soft)' : 'var(--warn-soft)'};border-color:${st.report.score >= 80 ? 'color-mix(in srgb,var(--ok) 40%,transparent)' : 'color-mix(in srgb,var(--warn) 40%,transparent)'}">
+              <h4 style="color:${st.report.score >= 80 ? 'var(--ok)' : 'var(--warn)'}">诊断得分 ${st.report.score} / 100</h4>
               <div class="res-grid">
-                <div class="res-cell"><div class="res-v">${report.wc}</div><div class="res-k">词数</div></div>
-                <div class="res-cell"><div class="res-v">${report.sc}</div><div class="res-k">句子数</div></div>
-                <div class="res-cell"><div class="res-v">${report.avgLen}</div><div class="res-k">平均句长</div></div>
+                <div class="res-cell"><div class="res-v">${st.report.wc}</div><div class="res-k">词数</div></div>
+                <div class="res-cell"><div class="res-v">${st.report.sc}</div><div class="res-k">句子数</div></div>
+                <div class="res-cell"><div class="res-v">${st.report.avgLen}</div><div class="res-k">平均句长</div></div>
               </div>
-              ${report.good.length ? `<div style="font-size:0.82rem;color:var(--ok);margin-top:6px">✓ ${report.good.join(' · ')}</div>` : ''}
-              ${report.issues.length ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:0.83rem;color:var(--text);line-height:1.7">${report.issues.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div style="font-size:0.83rem;color:var(--ok);margin-top:6px">未发现明显格式或规范问题</div>'}
+              ${st.report.good.length ? `<div style="font-size:0.82rem;color:var(--ok);margin-top:6px">✓ ${st.report.good.join(' · ')}</div>` : ''}
+              ${st.report.issues.length ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:0.83rem;color:var(--text);line-height:1.7">${st.report.issues.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div style="font-size:0.83rem;color:var(--ok);margin-top:6px">未发现明显格式或规范问题</div>'}
             </div>` : ''}
           </section>
 
@@ -276,18 +273,18 @@
         </div>
       `;
 
-      root.querySelector('#toggleSpeak')?.addEventListener('click', () => { window.AudioEngine.stopCurrent(); speaking = true; draw(); });
-      root.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', () => { idx = parseInt(b.dataset.sample, 10); report = null; draw(); }));
+      root.querySelector('#toggleSpeak')?.addEventListener('click', () => { window.AudioEngine.stopCurrent(); st.speaking = true; draw(); });
+      root.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', () => { st.idx = parseInt(b.dataset.sample, 10); st.report = null; draw(); }));
       const ta = root.querySelector('#wrText');
       ta?.addEventListener('input', () => { text = ta.value; localStorage.setItem('sk_writing_draft', text); });
-      root.querySelector('#wrClear')?.addEventListener('click', () => { text = ''; report = null; localStorage.removeItem('sk_writing_draft'); draw(); });
+      root.querySelector('#wrClear')?.addEventListener('click', () => { text = ''; st.report = null; localStorage.removeItem('sk_writing_draft'); draw(); });
       root.querySelector('#wrCheck')?.addEventListener('click', () => {
-        report = diagnoseWriting(text, s.minWords);
+        st.report = diagnoseWriting(text, s.minWords);
         const p = App.state.progress;
         p.writingLog = p.writingLog || [];
-        p.writingLog.unshift({ t: Date.now(), title: s.title, score: report.score, wc: report.wc });
+        p.writingLog.unshift({ t: Date.now(), title: s.title, score: st.report.score, wc: st.report.wc });
         p.writingLog = p.writingLog.slice(0, 20);
-        App.recordActivity('typing', { id: 'writing', title: `写作诊断 ${report.score} 分` });
+        App.recordActivity('typing', { id: 'writing', title: `写作诊断 ${st.report.score} 分` });
         App.saveState();
         draw();
       });
@@ -299,9 +296,10 @@
       if (recTimer) { clearInterval(recTimer); recTimer = null; }
       if (clean) recordedUrl = null;
     }
+    App._cleanup = () => stopRec(true);
 
     function drawSpeaking() {
-      const item = SPEAK_SET.find(s => s.id === activeSp) || SPEAK_SET[0];
+      const item = SPEAK_SET.find(s => s.id === st.activeSp) || SPEAK_SET[0];
       root.innerHTML = `
         ${pageBar('写作与跟读', 'Schreiben & Sprechen', `
           <div class="seg" role="group">
@@ -342,8 +340,8 @@
           </article>
         </div>
       `;
-      root.querySelector('#toggleWrite')?.addEventListener('click', () => { window.AudioEngine.stopCurrent(); speaking = false; draw(); });
-      root.querySelectorAll('[data-sid]').forEach(b => b.addEventListener('click', () => { window.AudioEngine.stopCurrent(); stopRec(true); activeSp = b.dataset.sid; draw(); }));
+      root.querySelector('#toggleWrite')?.addEventListener('click', () => { window.AudioEngine.stopCurrent(); st.speaking = false; draw(); });
+      root.querySelectorAll('[data-sid]').forEach(b => b.addEventListener('click', () => { window.AudioEngine.stopCurrent(); stopRec(true); st.activeSp = b.dataset.sid; draw(); }));
       root.querySelector('#spPlay')?.addEventListener('click', e => {
         const btn = e.currentTarget;
         window.AudioEngine.playLocal(item.audio, btn).then(ok => {
@@ -506,35 +504,43 @@
     window.SRS.syncReviewToSrs();
     const vocabAll = window.DATA_VOCAB || [];
     const byId = new Map(vocabAll.map(v => [v.id, v]));
-    let queue = [];
-    let idx = 0;
-    let flipped = false;
-    let sessionDone = 0;
+    const st = U.viewState('srs', { queue: [], idx: 0, flipped: false, sessionDone: 0 });
 
     function buildQueue() {
       const due = window.SRS.getDue(30);
       const fresh = window.SRS.getNew(10);
-      queue = [...due, ...fresh].filter(id => byId.has(id));
-      idx = 0;
-      flipped = false;
+      st.queue = [...due, ...fresh].filter(id => byId.has(id));
+      st.idx = 0;
+      st.flipped = false;
+    }
+
+    // reuse the ongoing session if it is still valid
+    st.queue = (st.queue || []).filter(id => byId.has(id));
+    if (!st.queue.length || st.idx >= st.queue.length) {
+      if (!st.queue.length || st.sessionDone > 0) {
+        // keep completed state visible only when the last session just finished; otherwise rebuild
+        if (st.idx >= st.queue.length && st.sessionDone > 0 && st.queue.length) { /* show completed screen */ }
+        else buildQueue();
+      }
     }
 
     function draw() {
+      const queue = st.queue, idx = st.idx, flipped = st.flipped, sessionDone = st.sessionDone;
       if (!queue.length || idx >= queue.length) {
-        const st = window.SRS.stats();
+        const stats = window.SRS.stats();
         root.innerHTML = `
           ${pageBar('间隔复习', 'Spaced Repetition', `
             <button type="button" class="btn btn-sm" id="srsRefresh">${icon('rotate', 14)} 刷新队列</button>
           `)}
           <div class="panel panel-pad" style="text-align:center;padding:34px 18px">
             <div class="tp-main" style="margin-bottom:6px">${sessionDone ? '本轮复习完成' : '当前没有到期卡片'}</div>
-            <div class="tp-sub">今日已复习 ${st.todayReviewed} 张 · 待到期 ${st.due} 张 · 待学新卡 ${st.new} 张</div>
+            <div class="tp-sub">今日已复习 ${stats.todayReviewed} 张 · 待到期 ${stats.due} 张 · 待学新卡 ${stats.new} 张</div>
             <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
               <button type="button" class="btn btn-primary btn-sm" id="srsGoVocab">${icon('vocab', 14)} 去词汇本选词</button>
               <button type="button" class="btn btn-sm" id="srsGoReport">${icon('target', 14)} 查看学习报告</button>
             </div>
           </div>`;
-        root.querySelector('#srsRefresh').addEventListener('click', () => { buildQueue(); draw(); });
+        root.querySelector('#srsRefresh').addEventListener('click', () => { st.sessionDone = 0; buildQueue(); draw(); });
         root.querySelector('#srsGoVocab')?.addEventListener('click', () => App.navigate('vocab'));
         root.querySelector('#srsGoReport')?.addEventListener('click', () => App.navigate('report'));
         return;
@@ -543,11 +549,11 @@
       const id = queue[idx];
       const v = byId.get(id);
       const c = window.SRS.get(id);
-      const st = window.SRS.stats();
+      const stats = window.SRS.stats();
 
       root.innerHTML = `
         ${pageBar('间隔复习', 'Spaced Repetition', `
-          <span class="meta-text">队列 ${idx + 1} / ${queue.length} · 今日已复习 ${st.todayReviewed}</span>
+          <span class="meta-text">队列 ${idx + 1} / ${queue.length} · 今日已复习 ${stats.todayReviewed}</span>
           <button type="button" class="btn btn-sm" id="srsRefresh">${icon('rotate', 14)} 刷新</button>
         `)}
         <div class="srs-box">
@@ -574,9 +580,9 @@
         </div>
       `;
 
-      root.querySelector('#srsRefresh').addEventListener('click', () => { buildQueue(); draw(); });
-      root.querySelector('#srsCard').addEventListener('click', () => { flipped = !flipped; draw(); });
-      root.querySelector('#srsFlip').addEventListener('click', () => { flipped = !flipped; draw(); });
+      root.querySelector('#srsRefresh').addEventListener('click', () => { st.sessionDone = 0; buildQueue(); draw(); });
+      root.querySelector('#srsCard').addEventListener('click', () => { st.flipped = !st.flipped; draw(); });
+      root.querySelector('#srsFlip').addEventListener('click', () => { st.flipped = !st.flipped; draw(); });
       root.querySelector('#srsPlay').addEventListener('click', e => {
         const btn = e.currentTarget;
         const realMap = window.VOCAB_REAL_AUDIO || {};
@@ -589,14 +595,13 @@
       root.querySelectorAll('.srs-grade').forEach(b => b.addEventListener('click', () => {
         window.SRS.grade(id, parseInt(b.dataset.q, 10));
         App.recordActivity('vocab', { id, title: 'SRS 复习' });
-        sessionDone++;
-        idx++;
-        flipped = false;
+        st.sessionDone++;
+        st.idx++;
+        st.flipped = false;
         draw();
       }));
     }
 
-    buildQueue();
     draw();
   };
 })();

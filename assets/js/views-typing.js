@@ -39,37 +39,67 @@
   window.Views.typing = function (root, params) {
     const vocabAll = window.DATA_VOCAB || [];
     const modes = ['meaning', 'audio', 'cloze', 'sentence', 'dictation', 'review'];
-
-    const state = {
-      mode: modes.includes(params.mode) ? params.mode : 'meaning',
-      tier: params.level ? String(U.tierOf(params.level) || App.state.tier || 1) : String(App.state.tier || 1),
-      roundSize: parseInt(params.roundSize || '10', 10) || 10,
-      sentenceSource: params.sentenceSource || 'builtin',
-      queue: [],
-      index: 0,
-      typed: '',
-      hadError: false,
-      hinted: 0,
-      dictInput: '',
-      dictChecked: false,
-      dictCorrect: null,
-      correctChars: 0,
-      keystrokes: 0,
-      okKeystrokes: 0,
-      combo: 0,
-      maxCombo: 0,
-      startTime: null,
-      endTime: null,
-      finished: false,
-      mistakes: [],
-      umlautWrong: 0,
-      autoNext: true,
-      autoSpeak: localStorage.getItem('sk_autospeak') !== '0',
-      pendingTimer: null,
-      focusWord: params.focusWord || null,
-      customSentence: params.customSentence || null,
-      customZh: params.customZh || '',
-      empty: false
+    const ST = U.viewState('typing', { state: null, lastTier: null });
+    const curTier = String(App.state.tier || 1);
+    const launchKeys = ['mode', 'focusWord', 'customSentence', 'customZh', 'level', 'roundSize', 'sentenceSource'];
+    const hasLaunch = !!(params && launchKeys.some(k => params[k] !== undefined && params[k] !== null && params[k] !== ''));
+    let state;
+    if (!hasLaunch && ST.state && ST.lastTier === curTier) {
+      state = ST.state;
+      if (state.pendingTimer) { clearTimeout(state.pendingTimer); state.pendingTimer = null; }
+    } else {
+      state = {
+        mode: modes.includes(params.mode) ? params.mode : 'meaning',
+        tier: params.level ? String(U.tierOf(params.level) || App.state.tier || 1) : String(App.state.tier || 1),
+        roundSize: parseInt(params.roundSize || '10', 10) || 10,
+        sentenceSource: params.sentenceSource || 'builtin',
+        queue: [],
+        index: 0,
+        typed: '',
+        hadError: false,
+        hinted: 0,
+        dictInput: '',
+        dictChecked: false,
+        dictCorrect: null,
+        correctChars: 0,
+        keystrokes: 0,
+        okKeystrokes: 0,
+        combo: 0,
+        maxCombo: 0,
+        startTime: null,
+        endTime: null,
+        finished: false,
+        mistakes: [],
+        umlautWrong: 0,
+        autoNext: true,
+        autoSpeak: localStorage.getItem('sk_autospeak') !== '0',
+        pendingTimer: null,
+        focusWord: params.focusWord || null,
+        customSentence: params.customSentence || null,
+        customZh: params.customZh || '',
+        empty: false
+      };
+      ST.state = state;
+      ST.lastTier = curTier;
+      state._fresh = true;
+    }
+    const freshState = !!state._fresh;
+    delete state._fresh;
+    App._cleanup = () => {
+      if (state.pendingTimer) {
+        clearTimeout(state.pendingTimer);
+        state.pendingTimer = null;
+        // finish the pending advance so returning to the page doesn't leave a locked card
+        if (state.index + 1 >= state.queue.length) {
+          state.finished = true;
+          state.endTime = Date.now();
+          persistRound();
+        } else {
+          state.index++;
+          state.typed = ''; state.hadError = false; state.hinted = 0;
+          state.dictInput = ''; state.dictChecked = false; state.dictCorrect = null;
+        }
+      }
     };
 
     /* -------------------- Pool helpers -------------------- */
@@ -795,7 +825,7 @@
               <button type="button" class="btn btn-sm" id="tpReveal" ${state.dictChecked ? 'disabled' : ''}>看答案</button>
               <button type="button" class="btn btn-ghost btn-sm" id="tpSkip">跳过</button>
             </div>
-            <button type="button" class="btn btn-sm" id="tpNext" disabled>下一题 ${icon('right', 14)}</button>
+            <button type="button" class="btn btn-sm" id="tpNext" ${state.dictChecked ? '' : 'disabled'}>下一题 ${icon('right', 14)}</button>
           </div>
           </div>
         `;
@@ -851,7 +881,7 @@
           <span class="meta-text">已输入 <strong id="tpTyped">${state.typed.length}</strong> / ${item.target.length} 字符${state.hinted ? ` · 已用提示 ${state.hinted} 次` : ''}</span>
           <div style="display:flex;gap:8px">
             <button type="button" class="btn btn-ghost btn-sm" id="tpSkip">跳过</button>
-            <button type="button" class="btn btn-sm" id="tpNext" disabled>下一题 ${icon('right', 14)}</button>
+            <button type="button" class="btn btn-sm" id="tpNext" ${state.typed.length >= item.target.length ? '' : 'disabled'}>下一题 ${icon('right', 14)}</button>
           </div>
         </div>
         </div>
@@ -881,6 +911,11 @@
       `;
     }
 
-    resetRound();
+    if (freshState) {
+      resetRound();
+    } else {
+      if (!state.queue || !state.queue.length) resetRound();
+      else { draw(); }
+    }
   };
 })();

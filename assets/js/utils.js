@@ -122,6 +122,13 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  /* Session-level view state (persists while navigating between pages) */
+  const viewStateStore = {};
+  function viewState(key, defaults) {
+    if (!viewStateStore[key]) viewStateStore[key] = Object.assign({}, defaults || {});
+    return viewStateStore[key];
+  }
+
   window.TIERS = TIERS;
   window.Utils = {
     icon,
@@ -133,6 +140,7 @@
     escapeHtml: escHtml,
     escHtml,
     shuffle,
-    todayStr
+    todayStr,
+    viewState
   };
 })();

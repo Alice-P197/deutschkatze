@@ -245,6 +245,10 @@
 
   function navigate(route, params) {
     if (!ROUTE_META[route]) route = 'home';
+    if (typeof App._cleanup === 'function') {
+      try { App._cleanup(); } catch (e) {}
+      App._cleanup = null;
+    }
     App.state.route = route;
     App.routeParams = params || {};
     if (window.AudioEngine) window.AudioEngine.stopCurrent();

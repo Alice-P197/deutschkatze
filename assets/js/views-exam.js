@@ -12,10 +12,18 @@
      1. EXAM · 等级测评与全真模拟
      ====================================================================== */
   window.Views.exam = function (root) {
-    let tierFilter = String(App.state.tier || 1);
-    let view = 'papers'; // papers | guides
+    const curTier = String(App.state.tier || 1);
+    const ST = U.viewState('exam', { tierFilter: curTier, view: 'papers', lastTier: curTier, session: null });
+    if (ST.lastTier !== curTier) { ST.lastTier = curTier; ST.tierFilter = curTier; }
+
+    function stopSessionTimer(session) {
+      if (session && session.timer) { clearInterval(session.timer); session.timer = null; }
+    }
+    App._cleanup = () => { stopSessionTimer(ST.session); };
 
     function drawHome() {
+      window.AudioEngine && window.AudioEngine.stopCurrent && window.AudioEngine.stopCurrent();
+      const tierFilter = ST.tierFilter, view = ST.view;
       const papers = (window.ExamEngine ? window.ExamEngine.getPapers() : (window.DATA_EXAMS || []));
       const best = App.state.progress.examBest || {};
       const guides = window.DATA_EXAM_GUIDES || [];
@@ -78,40 +86,51 @@
         `}
       `;
 
-      root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; drawHome(); }));
-      root.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => { tierFilter = b.dataset.tf; drawHome(); }));
+      root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { ST.view = b.dataset.view; drawHome(); }));
+      root.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => { ST.tierFilter = b.dataset.tf; drawHome(); }));
       root.querySelectorAll('.ex-start').forEach(b => b.addEventListener('click', () => {
         const p = papers.find(x => x.id === b.dataset.pid);
         if (p) startExam(p);
       }));
       root.querySelector('#exRandom')?.addEventListener('click', () => {
         const lvMap = { '1': 'A2', '2': 'B1', '3': 'B2', '4': 'C1' };
-        const lv = lvMap[tierFilter] || 'A2';
+        const lv = lvMap[ST.tierFilter] || 'A2';
         const paper = window.ExamEngine.buildRandomPaper(lv);
         startExam(paper);
       });
     }
 
     function startExam(paper) {
+      stopSessionTimer(ST.session);
       // Flatten sections into a single ordered question list, each with section meta
       const flat = [];
       (paper.sections || []).forEach(sec => {
         (sec.questions || []).forEach(q => flat.push(Object.assign({}, q, { sectionName: sec.name, sectionId: sec.id })));
       });
+      const session = {
+        paper, flat,
+        answers: new Array(flat.length).fill(null),
+        submitted: false,
+        remaining: paper.timeLimit || 2700,
+        curIdx: 0,
+        writingText: '',
+        showModel: false,
+        filterSection: 'ALL',
+        timer: null
+      };
+      ST.session = session;
+      runSession(session);
+    }
 
-      const answers = new Array(flat.length).fill(null);
-      let submitted = false;
-      let remaining = paper.timeLimit || 2700;
-      let timer = null;
-      let curIdx = 0;
-      let writingText = '';
-      let showModel = false;
-      let filterSection = 'ALL';
-
-      const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
+    function runSession(session) {
+      const { paper, flat } = session;
+      const stopTimer = () => stopSessionTimer(session);
+      if (session.timer) { clearInterval(session.timer); session.timer = null; }
 
       function drawRunner() {
-        if (timer) clearInterval(timer);
+        stopTimer();
+        const answers = session.answers, submitted = session.submitted, curIdx = session.curIdx;
+        const filterSection = session.filterSection, remaining = session.remaining;
         const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
         const ss = String(remaining % 60).padStart(2, '0');
         const answered = answers.filter(a => a !== null).length;
@@ -162,31 +181,35 @@
             ` : ''}
           </div>
 
-          ${paper.writing ? renderWriting(paper.writing, submitted, showModel) : ''}
+          ${paper.writing ? renderWriting(paper.writing, submitted, session.showModel, session.writingText) : ''}
 
           ${submitted ? renderSummary(flat, answers, paper) : ''}
         `;
 
-        root.querySelector('#exBack').addEventListener('click', () => { stopTimer(); window.AudioEngine.stopCurrent(); drawHome(); });
+        root.querySelector('#exBack').addEventListener('click', () => {
+          stopTimer(); window.AudioEngine.stopCurrent();
+          ST.session = null;
+          drawHome();
+        });
         root.querySelector('#exRetry')?.addEventListener('click', () => startExam(paper));
         root.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => {
-          filterSection = b.dataset.sec;
-          if (filterSection !== 'ALL') {
-            const first = flat.findIndex(x => x.sectionId === filterSection);
-            if (first >= 0) curIdx = first;
+          session.filterSection = b.dataset.sec;
+          if (session.filterSection !== 'ALL') {
+            const first = flat.findIndex(x => x.sectionId === session.filterSection);
+            if (first >= 0) session.curIdx = first;
           }
           drawRunner();
         }));
-        root.querySelectorAll('[data-qnav]').forEach(b => b.addEventListener('click', () => { curIdx = parseInt(b.dataset.qnav, 10); drawRunner(); }));
-        root.querySelector('#exPrev')?.addEventListener('click', () => { if (curIdx > 0) { curIdx--; drawRunner(); } });
-        root.querySelector('#exNextQ')?.addEventListener('click', () => { if (curIdx < flat.length - 1) { curIdx++; drawRunner(); } });
+        root.querySelectorAll('[data-qnav]').forEach(b => b.addEventListener('click', () => { session.curIdx = parseInt(b.dataset.qnav, 10); drawRunner(); }));
+        root.querySelector('#exPrev')?.addEventListener('click', () => { if (session.curIdx > 0) { session.curIdx--; drawRunner(); } });
+        root.querySelector('#exNextQ')?.addEventListener('click', () => { if (session.curIdx < flat.length - 1) { session.curIdx++; drawRunner(); } });
 
         // Option buttons
         root.querySelectorAll('.ex-opt').forEach(btn => btn.addEventListener('click', () => {
-          if (submitted) return;
+          if (session.submitted) return;
           const qi = parseInt(btn.dataset.qi, 10);
           const oi = parseInt(btn.dataset.opt, 10);
-          answers[qi] = oi;
+          session.answers[qi] = oi;
           drawRunner();
         }));
         root.querySelectorAll('.ex-audio').forEach(btn => btn.addEventListener('click', () => {
@@ -195,9 +218,9 @@
 
         // Submit
         root.querySelector('#exSubmit')?.addEventListener('click', () => {
-          submitted = true;
+          session.submitted = true;
           stopTimer();
-          grade(flat, answers, paper);
+          grade(flat, session.answers, paper);
           drawRunner();
         });
 
@@ -205,138 +228,140 @@
         const ta = root.querySelector('#exWriting');
         if (ta) {
           ta.addEventListener('input', () => {
-            writingText = ta.value;
+            session.writingText = ta.value;
             const wc = root.querySelector('#exWordCount');
             if (wc) {
-              const words = writingText.trim() ? writingText.trim().split(/\s+/).length : 0;
+              const words = session.writingText.trim() ? session.writingText.trim().split(/\s+/).length : 0;
               wc.textContent = words + ' 词';
               wc.style.color = words >= (paper.writing.minWords || 30) ? 'var(--ok)' : 'var(--text-3)';
             }
           });
         }
-        root.querySelector('#exModelBtn')?.addEventListener('click', () => { showModel = !showModel; drawRunner(); });
+        root.querySelector('#exModelBtn')?.addEventListener('click', () => { session.showModel = !session.showModel; drawRunner(); });
 
-        // Timer
-        timer = setInterval(() => {
-          if (submitted) { stopTimer(); return; }
-          remaining--;
-          if (remaining <= 0) {
-            remaining = 0;
-            submitted = true;
-            stopTimer();
-            grade(flat, answers, paper);
-            drawRunner();
-            return;
-          }
-          const tEl = root.querySelector('.timer');
-          if (tEl) {
-            const m2 = String(Math.floor(remaining / 60)).padStart(2, '0');
-            const s2 = String(remaining % 60).padStart(2, '0');
-            tEl.innerHTML = `${icon('clock', 15)} ${m2}:${s2}`;
-            tEl.classList.toggle('low', remaining < 180);
-          }
-        }, 1000);
-      }
-
-      function renderQuestionCard(q, qi, flat, answers, submitted) {
-        if (!q) return '';
-        const userAns = answers[qi];
-        const passageHtml = q.passage ? `<div class="de-text" style="font-size:0.96rem;margin:0 0 12px;max-height:190px;overflow-y:auto"><div style="font-size:0.76rem;color:var(--text-3);margin-bottom:4px">${esc(q.passageTitle || '')}</div>${esc(q.passage).replace(/\n\n/g, '</p><p>')}</div>` : '';
-        const audioHtml = q.audio ? `<div style="margin-bottom:8px"><button type="button" class="btn btn-sm ex-audio" data-audio="${esc(q.audio)}">${icon('volume', 14)} 播放音频 · ${esc(q.audioTitle || '')}</button></div>` : '';
-        const fbHtml = submitted ? `<div class="quiz-fb show" style="color:${userAns === q.answer ? 'var(--ok)' : 'var(--err)'}">${userAns === q.answer ? '✓ 正确 · ' : `✗ ${userAns === null ? '未答' : '错误'}，正确答案 ${String.fromCharCode(65 + q.answer)} · `}${esc(q.explain || '')}</div>` : '';
-
-        return `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span class="sec-pill">${esc(q.section || q.sectionName || '题目')}</span>
-            <span class="meta-text">第 ${qi + 1} 题 / ${flat.length}</span>
-          </div>
-          ${passageHtml}
-          ${audioHtml}
-          <div class="quiz-q" style="font-size:1.02rem;margin-bottom:10px">${esc(q.q)}</div>
-          <div class="quiz-opts">
-            ${q.options.map((opt, oi) => {
-              let cls = 'quiz-opt ex-opt';
-              if (submitted) {
-                if (oi === q.answer) cls += ' correct';
-                else if (oi === userAns) cls += ' wrong';
-              } else if (userAns === oi) {
-                cls += ' correct';
-              }
-              return `<button type="button" class="${cls}" data-qi="${qi}" data-opt="${oi}" ${submitted ? 'disabled' : ''}>${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
-            }).join('')}
-          </div>
-          ${fbHtml}
-        `;
-      }
-
-      function renderWriting(w, submitted, showModel) {
-        const words = writingText.trim() ? writingText.trim().split(/\s+/).length : 0;
-        return `
-          <div class="panel panel-pad" style="margin-top:14px">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-              <div><span class="sec-pill">写作 · Schreiben</span> <strong style="margin-left:6px">${esc(w.title)}</strong></div>
-              <span id="exWordCount" class="meta-text" style="color:${words >= (w.minWords || 30) ? 'var(--ok)' : 'var(--text-3)'}">${words} 词</span>
-            </div>
-            <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-2);line-height:1.6">${esc(w.prompt)}</p>
-            <textarea id="exWriting" class="input" style="width:100%;height:140px;padding:10px;font-family:var(--font-body);font-size:0.98rem;line-height:1.7;resize:vertical" placeholder="Bitte schreiben Sie hier auf Deutsch...">${esc(writingText)}</textarea>
-            <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-sm" id="exModelBtn">${icon('eye', 14)} ${showModel ? '隐藏范文' : '范文与评分'}</button>
-              <span class="meta-text">要求 ≥ ${w.minWords || 30} 词</span>
-            </div>
-            ${showModel ? `
-              <div style="margin-top:10px">
-                <div class="zh-block" style="white-space:pre-wrap">${esc(w.model)}</div>
-                <div class="chips">${(w.criteria || []).map(c => `<span class="note-chip">${esc(c)}</span>`).join('')}</div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }
-
-      function grade(flat, answers, paper) {
-        let score = 0;
-        flat.forEach((q, i) => { if (answers[i] === q.answer) score++; });
-        const total = flat.length || 1;
-        const pct = Math.round(score / total * 100);
-        const best = App.state.progress.examBest || (App.state.progress.examBest = {});
-        const prev = best[paper.id];
-        if (!prev || score > prev.score) best[paper.id] = { score, total, pct, date: U.todayStr() };
-        App.recordActivity('exam', { id: paper.id, title: `${paper.title} ${score}/${total}` });
-        App.saveState();
-      }
-
-      function renderSummary(flat, answers, paper) {
-        let score = 0;
-        const bySec = {};
-        flat.forEach((q, i) => {
-          const ok = answers[i] === q.answer;
-          if (ok) score++;
-          const sid = q.sectionId || 'other';
-          bySec[sid] = bySec[sid] || { ok: 0, total: 0 };
-          bySec[sid].total++;
-          if (ok) bySec[sid].ok++;
-        });
-        const total = flat.length || 1;
-        const pct = Math.round(score / total * 100);
-        const passed = pct >= 60;
-        const secNames = { lesen: '阅读', hoeren: '听力', sprach: '语法词汇' };
-        const wrong = flat.map((q, i) => ({ q, me: answers[i], i })).filter(x => x.me !== x.q.answer);
-
-        return `
-          <div class="type-result" style="margin-top:14px;background:${passed ? 'var(--ok-soft)' : 'var(--warn-soft)'};border-color:${passed ? 'color-mix(in srgb,var(--ok) 40%,transparent)' : 'color-mix(in srgb,var(--warn) 40%,transparent)'}">
-            <h4 style="color:${passed ? 'var(--ok)' : 'var(--warn)'}">${passed ? '✓ 合格' : '未达 60% 合格线'} · ${score} / ${total}（${pct}%）</h4>
-            <div class="res-grid">
-              ${Object.keys(bySec).map(sid => `<div class="res-cell"><div class="res-v">${bySec[sid].ok}/${bySec[sid].total}</div><div class="res-k">${secNames[sid] || sid}</div></div>`).join('')}
-            </div>
-            ${wrong.length ? `<div class="meta-text" style="margin-top:8px">错题 ${wrong.length} 道，点击题号回看解析</div>` : `<div style="color:var(--ok);font-size:0.84rem;margin-top:6px">全部答对</div>`}
-          </div>
-        `;
+        // Timer (only while the exam is still in progress)
+        if (!session.submitted) {
+          session.timer = setInterval(() => {
+            if (session.submitted) { stopTimer(); return; }
+            session.remaining--;
+            if (session.remaining <= 0) {
+              session.remaining = 0;
+              session.submitted = true;
+              stopTimer();
+              grade(flat, session.answers, paper);
+              drawRunner();
+              return;
+            }
+            const tEl = root.querySelector('.timer');
+            if (tEl) {
+              const m2 = String(Math.floor(session.remaining / 60)).padStart(2, '0');
+              const s2 = String(session.remaining % 60).padStart(2, '0');
+              tEl.innerHTML = `${icon('clock', 15)} ${m2}:${s2}`;
+              tEl.classList.toggle('low', session.remaining < 180);
+            }
+          }, 1000);
+        }
       }
 
       drawRunner();
     }
 
-    drawHome();
+    function renderQuestionCard(q, qi, flat, answers, submitted) {
+      if (!q) return '';
+      const userAns = answers[qi];
+      const passageHtml = q.passage ? `<div class="de-text" style="font-size:0.96rem;margin:0 0 12px;max-height:190px;overflow-y:auto"><div style="font-size:0.76rem;color:var(--text-3);margin-bottom:4px">${esc(q.passageTitle || '')}</div>${esc(q.passage).replace(/\n\n/g, '</p><p>')}</div>` : '';
+      const audioHtml = q.audio ? `<div style="margin-bottom:8px"><button type="button" class="btn btn-sm ex-audio" data-audio="${esc(q.audio)}">${icon('volume', 14)} 播放音频 · ${esc(q.audioTitle || '')}</button></div>` : '';
+      const fbHtml = submitted ? `<div class="quiz-fb show" style="color:${userAns === q.answer ? 'var(--ok)' : 'var(--err)'}">${userAns === q.answer ? '✓ 正确 · ' : `✗ ${userAns === null ? '未答' : '错误'}，正确答案 ${String.fromCharCode(65 + q.answer)} · `}${esc(q.explain || '')}</div>` : '';
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="sec-pill">${esc(q.section || q.sectionName || '题目')}</span>
+          <span class="meta-text">第 ${qi + 1} 题 / ${flat.length}</span>
+        </div>
+        ${passageHtml}
+        ${audioHtml}
+        <div class="quiz-q" style="font-size:1.02rem;margin-bottom:10px">${esc(q.q)}</div>
+        <div class="quiz-opts">
+          ${q.options.map((opt, oi) => {
+            let cls = 'quiz-opt ex-opt';
+            if (submitted) {
+              if (oi === q.answer) cls += ' correct';
+              else if (oi === userAns) cls += ' wrong';
+            } else if (userAns === oi) {
+              cls += ' correct';
+            }
+            return `<button type="button" class="${cls}" data-qi="${qi}" data-opt="${oi}" ${submitted ? 'disabled' : ''}>${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${fbHtml}
+      `;
+    }
+
+    function renderWriting(w, submitted, showModel, writingText) {
+      const words = writingText.trim() ? writingText.trim().split(/\s+/).length : 0;
+      return `
+        <div class="panel panel-pad" style="margin-top:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <div><span class="sec-pill">写作 · Schreiben</span> <strong style="margin-left:6px">${esc(w.title)}</strong></div>
+            <span id="exWordCount" class="meta-text" style="color:${words >= (w.minWords || 30) ? 'var(--ok)' : 'var(--text-3)'}">${words} 词</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-2);line-height:1.6">${esc(w.prompt)}</p>
+          <textarea id="exWriting" class="input" style="width:100%;height:140px;padding:10px;font-family:var(--font-body);font-size:0.98rem;line-height:1.7;resize:vertical" placeholder="Bitte schreiben Sie hier auf Deutsch...">${esc(writingText)}</textarea>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm" id="exModelBtn">${icon('eye', 14)} ${showModel ? '隐藏范文' : '范文与评分'}</button>
+            <span class="meta-text">要求 ≥ ${w.minWords || 30} 词</span>
+          </div>
+          ${showModel ? `
+            <div style="margin-top:10px">
+              <div class="zh-block" style="white-space:pre-wrap">${esc(w.model)}</div>
+              <div class="chips">${(w.criteria || []).map(c => `<span class="note-chip">${esc(c)}</span>`).join('')}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function grade(flat, answers, paper) {
+      let score = 0;
+      flat.forEach((q, i) => { if (answers[i] === q.answer) score++; });
+      const total = flat.length || 1;
+      const pct = Math.round(score / total * 100);
+      const best = App.state.progress.examBest || (App.state.progress.examBest = {});
+      const prev = best[paper.id];
+      if (!prev || score > prev.score) best[paper.id] = { score, total, pct, date: U.todayStr() };
+      App.recordActivity('exam', { id: paper.id, title: `${paper.title} ${score}/${total}` });
+      App.saveState();
+    }
+
+    function renderSummary(flat, answers, paper) {
+      let score = 0;
+      const bySec = {};
+      flat.forEach((q, i) => {
+        const ok = answers[i] === q.answer;
+        if (ok) score++;
+        const sid = q.sectionId || 'other';
+        bySec[sid] = bySec[sid] || { ok: 0, total: 0 };
+        bySec[sid].total++;
+        if (ok) bySec[sid].ok++;
+      });
+      const total = flat.length || 1;
+      const pct = Math.round(score / total * 100);
+      const passed = pct >= 60;
+      const secNames = { lesen: '阅读', hoeren: '听力', sprach: '语法词汇' };
+      const wrong = flat.map((q, i) => ({ q, me: answers[i], i })).filter(x => x.me !== x.q.answer);
+
+      return `
+        <div class="type-result" style="margin-top:14px;background:${passed ? 'var(--ok-soft)' : 'var(--warn-soft)'};border-color:${passed ? 'color-mix(in srgb,var(--ok) 40%,transparent)' : 'color-mix(in srgb,var(--warn) 40%,transparent)'}">
+          <h4 style="color:${passed ? 'var(--ok)' : 'var(--warn)'}">${passed ? '✓ 合格' : '未达 60% 合格线'} · ${score} / ${total}（${pct}%）</h4>
+          <div class="res-grid">
+            ${Object.keys(bySec).map(sid => `<div class="res-cell"><div class="res-v">${bySec[sid].ok}/${bySec[sid].total}</div><div class="res-k">${secNames[sid] || sid}</div></div>`).join('')}
+          </div>
+          ${wrong.length ? `<div class="meta-text" style="margin-top:8px">错题 ${wrong.length} 道，点击题号回看解析</div>` : `<div style="color:var(--ok);font-size:0.84rem;margin-top:6px">全部答对</div>`}
+        </div>
+      `;
+    }
+
+    if (ST.session) runSession(ST.session); else drawHome();
   };
 
   /* ======================================================================
@@ -344,7 +369,7 @@
      ====================================================================== */
   window.Views.materials = function (root) {
     const groups = window.DATA_MATERIALS || [];
-    let gFilter = 'ALL';
+    const st = U.viewState('materials', { gFilter: 'ALL' });
 
     function openPdf(title, path) {
       const ov = document.createElement('div');
@@ -366,6 +391,7 @@
     }
 
     function draw() {
+      const gFilter = st.gFilter;
       const vis = groups.filter(g => gFilter === 'ALL' || g.group === gFilter);
       root.innerHTML = `
         <div class="page-bar">
@@ -417,7 +443,7 @@
         </div>
       `;
 
-      root.querySelectorAll('[data-gf]').forEach(b => b.addEventListener('click', () => { gFilter = b.dataset.gf; draw(); }));
+      root.querySelectorAll('[data-gf]').forEach(b => b.addEventListener('click', () => { st.gFilter = b.dataset.gf; draw(); }));
       root.querySelectorAll('.pdf-open').forEach(b => b.addEventListener('click', () => openPdf(b.dataset.title, b.dataset.path)));
     }
     draw();
@@ -427,15 +453,15 @@
      3. CORPUS · Tatoeba 真实双语语料
      ====================================================================== */
   window.Views.corpus = function (root) {
-    let lang = 'cmn';
-    let tierSel = String(App.state.tier || 1);
-    let query = '';
-    let page = 1;
+    const curTier = String(App.state.tier || 1);
+    const st = U.viewState('corpus', { lang: 'cmn', tierSel: curTier, query: '', page: 1, lastTier: curTier });
+    if (st.lastTier !== curTier) { st.lastTier = curTier; st.tierSel = curTier; st.page = 1; }
     const pageSize = 24;
 
-    function data() { return lang === 'cmn' ? (window.TATOEBA_DE_CMN || []) : (window.TATOEBA_DE_ENG || []); }
+    function data() { return st.lang === 'cmn' ? (window.TATOEBA_DE_CMN || []) : (window.TATOEBA_DE_ENG || []); }
 
     function draw() {
+      const lang = st.lang, tierSel = st.tierSel, query = st.query;
       const all = data();
       const list = all.filter(x => {
         if (tierSel !== 'ALL' && !U.matchTier(x.level, tierSel)) return false;
@@ -446,7 +472,9 @@
         return true;
       });
       const pages = Math.max(1, Math.ceil(list.length / pageSize));
-      if (page > pages) page = pages;
+      if (st.page > pages) st.page = pages;
+      if (st.page < 1) st.page = 1;
+      const page = st.page;
       const slice = list.slice((page - 1) * pageSize, page * pageSize);
 
       const totalAll = (window.TATOEBA_DE_CMN || []).length + (window.TATOEBA_DE_ENG || []).length;
@@ -494,15 +522,15 @@
         ` : ''}
       `;
 
-      root.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; page = 1; draw(); }));
-      root.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => { tierSel = b.dataset.tf; page = 1; draw(); }));
+      root.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { st.lang = b.dataset.lang; st.page = 1; draw(); }));
+      root.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => { st.tierSel = b.dataset.tf; st.page = 1; draw(); }));
       root.querySelector('#cSearch')?.addEventListener('input', e => {
-        query = e.target.value; page = 1; draw();
+        st.query = e.target.value; st.page = 1; draw();
         const n = root.querySelector('#cSearch');
         if (n) { n.focus(); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); }
       });
-      root.querySelector('#cpPrev')?.addEventListener('click', () => { page--; draw(); });
-      root.querySelector('#cpNext')?.addEventListener('click', () => { page++; draw(); });
+      root.querySelector('#cpPrev')?.addEventListener('click', () => { st.page--; draw(); });
+      root.querySelector('#cpNext')?.addEventListener('click', () => { st.page++; draw(); });
       root.querySelectorAll('.c-say').forEach(b => b.addEventListener('click', () => window.AudioEngine.speakFallback(b.dataset.de, b)));
       root.querySelectorAll('.c-type').forEach(b => b.addEventListener('click', () => {
         App.navigate('typing', { mode: 'sentence', customSentence: b.dataset.de, customZh: b.dataset.tr });

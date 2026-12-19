@@ -24,7 +24,8 @@
     const items = window.DATA_PHONETICS || [];
     const alphabet = window.PHONETICS_ALPHABET || [];
     const curRate = window.AudioEngine.getRate();
-    let quiz = null;
+    const st = U.viewState('phonetics', { quiz: null });
+    let quiz = st.quiz;
 
     function buildQuizPool() {
       const pool = [];
@@ -38,6 +39,7 @@
       const pool = U.shuffle(buildQuizPool()).slice(0, 12);
       if (!pool.length) return;
       quiz = { pool, idx: 0, score: 0, answered: false, options: [], current: null, correctIdx: -1 };
+      st.quiz = quiz;
       nextQuiz();
     }
     function nextQuiz() {
@@ -152,7 +154,7 @@
       root.querySelector('#phQuizStart')?.addEventListener('click', startQuiz);
       root.querySelector('#pqReplay')?.addEventListener('click', () => quiz?.current && window.AudioEngine.playLocal(quiz.current.audio));
       root.querySelector('#pqNext')?.addEventListener('click', () => { if (quiz) { quiz.idx++; nextQuiz(); } });
-      root.querySelector('#pqClose')?.addEventListener('click', () => { quiz = null; draw(); });
+      root.querySelector('#pqClose')?.addEventListener('click', () => { quiz = null; st.quiz = null; draw(); });
       root.querySelectorAll('.pq-opt').forEach(b => b.addEventListener('click', () => {
         if (!quiz || quiz.answered) return;
         const chosen = parseInt(b.dataset.opt, 10);
@@ -178,10 +180,11 @@
 
   function renderGrammarList(root, all) {
     const mastered = new Set(App.state.progress.grammarMastered || []);
-    let filterLv = 'ALL', filterCat = 'ALL', query = '';
+    const st = U.viewState('grammarList', { filterLv: 'ALL', filterCat: 'ALL', query: '', ggQuery: '' });
     const cats = ['ALL', ...new Set(all.map(g => g.category))];
 
     function draw(restoreFocus) {
+      const filterLv = st.filterLv, filterCat = st.filterCat, query = st.query;
       const activeId = restoreFocus && document.activeElement ? document.activeElement.id : null;
       const selStart = restoreFocus && document.activeElement && 'selectionStart' in document.activeElement ? document.activeElement.selectionStart : null;
       const filtered = all.filter(g => {
@@ -234,30 +237,32 @@
 
         <div class="sec-head" style="margin-top:22px"><h3>Grimm Grammar 英文参考</h3></div>
         <div class="panel panel-pad">
-          <input class="input" id="ggSearch" style="width:100%;margin-bottom:10px" placeholder="检索：accusative / dative / modal / passive / subjunctive ...">
+          <input class="input" id="ggSearch" value="${esc(st.ggQuery || '')}" style="width:100%;margin-bottom:10px" placeholder="检索：accusative / dative / modal / passive / subjunctive ...">
           <div class="gg-res" id="ggRes"><span class="meta-text">98 个离线英文语法主题</span></div>
         </div>
       `;
 
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { filterLv = b.dataset.lv; draw(); }));
-      root.querySelector('#gCat')?.addEventListener('change', e => { filterCat = e.target.value; draw(); });
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; draw(); }));
+      root.querySelector('#gCat')?.addEventListener('change', e => { st.filterCat = e.target.value; draw(); });
       const gs = root.querySelector('#gSearch');
       if (gs) {
-        gs.addEventListener('input', e => { query = e.target.value; draw(true); const n = root.querySelector('#gSearch'); if (n) { n.focus(); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } });
+        gs.addEventListener('input', e => { st.query = e.target.value; draw(true); const n = root.querySelector('#gSearch'); if (n) { n.focus(); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } });
         if (activeId === 'gSearch') { gs.focus(); if (selStart != null && gs.setSelectionRange) gs.setSelectionRange(selStart, selStart); }
       }
       root.querySelectorAll('.g-card').forEach(c => c.addEventListener('click', () => App.navigate('grammar', { id: c.dataset.id })));
 
       const ggInput = root.querySelector('#ggSearch'), ggRes = root.querySelector('#ggRes'), ggData = window.GRIMM_GRAMMAR || [];
-      ggInput?.addEventListener('input', () => {
+      const runGgSearch = () => {
         const q = ggInput.value.trim().toLowerCase();
         if (!q) { ggRes.innerHTML = '<span class="meta-text">98 个离线英文语法主题</span>'; return; }
         const hits = ggData.filter(x => (x.title + ' ' + x.text).toLowerCase().includes(q)).slice(0, 6);
         ggRes.innerHTML = hits.length ? hits.map(h => {
-          const i = h.text.toLowerCase().indexOf(q), st = Math.max(0, i - 70);
-          return `<div class="gg-item"><h4>${esc(h.title)} <span style="opacity:.5;font-weight:400">${esc(h.id)}</span></h4><p>${esc((st > 0 ? '…' : '') + h.text.slice(st, st + 260) + '…')}</p></div>`;
+          const i = h.text.toLowerCase().indexOf(q), st2 = Math.max(0, i - 70);
+          return `<div class="gg-item"><h4>${esc(h.title)} <span style="opacity:.5;font-weight:400">${esc(h.id)}</span></h4><p>${esc((st2 > 0 ? '…' : '') + h.text.slice(st2, st2 + 260) + '…')}</p></div>`;
         }).join('') : '<span class="meta-text">无匹配主题</span>';
-      });
+      };
+      ggInput?.addEventListener('input', () => { st.ggQuery = ggInput.value; runGgSearch(); });
+      if (ggInput && st.ggQuery) runGgSearch();
     }
     draw();
   }
@@ -365,10 +370,8 @@
 
   window.Views.vocab = function (root) {
     const all = window.DATA_VOCAB || [];
-    let filterLv = 'ALL', filterTopic = 'ALL', filterPos = 'ALL', filterLetter = 'ALL';
-    let query = '', page = 1;
+    const st = U.viewState('vocab', { filterLv: 'ALL', filterTopic: 'ALL', filterPos: 'ALL', filterLetter: 'ALL', query: '', page: 1, selectMode: false });
     const pageSize = 48;
-    let selectMode = false;
     const LETTERS = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), 'Ä', 'Ö', 'Ü'];
 
     function reviewIds() {
@@ -377,15 +380,15 @@
     }
     function filtered() {
       return all.filter(v => {
-        if (filterLv !== 'ALL' && v.level !== filterLv) return false;
-        if (filterTopic !== 'ALL' && v.topic !== filterTopic) return false;
-        if (filterPos !== 'ALL' && posOf(v) !== filterPos) return false;
-        if (filterLetter !== 'ALL') {
+        if (st.filterLv !== 'ALL' && v.level !== st.filterLv) return false;
+        if (st.filterTopic !== 'ALL' && v.topic !== st.filterTopic) return false;
+        if (st.filterPos !== 'ALL' && posOf(v) !== st.filterPos) return false;
+        if (st.filterLetter !== 'ALL') {
           const first = (v.base || v.de || '').trim().replace(/^(der|die|das)\s+/i, '').charAt(0).toUpperCase();
-          if (first !== filterLetter) return false;
+          if (first !== st.filterLetter) return false;
         }
-        if (query) {
-          const q = query.toLowerCase();
+        if (st.query) {
+          const q = st.query.toLowerCase();
           if (!((v.de || '') + ' ' + (v.zh || '') + ' ' + (v.en || '') + ' ' + (v.ex || '')).toLowerCase().includes(q)) return false;
         }
         return true;
@@ -538,13 +541,16 @@
     }
 
     function draw(restoreFocus) {
+      const filterLv = st.filterLv, filterTopic = st.filterTopic, filterPos = st.filterPos, filterLetter = st.filterLetter, query = st.query, selectMode = st.selectMode;
       const activeId = restoreFocus && document.activeElement ? document.activeElement.id : null;
       const selStart = restoreFocus && document.activeElement && 'selectionStart' in document.activeElement ? document.activeElement.selectionStart : null;
       const mastered = new Set(App.state.progress.vocabMastered || []);
       const reviewSet = new Set(reviewIds());
       const list = filtered();
       const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
-      if (page > totalPages) page = totalPages;
+      if (st.page > totalPages) st.page = totalPages;
+      if (st.page < 1) st.page = 1;
+      const page = st.page;
       const slice = list.slice((page - 1) * pageSize, page * pageSize);
       const topicPool = all.filter(v => filterLv === 'ALL' || v.level === filterLv);
       const topics = ['ALL', ...new Set(topicPool.map(v => v.topic))].slice(0, 300);
@@ -623,19 +629,19 @@
       const byId = new Map(all.map(v => [v.id, v]));
       const persistSelection = () => { App.state.progress.vocabReview = [...reviewSet]; App.saveState(); };
 
-      root.querySelectorAll('[data-letter]').forEach(b => b.addEventListener('click', () => { filterLetter = b.dataset.letter; page = 1; draw(); }));
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { filterLv = b.dataset.lv; filterTopic = 'ALL'; page = 1; draw(); }));
-      root.querySelector('#vTopic')?.addEventListener('change', e => { filterTopic = e.target.value; page = 1; draw(); });
-      root.querySelector('#vPos')?.addEventListener('change', e => { filterPos = e.target.value; page = 1; draw(); });
+      root.querySelectorAll('[data-letter]').forEach(b => b.addEventListener('click', () => { st.filterLetter = b.dataset.letter; st.page = 1; draw(); }));
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; st.filterTopic = 'ALL'; st.page = 1; draw(); }));
+      root.querySelector('#vTopic')?.addEventListener('change', e => { st.filterTopic = e.target.value; st.page = 1; draw(); });
+      root.querySelector('#vPos')?.addEventListener('change', e => { st.filterPos = e.target.value; st.page = 1; draw(); });
       root.querySelector('#vSearch')?.addEventListener('input', e => {
-        query = e.target.value; page = 1; draw(true);
+        st.query = e.target.value; st.page = 1; draw(true);
         const n = root.querySelector('#vSearch');
         if (n) { n.focus(); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); }
       });
-      root.querySelector('#vPrev')?.addEventListener('click', () => { page--; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); });
-      root.querySelector('#vNext')?.addEventListener('click', () => { page++; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); });
+      root.querySelector('#vPrev')?.addEventListener('click', () => { st.page--; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); });
+      root.querySelector('#vNext')?.addEventListener('click', () => { st.page++; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); });
 
-      root.querySelector('#selToggle')?.addEventListener('click', () => { selectMode = !selectMode; draw(); });
+      root.querySelector('#selToggle')?.addEventListener('click', () => { st.selectMode = !st.selectMode; draw(); });
       root.querySelectorAll('[data-sel]').forEach(b => b.addEventListener('click', e => {
         e.stopPropagation();
         const id = b.dataset.sel;
@@ -693,7 +699,7 @@
         if (deck.length) openFlashcards(deck);
       });
       root.querySelector('#reviewOpen')?.addEventListener('click', () => {
-        selectMode = true;
+        st.selectMode = true;
         if (reviewSet.size) draw();
         else window.toast('复习本为空：点击「多选」添加词卡');
       });
@@ -704,17 +710,17 @@
   /* ======================================================================
      4. READING · 清爽杂志式阅读布局
      ====================================================================== */
-  window.Views.reading = function (root) {
+  window.Views.reading = function (root, params) {
     const all = window.DATA_READING || [];
-    let filterLv = 'ALL';
-    let activeId = all[0]?.id;
-    let showZh = false;
+    const st = U.viewState('reading', { filterLv: 'ALL', activeId: all[0]?.id, showZh: false });
+    if (params && params.id && all.find(r => r.id === params.id)) { st.activeId = params.id; st.showZh = false; }
 
     function draw() {
       if (window.AudioEngine) window.AudioEngine.stopCurrent();
+      const filterLv = st.filterLv, showZh = st.showZh;
       const list = all.filter(r => filterLv === 'ALL' || U.matchTier(r.level, filterLv === '1' ? 'L1' : filterLv === '2' ? 'L2' : filterLv === '3' ? 'L3' : 'L4'));
-      if (!list.find(r => r.id === activeId)) activeId = list[0]?.id;
-      const a = all.find(r => r.id === activeId) || all[0];
+      if (!list.find(r => r.id === st.activeId)) st.activeId = list[0]?.id;
+      const a = all.find(r => r.id === st.activeId) || all[0];
       const doneSet = new Set(App.state.progress.readingDone || []);
       const isDone = doneSet.has(a.id);
       const hasZh = (a.zhParagraphs || []).length > 0;
@@ -817,9 +823,9 @@
         </div>
       `;
 
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { filterLv = b.dataset.lv; draw(); }));
-      root.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', () => { activeId = b.dataset.rid; showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
-      root.querySelector('#rZh')?.addEventListener('click', () => { showZh = !showZh; draw(); });
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; draw(); }));
+      root.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', () => { st.activeId = b.dataset.rid; st.showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
+      root.querySelector('#rZh')?.addEventListener('click', () => { st.showZh = !st.showZh; draw(); });
 
       const playBtn = root.querySelector('#rPlay');
       const deBox = root.querySelector('.de-text');
@@ -960,16 +966,16 @@
   /* ======================================================================
      5. LISTENING · 清爽专业听力布局
      ====================================================================== */
-  window.Views.listening = function (root) {
+  window.Views.listening = function (root, params) {
     const all = window.DATA_LISTENING || [];
-    let filterLv = 'ALL';
-    let activeId = all[0]?.id;
-    let showText = false, showZh = false;
+    const st = U.viewState('listening', { filterLv: 'ALL', activeId: all[0]?.id, showText: false, showZh: false });
+    if (params && params.id && all.find(l => l.id === params.id)) { st.activeId = params.id; st.showText = false; st.showZh = false; }
 
     function draw() {
+      const filterLv = st.filterLv, showText = st.showText, showZh = st.showZh;
       const list = all.filter(l => filterLv === 'ALL' || U.matchTier(l.level, filterLv === '1' ? 'L1' : filterLv === '2' ? 'L2' : filterLv === '3' ? 'L3' : 'L4'));
-      if (!list.find(l => l.id === activeId)) activeId = list[0]?.id;
-      const item = all.find(l => l.id === activeId) || all[0];
+      if (!list.find(l => l.id === st.activeId)) st.activeId = list[0]?.id;
+      const item = all.find(l => l.id === st.activeId) || all[0];
       const doneSet = new Set(App.state.progress.listeningDone || []);
       const isDone = doneSet.has(item.id);
       const hasZh = !!(item.zh || item.en);
@@ -1036,11 +1042,11 @@
         </div>
       `;
 
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { filterLv = b.dataset.lv; draw(); }));
-      root.querySelectorAll('[data-lid]').forEach(b => b.addEventListener('click', () => { activeId = b.dataset.lid; showText = false; showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
-      root.querySelector('#lTr').addEventListener('click', () => { showText = !showText; draw(); });
-      root.querySelector('#lZh')?.addEventListener('click', () => { showZh = !showZh; draw(); });
-      root.querySelector('#lScript').addEventListener('click', () => { if (!showText) { showText = true; draw(); } });
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; draw(); }));
+      root.querySelectorAll('[data-lid]').forEach(b => b.addEventListener('click', () => { st.activeId = b.dataset.lid; st.showText = false; st.showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
+      root.querySelector('#lTr').addEventListener('click', () => { st.showText = !st.showText; draw(); });
+      root.querySelector('#lZh')?.addEventListener('click', () => { st.showZh = !st.showZh; draw(); });
+      root.querySelector('#lScript').addEventListener('click', () => { if (!st.showText) { st.showText = true; draw(); } });
 
       const playBtn = root.querySelector('#lPlay');
       const doPlay = () => playBtn && window.AudioEngine.playLocal(item.audio, playBtn).then(ok => {

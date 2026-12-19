@@ -16,7 +16,7 @@
     const p = App.state.progress;
     const today = App.todayStr();
     const now = new Date();
-    let viewY = now.getFullYear(), viewM = now.getMonth();
+    const st = window.Utils.viewState('checkin', { viewY: now.getFullYear(), viewM: now.getMonth() });
 
     function monthRecords(y, m) {
       const ck = p.checkins || {};
@@ -56,9 +56,9 @@
       const streak = Object.keys(ck).length ? App.computeStreak(ck) : (p.streak.count || 1);
       const longest = Math.max(App.longestStreak(ck), streak);
       const total = Object.keys(ck).length;
-      const mCount = monthRecords(viewY, viewM);
+      const mCount = monthRecords(st.viewY, st.viewM);
       const items = todayItems();
-      const isCurMonth = viewY === now.getFullYear() && viewM === now.getMonth();
+      const isCurMonth = st.viewY === now.getFullYear() && st.viewM === now.getMonth();
       const y = now.getFullYear(), m = now.getMonth();
       const dObj = new Date(y, m, 1 + now.getDate() - 1);
       const wdNames = ['日', '一', '二', '三', '四', '五', '六'];
@@ -90,15 +90,15 @@
 
             <div class="ck-cal-top">
               <button type="button" class="ibtn bordered" id="ckPrev" aria-label="上个月">${icon('left', 15)}</button>
-              <strong class="ck-month">${viewY} 年 ${viewM + 1} 月</strong>
+              <strong class="ck-month">${st.viewY} 年 ${st.viewM + 1} 月</strong>
               <button type="button" class="ibtn bordered" id="ckNext" aria-label="下个月" ${isCurMonth ? 'disabled' : ''}>${icon('right', 15)}</button>
-              <span class="meta-text" style="margin-left:auto">${viewY === y && viewM === m ? '本月已打卡 ' + mCount + ' 天' : '该月已打卡 ' + mCount + ' 天'}</span>
+              <span class="meta-text" style="margin-left:auto">${st.viewY === y && st.viewM === m ? '本月已打卡 ' + mCount + ' 天' : '该月已打卡 ' + mCount + ' 天'}</span>
             </div>
             <div class="ck-weekdays">
               ${['一', '二', '三', '四', '五', '六', '日'].map(x => `<span>${x}</span>`).join('')}
             </div>
             <div class="ck-grid" id="ckGrid">
-              ${renderCalendar(viewY, viewM)}
+              ${renderCalendar(st.viewY, st.viewM)}
             </div>
 
             <div class="ck-today-list">
@@ -139,12 +139,12 @@
       `;
 
       root.querySelector('#ckPrev')?.addEventListener('click', () => {
-        viewM--; if (viewM < 0) { viewM = 11; viewY--; }
+        st.viewM--; if (st.viewM < 0) { st.viewM = 11; st.viewY--; }
         draw();
       });
       root.querySelector('#ckNext')?.addEventListener('click', () => {
-        if (viewY === now.getFullYear() && viewM === now.getMonth()) return;
-        viewM++; if (viewM > 11) { viewM = 0; viewY++; }
+        if (st.viewY === now.getFullYear() && st.viewM === now.getMonth()) return;
+        st.viewM++; if (st.viewM > 11) { st.viewM = 0; st.viewY++; }
         draw();
       });
       root.querySelector('#ckDo')?.addEventListener('click', () => {
@@ -246,8 +246,16 @@
   window.Views.standards = function (root) {
     const U = window.Utils;
     const App = window.App;
-    let cur = (window.TIERS && window.TIERS[App.state.tier || 1]) ? (window.TIERS[App.state.tier || 1].cefr[0] || 'A1') : 'A1';
-    if (cur === 'A2' && (App.state.tier || 1) === 1) cur = 'A1';
+    const curTier = String(App.state.tier || 1);
+    const initCur = (window.TIERS && window.TIERS[App.state.tier || 1]) ? (window.TIERS[App.state.tier || 1].cefr[0] || 'A1') : 'A1';
+    const vstate = U.viewState('standards', { cur: initCur === 'A2' && (App.state.tier || 1) === 1 ? 'A1' : initCur, lastTier: curTier });
+    if (vstate.lastTier !== curTier) {
+      vstate.lastTier = curTier;
+      const t = window.TIERS[App.state.tier || 1];
+      vstate.cur = (t && t.cefr[0]) || 'A1';
+      if (vstate.cur === 'A2' && (App.state.tier || 1) === 1) vstate.cur = 'A1';
+    }
+    let cur = vstate.cur;
     const rankOf = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
 
     function statsFor(code) {
@@ -382,8 +390,8 @@
         </div>
       `;
 
-      root.querySelectorAll('.std-tab').forEach(b => b.addEventListener('click', () => { cur = b.dataset.code; draw(); }));
-      root.querySelectorAll('[data-jump]').forEach(tr => tr.addEventListener('click', () => { cur = tr.dataset.jump; draw(); }));
+      root.querySelectorAll('.std-tab').forEach(b => b.addEventListener('click', () => { vstate.cur = b.dataset.code; cur = vstate.cur; draw(); }));
+      root.querySelectorAll('[data-jump]').forEach(tr => tr.addEventListener('click', () => { vstate.cur = tr.dataset.jump; cur = vstate.cur; draw(); }));
       root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => App.navigate(b.dataset.go)));
     }
     draw();
