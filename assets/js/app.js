@@ -25,6 +25,7 @@
       examBest: {},
       activity: { date: '', count: 0 },
       streak: { count: 1, lastDate: '' },
+      checkins: {},
       lastVisited: []
     }
   };
@@ -32,6 +33,32 @@
   function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function addDaysStr(ds, delta) {
+    const [y, m, d] = ds.split('-').map(Number);
+    const t = new Date(y, m - 1, d + delta);
+    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  }
+
+  function computeStreak(checkins) {
+    checkins = checkins || {};
+    const today = todayStr();
+    let cur = checkins[today] ? today : addDaysStr(today, -1);
+    let n = 0;
+    while (checkins[cur]) { n++; cur = addDaysStr(cur, -1); }
+    return n;
+  }
+
+  function longestStreak(checkins) {
+    const days = Object.keys(checkins || {}).sort();
+    let best = 0, run = 0, prev = null;
+    for (const d of days) {
+      if (prev && addDaysStr(prev, 1) === d) run++; else run = 1;
+      if (run > best) best = run;
+      prev = d;
+    }
+    return best;
   }
 
   function loadState() {
@@ -53,9 +80,12 @@
       s.progress.writingLog = s.progress.writingLog || [];
       s.progress.activity = s.progress.activity || { date: '', count: 0 };
       s.progress.streak = s.progress.streak || { count: 1, lastDate: '' };
+      s.progress.checkins = s.progress.checkins || {};
       const today = todayStr();
       if (s.progress.activity.date !== today) s.progress.activity = { date: today, count: 0 };
-      if (s.progress.streak.lastDate && s.progress.streak.lastDate !== today) {
+      if (Object.keys(s.progress.checkins).length) {
+        s.progress.streak.count = computeStreak(s.progress.checkins) || 1;
+      } else if (s.progress.streak.lastDate && s.progress.streak.lastDate !== today) {
         const diff = Math.round((new Date(today) - new Date(s.progress.streak.lastDate)) / 86400000);
         if (diff > 1) s.progress.streak.count = 1;
       }
@@ -103,16 +133,37 @@
     const today = todayStr();
     if (p.activity.date !== today) p.activity = { date: today, count: 0 };
     p.activity.count = (p.activity.count || 0) + 1;
-    if (p.streak.lastDate !== today) {
+    if (!p.checkins) p.checkins = {};
+    if (!Object.keys(p.checkins).length && p.streak.lastDate !== today) {
       p.streak.count = (p.streak.count || 1) + (p.streak.lastDate ? 1 : 0);
       p.streak.lastDate = today;
     }
     if (kind && meta) {
+      const ts = Date.now();
       p.lastVisited = (p.lastVisited || []).filter(x => !(x.kind === kind && x.id === meta.id));
-      p.lastVisited.unshift({ kind, id: meta.id, title: meta.title || meta.id, time: Date.now() });
+      p.lastVisited.unshift({ kind, id: meta.id, title: meta.title || meta.id, time: ts, date: today });
       p.lastVisited = p.lastVisited.slice(0, 6);
     }
     saveState();
+  }
+
+  function isCheckedIn(ds) {
+    const p = App.state.progress;
+    return !!(p.checkins && p.checkins[ds || todayStr()]);
+  }
+
+  function doCheckin() {
+    const p = App.state.progress;
+    if (!p.checkins) p.checkins = {};
+    const today = todayStr();
+    const already = !!p.checkins[today];
+    if (!already) {
+      p.checkins[today] = { ts: Date.now(), count: p.activity.count || 0 };
+    }
+    p.streak.lastDate = today;
+    p.streak.count = computeStreak(p.checkins);
+    saveState();
+    return { already, streak: p.streak.count };
   }
 
   function updateSideStats() {
@@ -121,9 +172,15 @@
     const streakEl = document.getElementById('sideStreak');
     const goalEl = document.getElementById('sideGoal');
     const fillEl = document.getElementById('sideFill');
-    if (streakEl) streakEl.textContent = `${p.streak.count || 1} 天`;
+    const streak = Object.keys(p.checkins || {}).length ? computeStreak(p.checkins) : (p.streak.count || 1);
+    if (streakEl) streakEl.textContent = `${streak} 天`;
     if (goalEl) goalEl.textContent = `${count}/30`;
     if (fillEl) fillEl.style.width = Math.min(100, Math.round(count / 30 * 100)) + '%';
+    const cNav = document.getElementById('navCheckinCount');
+    if (cNav) {
+      cNav.textContent = isCheckedIn() ? '✓' : '';
+      cNav.style.display = isCheckedIn() ? '' : 'none';
+    }
     const srsNav = document.getElementById('navSrsCount');
     if (srsNav && window.SRS) {
       const st = window.SRS.stats();
@@ -135,6 +192,7 @@
     home: { label: '总览', title: '学习总览' },
     courses: { label: '课程', title: '主题课程' },
     placement: { label: '诊断', title: '诊断分班' },
+    checkin: { label: '打卡', title: '每日打卡' },
     srs: { label: '复习', title: '间隔复习' },
     phonetics: { label: '语音', title: '语音室' },
     grammar: { label: '语法', title: '语法百科' },
@@ -147,7 +205,8 @@
     exam: { label: '测评', title: '等级测评' },
     report: { label: '报告', title: '学习报告' },
     materials: { label: '教材', title: '专业教材' },
-    corpus: { label: '语料', title: '真实语料' }
+    corpus: { label: '语料', title: '真实语料' },
+    standards: { label: '标准', title: '等级标准' }
   };
 
   function applyTheme(theme) {
@@ -255,6 +314,11 @@
       if (eHome) eHome.textContent = window.ExamEngine ? window.ExamEngine.getPapers().length : 20;
       const cHome = document.getElementById('navCoursesCount');
       if (cHome) cHome.textContent = (window.DATA_COURSES || []).length;
+      const coCount = document.getElementById('navCorpusCount');
+      if (coCount) {
+        const totalCorpus = (window.TATOEBA_DE_CMN || []).length + (window.TATOEBA_DE_ENG || []).length;
+        if (totalCorpus) coCount.textContent = totalCorpus >= 1000 ? (Math.floor(totalCorpus / 1000) + 'k') : String(totalCorpus);
+      }
     }
     if (window.SRS) updateSideStats();
 
@@ -322,6 +386,11 @@
   App.saveState = saveState;
   App.recordActivity = recordActivity;
   App.updateSideStats = updateSideStats;
+  App.todayStr = todayStr;
+  App.isCheckedIn = isCheckedIn;
+  App.doCheckin = doCheckin;
+  App.computeStreak = computeStreak;
+  App.longestStreak = longestStreak;
   App.matchTier = (lv) => window.Utils.matchTier(lv, App.state.tier);
   App.tierTag = window.Utils.tierTag;
   window.App = App;

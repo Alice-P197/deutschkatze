@@ -449,9 +449,10 @@
       if (page > pages) page = pages;
       const slice = list.slice((page - 1) * pageSize, page * pageSize);
 
+      const totalAll = (window.TATOEBA_DE_CMN || []).length + (window.TATOEBA_DE_ENG || []).length;
       root.innerHTML = `
         <div class="page-bar">
-          <h2 class="page-title">真实语料<small>Tatoeba · 5,837 句对</small></h2>
+          <h2 class="page-title">真实语料<small>Tatoeba · ${totalAll.toLocaleString()} 句对</small></h2>
           <div class="page-tools">
             <div class="seg" role="group">
               <button type="button" class="seg-btn ${lang === 'cmn' ? 'active' : ''}" data-lang="cmn">德中 ${(window.TATOEBA_DE_CMN || []).length}</button>

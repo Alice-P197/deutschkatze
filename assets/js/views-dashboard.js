@@ -38,6 +38,7 @@
   };
 
   const MODULES = [
+    { route: 'checkin', icon: 'calendar', name: '每日打卡', meta: '打卡日历 · 连续天数 · 周记录' },
     { route: 'courses', icon: 'bookOpen', name: '主题课程', meta: '四等级主线单元 · 诊断分班' },
     { route: 'srs', icon: 'target', name: '间隔复习', meta: 'SRS 记忆调度 · 到期复习' },
     { route: 'phonetics', icon: 'audio', name: '语音室', meta: '音素卡片 · 字母表 · 听辨自测' },
@@ -48,6 +49,7 @@
     { route: 'typing', icon: 'keyboard', name: '打字练习', meta: '词义 · 听音 · 语境 · 句子 · 听写 · 复习' },
     { route: 'writing', icon: 'fileText', name: '写作与跟读', meta: '写作诊断 · 录音跟读' },
     { route: 'exam', icon: 'exam', name: '等级测评', meta: '全真模拟卷 · 随机组卷' },
+    { route: 'standards', icon: 'award', name: '等级标准', meta: 'CEFR / Goethe 各级要求与词汇量' },
     { route: 'report', icon: 'sparkles', name: '学习报告', meta: '数据图表 · 导入导出' },
     { route: 'materials', icon: 'library', name: '专业教材', meta: '开放授权教材与讲义' },
     { route: 'corpus', icon: 'corpus', name: '真实语料', meta: 'Tatoeba 德中 / 德英双语' }
@@ -92,10 +94,27 @@
       listening: `${TIERS[tier].range} 听力精练与字幕`,
       typing: '词汇、句子与听写训练',
       exam: '限时模拟与逐题解析',
-      corpus: '5,837 句对检索与打字'
+      corpus: `${((window.TATOEBA_DE_CMN || []).length + (window.TATOEBA_DE_ENG || []).length).toLocaleString()} 句对检索与打字`
     }[focusRoute] || '';
 
     const visitedRoutes = { phonics: 'phonetics', grammar: 'grammar', vocab: 'vocab', reading: 'reading', listening: 'listening', typing: 'typing', exam: 'exam' };
+
+    // Check-in module state
+    const today = App.todayStr();
+    const checkins = p.checkins || {};
+    const streak = Object.keys(checkins).length ? App.computeStreak(checkins) : (p.streak.count || 1);
+    const totalDays = Object.keys(checkins).length;
+    const checkedToday = !!checkins[today];
+    const weekDots = (() => {
+      const wd = ['日', '一', '二', '三', '四', '五', '六'];
+      const arr = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        arr.push(`<span class="dc-dot ${checkins[ds] ? 'on' : ''} ${i === 0 ? 'today' : ''}" title="${ds}${checkins[ds] ? ' 已打卡' : ' 未打卡'}">${wd[d.getDay()]}</span>`);
+      }
+      return arr.join('');
+    })();
 
     root.innerHTML = `
       <div class="dash-top">
@@ -134,6 +153,23 @@
         <div class="stat-box"><span class="v">${vSet.size}<small style="font-weight:400;color:var(--text-3)">/${vAll.length}</small></span><span class="k">词汇</span></div>
         <div class="stat-box"><span class="v">${rSet.size + lSet.size}<small style="font-weight:400;color:var(--text-3)">/${rAll.length + lAll.length}</small></span><span class="k">读写听</span></div>
         <div class="stat-box"><span class="v">${p.typingBest.wpm || 0}<small style="font-weight:400;color:var(--text-3)"> WPM</small></span><span class="k">打字最佳</span></div>
+      </div>
+
+      <div class="dash-checkin panel">
+        <div class="dc-left">
+          <span class="dc-ico">${icon('flame', 18)}</span>
+          <div>
+            <div class="dc-title">连续打卡 <strong>${streak}</strong> 天 <span class="meta-text">· 累计 ${totalDays} 天 · 今日${checkedToday ? '已打卡' : '未打卡'}</span></div>
+            <div class="dc-week">${weekDots}<span class="meta-text" style="margin-left:6px">近 7 天</span></div>
+          </div>
+        </div>
+        <div class="dc-right">
+          ${checkedToday
+            ? `<button type="button" class="btn btn-sm" id="dashCheckin" disabled>${icon('checkCircle', 14)} 今日已打卡</button>`
+            : `<button type="button" class="btn btn-sm btn-primary" id="dashCheckin">${icon('checkCircle', 14)} 今日打卡</button>`}
+          <button type="button" class="btn btn-sm" data-go="checkin">${icon('calendar', 14)} 打卡日历</button>
+          <button type="button" class="btn btn-sm" data-go="standards">${icon('award', 14)} 等级标准</button>
+        </div>
       </div>
 
       <div class="today-loop panel panel-pad" style="margin-bottom:16px">
@@ -200,6 +236,11 @@
     }));
 
     root.querySelector('#focusGo')?.addEventListener('click', () => App.navigate(focusRoute));
+    root.querySelector('#dashCheckin')?.addEventListener('click', () => {
+      const res = App.doCheckin();
+      window.toast(res.already ? '今天已经打过卡了' : `打卡成功 · 连续 ${res.streak} 天`);
+      App.navigate('home');
+    });
     root.querySelector('#focusChange')?.addEventListener('click', () => {
       const idx = recs.indexOf(focusRoute);
       const nextRoute = recs[(idx + 1) % recs.length];

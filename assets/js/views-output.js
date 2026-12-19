@@ -490,7 +490,7 @@
         grammarMastered: [], vocabMastered: [], readingDone: [], listeningDone: [],
         typingBest: { wpm: 0, accuracy: 0, sessions: 0 }, typingMistakes: [], vocabReview: [],
         examBest: {}, srs: {}, reviewLog: [], speakingDone: [], writingLog: [],
-        activity: { date: U.todayStr(), count: 0 }, streak: { count: 1, lastDate: U.todayStr() }, lastVisited: []
+        activity: { date: U.todayStr(), count: 0 }, streak: { count: 1, lastDate: U.todayStr() }, checkins: {}, lastVisited: []
       };
       App.saveState();
       window.toast('已重置进度');
