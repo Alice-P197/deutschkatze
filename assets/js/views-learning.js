@@ -712,8 +712,8 @@
      ====================================================================== */
   window.Views.reading = function (root, params) {
     const all = window.DATA_READING || [];
-    const st = U.viewState('reading', { filterLv: 'ALL', activeId: all[0]?.id, showZh: false });
-    if (params && params.id && all.find(r => r.id === params.id)) { st.activeId = params.id; st.showZh = false; }
+    const st = U.viewState('reading', { filterLv: 'ALL', activeId: all[0]?.id, showZh: false, sideScroll: 0 });
+    if (params && params.id && all.find(r => r.id === params.id)) { st.activeId = params.id; st.showZh = false; st.sideScroll = 0; }
 
     function draw() {
       if (window.AudioEngine) window.AudioEngine.stopCurrent();
@@ -823,9 +823,14 @@
         </div>
       `;
 
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; draw(); }));
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; st.sideScroll = 0; draw(); }));
       root.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', () => { st.activeId = b.dataset.rid; st.showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
       root.querySelector('#rZh')?.addEventListener('click', () => { st.showZh = !st.showZh; draw(); });
+      const sideEl = root.querySelector('.ls-side');
+      if (sideEl) {
+        sideEl.scrollTop = st.sideScroll || 0;
+        sideEl.addEventListener('scroll', () => { st.sideScroll = sideEl.scrollTop; }, { passive: true });
+      }
 
       const playBtn = root.querySelector('#rPlay');
       const deBox = root.querySelector('.de-text');
@@ -968,8 +973,8 @@
      ====================================================================== */
   window.Views.listening = function (root, params) {
     const all = window.DATA_LISTENING || [];
-    const st = U.viewState('listening', { filterLv: 'ALL', activeId: all[0]?.id, showText: false, showZh: false });
-    if (params && params.id && all.find(l => l.id === params.id)) { st.activeId = params.id; st.showText = false; st.showZh = false; }
+    const st = U.viewState('listening', { filterLv: 'ALL', activeId: all[0]?.id, showText: false, showZh: false, sideScroll: 0 });
+    if (params && params.id && all.find(l => l.id === params.id)) { st.activeId = params.id; st.showText = false; st.showZh = false; st.sideScroll = 0; }
 
     function draw() {
       const filterLv = st.filterLv, showText = st.showText, showZh = st.showZh;
@@ -1042,11 +1047,16 @@
         </div>
       `;
 
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; draw(); }));
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; st.sideScroll = 0; draw(); }));
       root.querySelectorAll('[data-lid]').forEach(b => b.addEventListener('click', () => { st.activeId = b.dataset.lid; st.showText = false; st.showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
       root.querySelector('#lTr').addEventListener('click', () => { st.showText = !st.showText; draw(); });
       root.querySelector('#lZh')?.addEventListener('click', () => { st.showZh = !st.showZh; draw(); });
       root.querySelector('#lScript').addEventListener('click', () => { if (!st.showText) { st.showText = true; draw(); } });
+      const sideEl = root.querySelector('.ls-side');
+      if (sideEl) {
+        sideEl.scrollTop = st.sideScroll || 0;
+        sideEl.addEventListener('scroll', () => { st.sideScroll = sideEl.scrollTop; }, { passive: true });
+      }
 
       const playBtn = root.querySelector('#lPlay');
       const doPlay = () => playBtn && window.AudioEngine.playLocal(item.audio, playBtn).then(ok => {

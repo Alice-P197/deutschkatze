@@ -116,6 +116,7 @@
         writingText: '',
         showModel: false,
         filterSection: 'ALL',
+        qnavScroll: 0,
         timer: null
       };
       ST.session = session;
@@ -165,7 +166,7 @@
               ${secIds.map(sid => `<button type="button" class="seg-btn ${filterSection === sid ? 'active' : ''}" data-sec="${sid}">${sid === 'lesen' ? '阅读' : sid === 'hoeren' ? '听力' : '语法词汇'} ${counts[sid]?.done || 0}/${counts[sid]?.total || 0}</button>`).join('')}
             </div>
             <span class="spacer"></span>
-            <div class="chips" style="gap:3px;flex-wrap:nowrap;overflow-x:auto;max-width:100%">
+            <div class="chips" id="exQnav" style="gap:3px;flex-wrap:nowrap;overflow-x:auto;max-width:100%">
               ${flat.map((_, i) => `<button type="button" class="qnav-btn ${i === curIdx ? 'active' : ''} ${answers[i] !== null ? 'done' : ''}" data-qnav="${i}" style="width:26px;height:24px;border-radius:4px;border:1px solid var(--border);background:${i === curIdx ? 'var(--accent)' : answers[i] !== null ? 'var(--ok-soft)' : 'var(--surface)'};color:${i === curIdx ? '#fff' : 'var(--text-2)'};font-size:.7rem;font-family:var(--font-mono)">${i + 1}</button>`).join('')}
             </div>
           </div>
@@ -201,6 +202,11 @@
           drawRunner();
         }));
         root.querySelectorAll('[data-qnav]').forEach(b => b.addEventListener('click', () => { session.curIdx = parseInt(b.dataset.qnav, 10); drawRunner(); }));
+        const qnavEl = root.querySelector('#exQnav');
+        if (qnavEl) {
+          qnavEl.scrollLeft = session.qnavScroll || 0;
+          qnavEl.addEventListener('scroll', () => { session.qnavScroll = qnavEl.scrollLeft; }, { passive: true });
+        }
         root.querySelector('#exPrev')?.addEventListener('click', () => { if (session.curIdx > 0) { session.curIdx--; drawRunner(); } });
         root.querySelector('#exNextQ')?.addEventListener('click', () => { if (session.curIdx < flat.length - 1) { session.curIdx++; drawRunner(); } });
 

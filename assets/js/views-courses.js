@@ -21,7 +21,7 @@
   window.Views.courses = function (root) {
     const units = window.DATA_COURSES || [];
     const curTier = String(App.state.tier || 1);
-    const st = U.viewState('courses', { filterTier: curTier, activeUnitId: null, lastTier: curTier });
+    const st = U.viewState('courses', { filterTier: curTier, activeUnitId: null, lastTier: curTier, sideScroll: 0 });
     if (st.lastTier !== curTier) { st.lastTier = curTier; st.filterTier = curTier; st.activeUnitId = null; }
 
     function unitProgress(u) {
@@ -137,9 +137,15 @@
       root.querySelectorAll('[data-ct]').forEach(b => b.addEventListener('click', () => {
         st.filterTier = b.dataset.ct;
         st.activeUnitId = units.find(x => String(x.tier) === st.filterTier)?.id;
+        st.sideScroll = 0;
         draw();
       }));
       root.querySelectorAll('[data-uid]').forEach(b => b.addEventListener('click', () => { st.activeUnitId = b.dataset.uid; draw(); }));
+      const sideEl = root.querySelector('.course-side');
+      if (sideEl) {
+        sideEl.scrollTop = st.sideScroll || 0;
+        sideEl.addEventListener('scroll', () => { st.sideScroll = sideEl.scrollTop; }, { passive: true });
+      }
       root.querySelectorAll('[data-open-grammar]').forEach(b => b.addEventListener('click', () => App.navigate('grammar', { id: b.dataset.openGrammar })));
       root.querySelectorAll('[data-go-tier-vocab]').forEach(b => b.addEventListener('click', () => App.navigate('vocab')));
       root.querySelectorAll('[data-unit-typing]').forEach(b => b.addEventListener('click', () => {

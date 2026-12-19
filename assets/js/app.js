@@ -284,6 +284,15 @@
 
     const hash = '#/' + route + (params && params.id ? '/' + params.id : '');
     if (location.hash !== hash) history.replaceState(null, '', hash);
+    restoreSideNavScroll();
+  }
+
+  let sideNavScroll = 0;
+  function restoreSideNavScroll() {
+    const nav = document.querySelector('.side-nav');
+    if (!nav) return;
+    nav.scrollTop = sideNavScroll;
+    requestAnimationFrame(() => { const n = document.querySelector('.side-nav'); if (n) n.scrollTop = sideNavScroll; });
   }
 
   function parseHash() {
@@ -325,6 +334,8 @@
       }
     }
     if (window.SRS) updateSideStats();
+    const sideNav = document.querySelector('.side-nav');
+    if (sideNav) sideNav.addEventListener('scroll', () => { sideNavScroll = sideNav.scrollTop; }, { passive: true });
 
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => navigate(btn.dataset.route));

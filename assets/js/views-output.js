@@ -30,7 +30,7 @@
   ];
 
   window.Views.speaking = function (root) {
-    const st = U.viewState('speaking', { filterLv: 'ALL', activeId: SPEAK_SET[0].id });
+    const st = U.viewState('speaking', { filterLv: 'ALL', activeId: SPEAK_SET[0].id, sideScroll: 0 });
     let recorder = null, recording = false, recordedUrl = null, recTimer = null, recSec = 0;
     let recTimerEl = null;
 
@@ -97,12 +97,17 @@
         </div>
       `;
 
-      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; draw(); }));
+      root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { st.filterLv = b.dataset.lv; st.sideScroll = 0; draw(); }));
       root.querySelectorAll('[data-sid]').forEach(b => b.addEventListener('click', () => {
         stopRec(true);
         st.activeId = b.dataset.sid;
         draw();
       }));
+      const sideEl = root.querySelector('.ls-side');
+      if (sideEl) {
+        sideEl.scrollTop = st.sideScroll || 0;
+        sideEl.addEventListener('scroll', () => { st.sideScroll = sideEl.scrollTop; }, { passive: true });
+      }
       root.querySelector('#spPlay')?.addEventListener('click', e => {
         const btn = e.currentTarget;
         window.AudioEngine.playLocal(item.audio, btn).then(ok => {
@@ -221,7 +226,7 @@
       { title: 'C1 · 教育与市场', prompt: 'Sollten Universitäten Bildung stärker an wirtschaftlicher Verwertbarkeit ausrichten? (约 180–250 词)', minWords: 180 }
     ];
     let text = localStorage.getItem('sk_writing_draft') || '';
-    const st = U.viewState('writing', { idx: 0, speaking: false, activeSp: SPEAK_SET[0].id, report: null, filterLv: 'ALL' });
+    const st = U.viewState('writing', { idx: 0, speaking: false, activeSp: SPEAK_SET[0].id, report: null, filterLv: 'ALL', sideScroll: 0 });
     let recorder = null, recording = false, recordedUrl = null, recTimer = null, recSec = 0;
 
     function draw() {
@@ -342,6 +347,11 @@
       `;
       root.querySelector('#toggleWrite')?.addEventListener('click', () => { window.AudioEngine.stopCurrent(); st.speaking = false; draw(); });
       root.querySelectorAll('[data-sid]').forEach(b => b.addEventListener('click', () => { window.AudioEngine.stopCurrent(); stopRec(true); st.activeSp = b.dataset.sid; draw(); }));
+      const sideEl = root.querySelector('.ls-side');
+      if (sideEl) {
+        sideEl.scrollTop = st.sideScroll || 0;
+        sideEl.addEventListener('scroll', () => { st.sideScroll = sideEl.scrollTop; }, { passive: true });
+      }
       root.querySelector('#spPlay')?.addEventListener('click', e => {
         const btn = e.currentTarget;
         window.AudioEngine.playLocal(item.audio, btn).then(ok => {
