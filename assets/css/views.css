@@ -395,8 +395,8 @@
 .ls-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; align-items: start; }
 .ls-side {
   display: flex; flex-direction: column; gap: 6px;
-  max-height: calc(100vh - 130px); overflow-y: auto; padding-right: 4px;
-  position: sticky; top: 64px;
+  max-height: calc(100vh - var(--topbar-h, 54px) - var(--vhead-h, 0px) - 24px); overflow-y: auto; padding-right: 4px;
+  position: sticky; top: calc(var(--topbar-h, 54px) + var(--vhead-h, 0px) + 10px);
 }
 .ls-item {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -797,7 +797,7 @@
 
 /* ---------- Courses / Placement / Report / SRS / Speaking / Writing ---------- */
 .course-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
-.course-side { display: flex; flex-direction: column; gap: 6px; }
+.course-side { display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - var(--topbar-h, 54px) - var(--vhead-h, 0px) - 24px); overflow-y: auto; padding-right: 4px; position: sticky; top: calc(var(--topbar-h, 54px) + var(--vhead-h, 0px) + 10px); }
 .course-item {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 11px 12px; text-align: left; cursor: pointer; color: var(--text); transition: all 0.12s;
@@ -869,7 +869,7 @@
   .ls-side { flex-direction: row; overflow-x: auto; max-height: none; position: static; padding-bottom: 4px; }
   .ls-item { min-width: 210px; flex-shrink: 0; }
   .course-layout, .write-layout { grid-template-columns: 1fr; }
-  .course-side { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .course-side { flex-direction: row; overflow-x: auto; padding-bottom: 4px; max-height: none; position: static; }
   .course-item { min-width: 200px; flex-shrink: 0; }
   .report-grid { grid-template-columns: 1fr; }
   .split-layout { grid-template-columns: 1fr; }

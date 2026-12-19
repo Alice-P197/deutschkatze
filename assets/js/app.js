@@ -273,6 +273,7 @@
         wrap.className = 'view-in';
         root.appendChild(wrap);
         fn(wrap, params || {});
+        setupSticky(wrap);
       } else {
         root.innerHTML = '<div class="panel panel-pad">模块未就绪</div>';
       }
@@ -294,6 +295,70 @@
     nav.scrollTop = sideNavScroll;
     requestAnimationFrame(() => { const n = document.querySelector('.side-nav'); if (n) n.scrollTop = sideNavScroll; });
   }
+
+  /* ======================================================================
+     Sticky page header stack: keep title bar + filter bars fixed under topbar
+     ====================================================================== */
+  const STICKY_SEL = '.page-bar, .g-detail-head, .filters, .letter-bar, .select-bar, .std-tabs';
+  let stickyObs = null, stickyRO = null, stickyWrap = null, stickyRaf = 0;
+
+  function measureStickyHead(head, wrap) {
+    if (!head || !wrap) return;
+    const h = Math.round(head.getBoundingClientRect().height);
+    wrap.style.setProperty('--vhead-h', h + 'px');
+  }
+
+  function enhanceSticky(wrap) {
+    if (!wrap || !wrap.isConnected) return;
+    const first = wrap.firstElementChild;
+    if (first && first.classList.contains('v-sticky-head')) {
+      measureStickyHead(first, wrap);
+      return;
+    }
+    if (!first || !(first.matches('.page-bar') || first.matches('.g-detail-head'))) {
+      wrap.style.setProperty('--vhead-h', '0px');
+      return;
+    }
+    const nodes = [];
+    let n = first;
+    while (n && n.nodeType === 1 && n.matches(STICKY_SEL)) {
+      nodes.push(n);
+      n = n.nextElementSibling;
+    }
+    const head = document.createElement('div');
+    head.className = 'v-sticky-head';
+    wrap.insertBefore(head, nodes[0]);
+    nodes.forEach(x => head.appendChild(x));
+    measureStickyHead(head, wrap);
+    if (stickyRO) { try { stickyRO.disconnect(); } catch (e) {} }
+    if (window.ResizeObserver) {
+      stickyRO = new ResizeObserver(() => measureStickyHead(head, wrap));
+      stickyRO.observe(head);
+    }
+  }
+
+  function setupSticky(wrap) {
+    if (stickyObs) { try { stickyObs.disconnect(); } catch (e) {} stickyObs = null; }
+    if (stickyRO) { try { stickyRO.disconnect(); } catch (e) {} stickyRO = null; }
+    stickyWrap = wrap;
+    const run = () => {
+      if (stickyRaf) cancelAnimationFrame(stickyRaf);
+      stickyRaf = requestAnimationFrame(() => {
+        stickyRaf = 0;
+        if (stickyWrap && stickyWrap.isConnected) enhanceSticky(stickyWrap);
+      });
+    };
+    run();
+    if (window.MutationObserver) {
+      stickyObs = new MutationObserver(() => run());
+      stickyObs.observe(wrap, { childList: true });
+    }
+  }
+  window.addEventListener('resize', () => {
+    if (!stickyWrap) return;
+    const head = stickyWrap.querySelector(':scope > .v-sticky-head');
+    measureStickyHead(head, stickyWrap);
+  });
 
   function parseHash() {
     const h = (location.hash || '').replace(/^#\/?/, '');

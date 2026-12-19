@@ -403,3 +403,25 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ==========================================================================
+   Sticky view header stack (page title + filters / toolbars)
+   ========================================================================== */
+.v-sticky-head {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 25;
+  margin: 0 -26px 14px;
+  padding: 8px 26px 10px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 6px 14px -10px rgba(15, 23, 42, 0.18);
+}
+.v-sticky-head > * { margin-bottom: 8px !important; }
+.v-sticky-head > *:last-child { margin-bottom: 0 !important; }
+[data-theme="dark"] .v-sticky-head { box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.5); }
+@media (max-width: 900px) {
+  .v-sticky-head { margin: 0 -14px 10px; padding: 6px 14px 8px; }
+}
