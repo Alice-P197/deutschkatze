@@ -273,6 +273,14 @@
         p.typingMistakes.unshift({ target: item.target, zh: item.zh || item.en || '', level: item.level || '', id: item.id || '', audio: item.audio || '' });
         p.typingMistakes = p.typingMistakes.slice(0, 150);
       }
+      // 错题自动进入 SRS 复习队列 (C)
+      if (item.id && window.SRS && (window.DATA_VOCAB || []).some(v => v.id === item.id)) {
+        try {
+          window.SRS.add(item.id, { due: Date.now() });
+          p.vocabReview = p.vocabReview || [];
+          if (!p.vocabReview.includes(item.id)) p.vocabReview.push(item.id);
+        } catch (e) {}
+      }
     }
 
     function persistRound() {

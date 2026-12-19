@@ -147,9 +147,37 @@
     return stats();
   }
 
+  /** 默认给当前等级补足未学新词，确保 SRS 随时有词可学 */
+  function ensureNewCards(limit) {
+    limit = limit || 10;
+    const srs = ensure();
+    const now = Date.now();
+    let haveNew = 0, haveDue = 0;
+    Object.values(srs).forEach(c => {
+      if (!c) return;
+      if (c.isNew) haveNew++;
+      else if (c.due <= now) haveDue++;
+    });
+    if (haveNew + haveDue >= limit) return 0;
+    const p = window.App.state.progress;
+    const mastered = new Set(p.vocabMastered || []);
+    const tier = window.App.state.tier || 1;
+    const match = (lv) => window.Utils ? window.Utils.matchTier(lv, tier) : true;
+    let need = limit - haveNew;
+    if (need <= 0) return 0;
+    const vocab = (window.DATA_VOCAB || []).filter(v => match(v.level) && !srs[v.id] && !mastered.has(v.id) && v.zh && v.zh !== '—');
+    let added = 0;
+    for (const v of vocab) {
+      if (added >= need) break;
+      add(v.id);
+      added++;
+    }
+    return added;
+  }
+
   window.SRS = {
     DAY,
     ensure, get, add, grade, getDue, getNew, getLearned, dueList,
-    stats, syncReviewToSrs
+    stats, syncReviewToSrs, ensureNewCards
   };
 })();

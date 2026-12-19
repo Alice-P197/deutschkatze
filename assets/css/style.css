@@ -244,7 +244,8 @@ button { cursor: pointer; }
 [data-theme="dark"] .level-select { background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23647187' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .menu-btn { display: none; }
 
-.content { flex: 1; width: 100%; max-width: 1260px; margin: 0 auto; padding: 22px 26px 44px; outline: none; }
+.content { flex: 1; width: 100%; max-width: 1260px; margin: 0 auto; padding: 22px 26px 54px; outline: none; }
+.content.has-sticky-head { padding-top: 0; }
 .view-in { animation: viewIn 0.18s ease; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -307,9 +308,12 @@ button { cursor: pointer; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 .site-footer {
-  margin: 0; padding: 14px 26px; border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 65%, transparent);
-  backdrop-filter: blur(16px);
+  margin: 0; padding: 12px 26px; border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 -6px 16px -12px rgba(15, 23, 42, 0.22);
+  position: sticky; bottom: 0; z-index: 24;
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.75rem; color: var(--text-3);
 }
 .site-footer .f-links { display: flex; gap: 14px; flex-wrap: wrap; }

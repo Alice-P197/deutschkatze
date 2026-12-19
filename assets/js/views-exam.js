@@ -328,8 +328,20 @@
     }
 
     function grade(flat, answers, paper) {
-      let score = 0;
-      flat.forEach((q, i) => { if (answers[i] === q.answer) score++; });
+      let score = 0, addedSrs = 0;
+      const vocabIds = new Set((window.DATA_VOCAB || []).map(v => v.id));
+      flat.forEach((q, i) => {
+        if (answers[i] === q.answer) score++;
+        else if (q.vid && vocabIds.has(q.vid) && window.SRS) {
+          try {
+            window.SRS.add(q.vid, { due: Date.now() });
+            const p = App.state.progress;
+            p.vocabReview = p.vocabReview || [];
+            if (!p.vocabReview.includes(q.vid)) p.vocabReview.push(q.vid);
+            addedSrs++;
+          } catch (e) {}
+        }
+      });
       const total = flat.length || 1;
       const pct = Math.round(score / total * 100);
       const best = App.state.progress.examBest || (App.state.progress.examBest = {});
@@ -337,6 +349,7 @@
       if (!prev || score > prev.score) best[paper.id] = { score, total, pct, date: U.todayStr() };
       App.recordActivity('exam', { id: paper.id, title: `${paper.title} ${score}/${total}` });
       App.saveState();
+      return addedSrs;
     }
 
     function renderSummary(flat, answers, paper) {
@@ -362,7 +375,7 @@
           <div class="res-grid">
             ${Object.keys(bySec).map(sid => `<div class="res-cell"><div class="res-v">${bySec[sid].ok}/${bySec[sid].total}</div><div class="res-k">${secNames[sid] || sid}</div></div>`).join('')}
           </div>
-          ${wrong.length ? `<div class="meta-text" style="margin-top:8px">错题 ${wrong.length} 道，点击题号回看解析</div>` : `<div style="color:var(--ok);font-size:0.84rem;margin-top:6px">全部答对</div>`}
+          ${wrong.length ? `<div class="meta-text" style="margin-top:8px">错题 ${wrong.length} 道，点击题号回看解析${wrong.some(x => x.q && x.q.vid) ? ' · 词汇错题已自动加入 SRS 复习队列' : ''}</div>` : `<div style="color:var(--ok);font-size:0.84rem;margin-top:6px">全部答对</div>`}
         </div>
       `;
     }

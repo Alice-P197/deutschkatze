@@ -117,6 +117,59 @@
     })();
 
     root.innerHTML = `
+      ${(() => {
+        let planSt = null;
+        try {
+          if (window.SRS && window.SRS.ensureNewCards) window.SRS.ensureNewCards(10);
+          planSt = App.planStatus ? App.planStatus() : null;
+        } catch (e) {}
+        if (!planSt) return '';
+        const pr = (window.DATA_READING || []).find(r => r.id === planSt.plan.readingId) || {};
+        const pl = (window.DATA_LISTENING || []).find(l => l.id === planSt.plan.listeningId) || {};
+        const doneN = (planSt.vocabDone ? 1 : 0) + (planSt.readingDone ? 1 : 0) + (planSt.listeningDone ? 1 : 0);
+        const pct = Math.round(doneN / 3 * 100);
+        return `
+        <section class="plan-card panel">
+          <div class="plan-head">
+            <div>
+              <div class="card-kicker">${icon('target', 12)} 今日任务 · 约 15 分钟 · ${TIERS[tier].code} ${TIERS[tier].range}</div>
+              <div class="plan-title">今日 15 分钟学习流</div>
+            </div>
+            <div class="plan-progress-wrap">
+              <div class="plan-progress"><i style="width:${pct}%"></i></div>
+              <span class="meta-text">${doneN}/3 ${planSt.allDone ? '· 已完成 ✓' : ''}${checkedToday ? ' · 今日已打卡' : ' · 做完自动打卡'}</span>
+            </div>
+          </div>
+          <div class="plan-steps">
+            <button type="button" class="plan-step ${planSt.vocabDone ? 'done' : ''}" data-plan="vocab">
+              <span class="plan-step-ico">${planSt.vocabDone ? icon('check', 15) : icon('vocab', 15)}</span>
+              <span class="plan-step-body">
+                <strong>1 · 复习 / 新词 ${planSt.vocabCount}/${planSt.vocabTarget}</strong>
+                <em>间隔复习队列 · ${window.SRS ? window.SRS.stats().due : 0} 到期 · ${window.SRS ? window.SRS.stats().new : 0} 待学</em>
+              </span>
+            </button>
+            <button type="button" class="plan-step ${planSt.readingDone ? 'done' : ''}" data-plan="reading">
+              <span class="plan-step-ico">${planSt.readingDone ? icon('check', 15) : icon('reading', 15)}</span>
+              <span class="plan-step-body">
+                <strong>2 · 阅读 1 篇 ${pr.level ? '· ' + escHtml(pr.level) : ''}</strong>
+                <em>${escHtml(pr.title || pr.titleZh || '分级阅读')}</em>
+              </span>
+            </button>
+            <button type="button" class="plan-step ${planSt.listeningDone ? 'done' : ''}" data-plan="listening">
+              <span class="plan-step-ico">${planSt.listeningDone ? icon('check', 15) : icon('listening', 15)}</span>
+              <span class="plan-step-body">
+                <strong>3 · 听力 1 段 ${pl.level ? '· ' + escHtml(pl.level) : ''}</strong>
+                <em>${escHtml(pl.title || pl.titleZh || '听力训练')}</em>
+              </span>
+            </button>
+          </div>
+          <div class="plan-foot">
+            <button type="button" class="btn btn-primary" id="planStart">${icon('play', 14)} ${planSt.allDone ? (checkedToday ? '今日已完成 · 再练一组' : '今日已完成 · 去打卡') : '一键开始'}</button>
+            <span class="meta-text">三项全部完成后自动为你打卡；每次进入都会从这里接着做。</span>
+          </div>
+        </section>`;
+      })()}
+
       <div class="dash-top">
         <section class="today-card">
           <div class="today-head">
@@ -227,6 +280,21 @@
     `;
 
     root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => App.navigate(b.dataset.go)));
+    root.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
+      const st = App.planStatus();
+      const kind = b.dataset.plan;
+      if (kind === 'vocab') App.navigate('srs');
+      else if (kind === 'reading') App.navigate('reading', st.plan.readingId ? { id: st.plan.readingId } : {});
+      else if (kind === 'listening') App.navigate('listening', st.plan.listeningId ? { id: st.plan.listeningId } : {});
+    }));
+    root.querySelector('#planStart')?.addEventListener('click', () => {
+      const st = App.planStatus();
+      if (!st.vocabDone) return App.navigate('srs');
+      if (!st.readingDone) return App.navigate('reading', st.plan.readingId ? { id: st.plan.readingId } : {});
+      if (!st.listeningDone) return App.navigate('listening', st.plan.listeningId ? { id: st.plan.listeningId } : {});
+      if (!App.isCheckedIn()) { const res = App.doCheckin(); App.navigate('home'); window.toast(`打卡成功 · 连续 ${res.streak} 天`); return; }
+      App.navigate('srs');
+    });
     root.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => {
       App.state.tier = parseInt(b.dataset.tier, 10);
       const sel = document.getElementById('tierSelect');

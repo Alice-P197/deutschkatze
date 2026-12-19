@@ -517,6 +517,7 @@
     const st = U.viewState('srs', { queue: [], idx: 0, flipped: false, sessionDone: 0 });
 
     function buildQueue() {
+      if (window.SRS.ensureNewCards) window.SRS.ensureNewCards(10);
       const due = window.SRS.getDue(30);
       const fresh = window.SRS.getNew(10);
       st.queue = [...due, ...fresh].filter(id => byId.has(id));

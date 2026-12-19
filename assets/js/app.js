@@ -145,6 +145,55 @@
       p.lastVisited = p.lastVisited.slice(0, 6);
     }
     saveState();
+    maybeAutoCheckin();
+  }
+
+  /* ---------------- 今日 15 分钟任务流 (A) ---------------- */
+  function ensureDailyPlan() {
+    const p = App.state.progress;
+    const today = todayStr();
+    const tier = App.state.tier || 1;
+    const match = (lv) => window.Utils ? window.Utils.matchTier(lv, tier) : true;
+    const readings = window.DATA_READING || [];
+    const listenings = window.DATA_LISTENING || [];
+    const rDone = new Set(p.readingDone || []);
+    const lDone = new Set(p.listeningDone || []);
+    let plan = p.plan;
+    if (!plan || plan.date !== today || plan.tier !== tier) {
+      const rPool = readings.filter(x => match(x.level));
+      const lPool = listenings.filter(x => match(x.level));
+      const rPick = rPool.find(x => !rDone.has(x.id)) || rPool[0] || readings[0];
+      const lPick = lPool.find(x => !lDone.has(x.id)) || lPool[0] || listenings[0];
+      plan = {
+        date: today, tier, vocabTarget: 10, autoChecked: false,
+        readingId: rPick ? rPick.id : '',
+        listeningId: lPick ? lPick.id : ''
+      };
+      p.plan = plan;
+    }
+    return plan;
+  }
+
+  function planStatus() {
+    const p = App.state.progress;
+    const plan = ensureDailyPlan();
+    const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+    const vocabCount = (p.reviewLog || []).filter(x => x.t >= dayStart.getTime()).length;
+    const vocabTarget = plan.vocabTarget || 10;
+    const vocabDone = vocabCount >= vocabTarget;
+    const readingDone = !!plan.readingId && (p.readingDone || []).includes(plan.readingId);
+    const listeningDone = !!plan.listeningId && (p.listeningDone || []).includes(plan.listeningId);
+    return { plan, vocabCount, vocabTarget, vocabDone, readingDone, listeningDone, allDone: vocabDone && readingDone && listeningDone };
+  }
+
+  function maybeAutoCheckin() {
+    const st = planStatus();
+    if (st.allDone && !isCheckedIn()) {
+      const res = doCheckin();
+      if (App.state.progress.plan) App.state.progress.plan.autoChecked = true;
+      saveState();
+      toast(`今日任务完成 · 已自动打卡（连续 ${res.streak} 天）`);
+    }
   }
 
   function isCheckedIn(ds) {
@@ -265,6 +314,7 @@
 
     const root = document.getElementById('viewRoot');
     if (!root) return;
+    root.classList.remove('has-sticky-head');
     root.innerHTML = '';
     try {
       const fn = App.views[route];
@@ -310,13 +360,17 @@
 
   function enhanceSticky(wrap) {
     if (!wrap || !wrap.isConnected) return;
+    const host = wrap.parentElement;
     const first = wrap.firstElementChild;
+    const markHost = (has) => { if (host) host.classList.toggle('has-sticky-head', !!has); };
     if (first && first.classList.contains('v-sticky-head')) {
       measureStickyHead(first, wrap);
+      markHost(true);
       return;
     }
     if (!first || !(first.matches('.page-bar') || first.matches('.g-detail-head'))) {
       wrap.style.setProperty('--vhead-h', '0px');
+      markHost(false);
       return;
     }
     const nodes = [];
@@ -330,6 +384,7 @@
     wrap.insertBefore(head, nodes[0]);
     nodes.forEach(x => head.appendChild(x));
     measureStickyHead(head, wrap);
+    markHost(true);
     if (stickyRO) { try { stickyRO.disconnect(); } catch (e) {} }
     if (window.ResizeObserver) {
       stickyRO = new ResizeObserver(() => measureStickyHead(head, wrap));
@@ -466,6 +521,9 @@
   App.saveState = saveState;
   App.recordActivity = recordActivity;
   App.updateSideStats = updateSideStats;
+  App.ensureDailyPlan = ensureDailyPlan;
+  App.planStatus = planStatus;
+  App.maybeAutoCheckin = maybeAutoCheckin;
   App.todayStr = todayStr;
   App.isCheckedIn = isCheckedIn;
   App.doCheckin = doCheckin;

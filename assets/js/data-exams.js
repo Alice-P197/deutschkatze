@@ -69,7 +69,7 @@
         const finalOpts = order.map(i => opts[i]);
         out.push({
           section: '词汇 · 冠词', q: qText, options: finalOpts,
-          answer: order.indexOf(correctIdx),
+          answer: order.indexOf(correctIdx), vid: v.id,
           explain: `${v.de}（${v.zh}）是${v.article === 'der' ? '阳性' : v.article === 'die' ? '阴性' : '中性'}名词，单数第一格冠词为 ${v.article}。`
         });
       } else if (type === 'zh2de') {
@@ -82,7 +82,7 @@
         const entries = shuffleSeeded([v, ...wrong], rng);
         out.push({
           section: '词汇 · 中译德', q: qText, options: entries.map(x => x.de),
-          answer: entries.findIndex(x => x.de === v.de),
+          answer: entries.findIndex(x => x.de === v.de), vid: v.id,
           explain: `${v.de} = ${v.zh}${v.en ? '（' + v.en + '）' : ''}${v.ex ? '；例：' + v.ex : ''}`
         });
       } else {
@@ -95,7 +95,7 @@
         const entries = shuffleSeeded([v, ...wrong], rng);
         out.push({
           section: '词汇 · 德译中', q: qText, options: entries.map(x => x.zh),
-          answer: entries.findIndex(x => x.zh === v.zh),
+          answer: entries.findIndex(x => x.zh === v.zh), vid: v.id,
           explain: `${v.de} 意为“${v.zh}”${v.ex ? '。例句：' + v.ex : ''}`
         });
       }

@@ -8,6 +8,137 @@
   const icon = U.icon;
   const esc = U.escapeHtml;
 
+  /* ======================================================================
+     0. IN-TEXT WORD LOOKUP · 正文点词查词典 / 发音 / 加入复习本 (B)
+     ====================================================================== */
+  let _vocabIdx = null;
+  function vocabIndex() {
+    if (_vocabIdx) return _vocabIdx;
+    const idx = new Map();
+    const add = (k, v) => { k = String(k || '').toLowerCase().trim(); if (k && !idx.has(k)) idx.set(k, v); };
+    (window.DATA_VOCAB || []).forEach(v => {
+      add(v.de, v);
+      if (v.base) add(v.base, v);
+      add(String(v.de || '').replace(/^(der|die|das)\s+/i, ''), v);
+    });
+    _vocabIdx = idx;
+    return idx;
+  }
+  function lookupWord(raw) {
+    const idx = vocabIndex();
+    const w = String(raw || '').replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').toLowerCase();
+    if (!w) return null;
+    if (idx.has(w)) return idx.get(w);
+    const sufs = ['en', 'ern', 'eln', 'n', 'e', 's', 'es', 'er', 'em', 'st', 'te', 'ten', 'tet', 'ste', 'sten', 'test', 'et', 'est'];
+    for (const suf of sufs) {
+      if (w.endsWith(suf) && w.length - suf.length >= 3) {
+        const stem = w.slice(0, -suf.length);
+        const cands = [stem, stem + 'en', stem + 'e', stem.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u'), stem.replace(/a/g, 'ä').replace(/o/g, 'ö').replace(/u/g, 'ü')];
+        for (const c of cands) if (idx.has(c)) return idx.get(c);
+      }
+    }
+    return null;
+  }
+  function closeWordPop() {
+    const el = document.getElementById('wdPop');
+    if (el) el.remove();
+  }
+  function showWordPop(anchorEl, rawWord, opts) {
+    opts = opts || {};
+    closeWordPop();
+    const w = String(rawWord || '').replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
+    if (!w) return;
+    const v = lookupWord(w);
+    const D = window.DICT_FULL || {}, X = window.DICT_EXTRA || {};
+    const keys = [w.toLowerCase(), (v && v.base ? v.base : w).toLowerCase()];
+    let df = null, dx = null;
+    for (const k of keys) {
+      if (!df && D[k]) df = D[k];
+      if (!dx && X[k]) dx = X[k];
+    }
+    const zh = (v && v.zh) || (dx && dx.senses && dx.senses[0] && dx.senses[0].zh) || (df && df.zh_wd) || (df && df.zh_hd && df.zh_hd.slice(0, 2).join('；')) || '';
+    const en = (df && df.en && df.en.slice(0, 2).join('；')) || (v && v.en) || '';
+    const ex = (v && v.ex) || (dx && dx.senses && dx.senses[0] && dx.senses[0].ex) || '';
+    const inReview = v && (App.state.progress.vocabReview || []).includes(v.id);
+    const pop = document.createElement('div');
+    pop.className = 'wd-pop panel';
+    pop.id = 'wdPop';
+    pop.innerHTML = `
+      <div class="wd-pop-head">
+        <strong>${esc(v && v.article ? v.article + ' ' + (v.base || w) : w)}</strong>
+        ${v ? `<span class="tier-tag t${U.tierOf(v.level) || 1}">${esc(v.level)}</span>` : ''}
+        <button type="button" class="ibtn wd-pop-x" id="wdPopClose" aria-label="关闭">${icon('x', 14)}</button>
+      </div>
+      ${zh ? `<div class="wd-pop-zh">${esc(zh)}</div>` : ''}
+      ${en ? `<div class="wd-pop-en">${esc(en)}</div>` : ''}
+      ${ex ? `<div class="wd-pop-ex">${esc(ex)}</div>` : ''}
+      ${!v && !zh && !en ? '<div class="meta-text">本词典暂未收录该词形，可尝试原形。</div>' : ''}
+      <div class="wd-pop-actions">
+        <button type="button" class="btn btn-sm" id="wdPopPlay">${icon('volume', 13)} 发音</button>
+        ${v ? `<button type="button" class="btn btn-sm ${inReview ? 'btn-primary' : ''}" id="wdPopAdd">${icon(inReview ? 'check' : 'star', 13)} ${inReview ? '已在复习本' : '加入复习本'}</button>` : ''}
+        ${opts.onReadFromHere ? `<button type="button" class="btn btn-sm" id="wdPopRead">${icon('play', 13)} 从这里朗读</button>` : ''}
+      </div>`;
+    document.body.appendChild(pop);
+    const r = anchorEl.getBoundingClientRect();
+    const pw = pop.offsetWidth || 280, ph = pop.offsetHeight || 150;
+    let left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(10, Math.min(window.innerWidth - pw - 10, left));
+    let top = r.bottom + 8;
+    if (top + ph > window.innerHeight - 60) top = Math.max(64, r.top - ph - 8);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+    pop.addEventListener('click', e => e.stopPropagation());
+    pop.querySelector('#wdPopClose')?.addEventListener('click', closeWordPop);
+    pop.querySelector('#wdPopPlay')?.addEventListener('click', e => {
+      const btn = e.currentTarget;
+      const realMap = window.VOCAB_REAL_AUDIO || {};
+      const realSrc = v ? (realMap[v.id] || realMap[(v.base || '').toLowerCase()]) : '';
+      const localSrc = v ? `assets/audio/vocab/${v.id}.mp3` : '';
+      const fallback = () => window.AudioEngine.speakFallback(w, btn);
+      if (realSrc) window.AudioEngine.playLocal(realSrc, btn).then(ok => { if (!ok && !btn.classList.contains('is-playing')) { if (localSrc) window.AudioEngine.playLocal(localSrc, btn).then(ok2 => { if (!ok2) fallback(); }); else fallback(); } });
+      else if (localSrc) window.AudioEngine.playLocal(localSrc, btn).then(ok => { if (!ok && !btn.classList.contains('is-playing')) fallback(); });
+      else fallback();
+    });
+    pop.querySelector('#wdPopAdd')?.addEventListener('click', e => {
+      if (!v) return;
+      const p = App.state.progress;
+      p.vocabReview = p.vocabReview || [];
+      const was = p.vocabReview.includes(v.id);
+      if (was) p.vocabReview = p.vocabReview.filter(x => x !== v.id);
+      else { p.vocabReview.push(v.id); if (window.SRS) window.SRS.add(v.id); }
+      App.saveState();
+      const btn = e.currentTarget;
+      btn.classList.toggle('btn-primary', !was);
+      btn.innerHTML = `${icon(!was ? 'check' : 'star', 13)} ${!was ? '已在复习本' : '加入复习本'}`;
+      window.toast(!was ? `已加入复习本 · ${v.de || w}` : `已移出复习本 · ${v.de || w}`);
+    });
+    pop.querySelector('#wdPopRead')?.addEventListener('click', () => { closeWordPop(); if (opts.onReadFromHere) opts.onReadFromHere(); });
+  }
+  // close popover when clicking outside
+  if (!window.__wdPopBound) {
+    window.__wdPopBound = true;
+    document.addEventListener('click', e => {
+      const pop = document.getElementById('wdPop');
+      if (!pop) return;
+      if (e.target.closest('.wd-pop')) return;
+      if (e.target.closest('.rt-w') || e.target.closest('.lk-w')) return;
+      closeWordPop();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWordPop(); });
+  }
+  function renderLinkedWords(text) {
+    const out = []; let last = 0;
+    const re = /[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu;
+    let m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push(esc(text.slice(last, m.index)));
+      out.push(`<span class="lk-w">${esc(m[0])}</span>`);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push(esc(text.slice(last)));
+    return out.join('');
+  }
+
   function pageBar(title, italic, toolsHtml) {
     return `
       <div class="page-bar">
@@ -717,6 +848,7 @@
 
     function draw() {
       if (window.AudioEngine) window.AudioEngine.stopCurrent();
+      closeWordPop();
       const filterLv = st.filterLv, showZh = st.showZh;
       const list = all.filter(r => filterLv === 'ALL' || U.matchTier(r.level, filterLv === '1' ? 'L1' : filterLv === '2' ? 'L2' : filterLv === '3' ? 'L3' : 'L4'));
       if (!list.find(r => r.id === st.activeId)) st.activeId = list[0]?.id;
@@ -928,13 +1060,16 @@
       };
       playBtn?.addEventListener('click', () => startReadingAudio(null));
       deBox?.addEventListener('click', ev => {
-        if (!timing) return;
         const w = ev.target.closest('.rt-w');
         if (!w) return;
-        const ei = parseInt(w.dataset.w, 10);
-        const ti = elToT[ei];
-        if (ti == null || ti < 0) return;
-        startReadingAudio(timing[ti][0] / 1000);
+        ev.stopPropagation();
+        let onRead = null;
+        if (timing) {
+          const ei = parseInt(w.dataset.w, 10);
+          const ti = elToT[ei];
+          if (ti != null && ti >= 0) onRead = () => startReadingAudio(timing[ti][0] / 1000);
+        }
+        showWordPop(w, w.textContent || '', { onReadFromHere: onRead });
       });
       root.querySelectorAll('.r-rate').forEach(b => b.addEventListener('click', () => {
         window.AudioEngine.setRate(parseFloat(b.dataset.rate));
@@ -978,6 +1113,7 @@
 
     function draw() {
       const filterLv = st.filterLv, showText = st.showText, showZh = st.showZh;
+      closeWordPop();
       const list = all.filter(l => filterLv === 'ALL' || U.matchTier(l.level, filterLv === '1' ? 'L1' : filterLv === '2' ? 'L2' : filterLv === '3' ? 'L3' : 'L4'));
       if (!list.find(l => l.id === st.activeId)) st.activeId = list[0]?.id;
       const item = all.find(l => l.id === st.activeId) || all[0];
@@ -1029,7 +1165,7 @@
               </div>
             </div>` : ''}
 
-            <div class="transcript ${showText ? '' : 'blurred'}" id="lScript">${esc(item.transcript)}</div>
+            <div class="transcript ${showText ? '' : 'blurred'}" id="lScript">${renderLinkedWords(item.transcript)}</div>
             ${(showZh && hasZh) ? `<div class="zh-block">${item.zh ? `<p><strong>译文</strong> ${esc(item.zh)}</p>` : ''}${item.en ? `<p style="font-style:italic;opacity:.75"><strong>EN</strong> ${esc(item.en)}</p>` : ''}</div>` : ''}
 
             ${hasVocab ? `<div class="chips" style="margin:10px 0 14px">
@@ -1051,7 +1187,11 @@
       root.querySelectorAll('[data-lid]').forEach(b => b.addEventListener('click', () => { st.activeId = b.dataset.lid; st.showText = false; st.showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
       root.querySelector('#lTr').addEventListener('click', () => { st.showText = !st.showText; draw(); });
       root.querySelector('#lZh')?.addEventListener('click', () => { st.showZh = !st.showZh; draw(); });
-      root.querySelector('#lScript').addEventListener('click', () => { if (!st.showText) { st.showText = true; draw(); } });
+      root.querySelector('#lScript').addEventListener('click', ev => {
+        if (!st.showText) { st.showText = true; draw(); return; }
+        const w = ev.target.closest('.lk-w');
+        if (w) { ev.stopPropagation(); showWordPop(w, w.textContent || ''); }
+      });
       const sideEl = root.querySelector('.ls-side');
       if (sideEl) {
         sideEl.scrollTop = st.sideScroll || 0;
