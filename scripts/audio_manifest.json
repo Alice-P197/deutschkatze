@@ -1,0 +1,2768 @@
+[
+  {
+    "out": "assets/audio/phonetics/p01_1.mp3",
+    "text": "der Vater",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p01_2.mp3",
+    "text": "das Bad",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p01_3.mp3",
+    "text": "die Stadt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p01_4.mp3",
+    "text": "der Apfel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p02_1.mp3",
+    "text": "der See",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p02_2.mp3",
+    "text": "lesen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p02_3.mp3",
+    "text": "der Berg",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p02_4.mp3",
+    "text": "besser",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p03_1.mp3",
+    "text": "lieben",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p03_2.mp3",
+    "text": "der Tiger",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p03_3.mp3",
+    "text": "mit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p03_4.mp3",
+    "text": "die Mitte",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p04_1.mp3",
+    "text": "der Sohn",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p04_2.mp3",
+    "text": "wohnen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p04_3.mp3",
+    "text": "offen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p04_4.mp3",
+    "text": "der Koffer",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p05_1.mp3",
+    "text": "die Uhr",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p05_2.mp3",
+    "text": "der Bruder",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p05_3.mp3",
+    "text": "und",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p05_4.mp3",
+    "text": "der Mund",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p06_1.mp3",
+    "text": "der Käse",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p06_2.mp3",
+    "text": "die Mädchen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p06_3.mp3",
+    "text": "spät",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p06_4.mp3",
+    "text": "die Städte",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p07_1.mp3",
+    "text": "schön",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p07_2.mp3",
+    "text": "das Öl",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p07_3.mp3",
+    "text": "können",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p07_4.mp3",
+    "text": "die Wörter",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p08_1.mp3",
+    "text": "über",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p08_2.mp3",
+    "text": "die Tür",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p08_3.mp3",
+    "text": "fünf",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p08_4.mp3",
+    "text": "müssen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p09_1.mp3",
+    "text": "ein",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p09_2.mp3",
+    "text": "die Arbeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p09_3.mp3",
+    "text": "heißen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p09_4.mp3",
+    "text": "der Mai",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p10_1.mp3",
+    "text": "die Frau",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p10_2.mp3",
+    "text": "das Haus",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p10_3.mp3",
+    "text": "kaufen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p10_4.mp3",
+    "text": "der Baum",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p11_1.mp3",
+    "text": "neu",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p11_2.mp3",
+    "text": "die Freunde",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p11_3.mp3",
+    "text": "die Häuser",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p11_4.mp3",
+    "text": "das Feuer",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p12_1.mp3",
+    "text": "die",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p12_2.mp3",
+    "text": "sie",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p12_3.mp3",
+    "text": "wie",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p12_4.mp3",
+    "text": "das Bier",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p13_1.mp3",
+    "text": "rot",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p13_2.mp3",
+    "text": "die Reise",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p13_3.mp3",
+    "text": "der Vater",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p13_4.mp3",
+    "text": "hier",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p14_1.mp3",
+    "text": "ich",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p14_2.mp3",
+    "text": "die Milch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p14_3.mp3",
+    "text": "das Buch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p14_4.mp3",
+    "text": "das Fach",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p15_1.mp3",
+    "text": "die Schule",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p15_2.mp3",
+    "text": "sprechen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p15_3.mp3",
+    "text": "die Straße",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p15_4.mp3",
+    "text": "der Fisch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p16_1.mp3",
+    "text": "die Zeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p16_2.mp3",
+    "text": "zehn",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p16_3.mp3",
+    "text": "der Zoo",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p16_4.mp3",
+    "text": "die Katze",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p17_1.mp3",
+    "text": "der Wein",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p17_2.mp3",
+    "text": "was",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p17_3.mp3",
+    "text": "viel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p17_4.mp3",
+    "text": "die Vase",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p18_1.mp3",
+    "text": "der Kopf",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p18_2.mp3",
+    "text": "der Apfel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p18_3.mp3",
+    "text": "die Pfanne",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p18_4.mp3",
+    "text": "pfeifen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p19_1.mp3",
+    "text": "ja",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p19_2.mp3",
+    "text": "das Jahr",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p19_3.mp3",
+    "text": "der Hund",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p19_4.mp3",
+    "text": "gehen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p20_1.mp3",
+    "text": "der Apfel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p20_2.mp3",
+    "text": "die Arbeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p20_3.mp3",
+    "text": "ein",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p20_4.mp3",
+    "text": "üben",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p21_1.mp3",
+    "text": "der Tag",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p21_2.mp3",
+    "text": "das Kind",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p21_3.mp3",
+    "text": "die Hand",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p21_4.mp3",
+    "text": "lieb",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p22_1.mp3",
+    "text": "verstehen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p22_2.mp3",
+    "text": "aufstehen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p22_3.mp3",
+    "text": "die Universität",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/phonetics/p22_4.mp3",
+    "text": "Guten Morgen!",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-12%"
+  },
+  {
+    "out": "assets/audio/vocab/w001.mp3",
+    "text": "der Vater",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w002.mp3",
+    "text": "die Mutter",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w003.mp3",
+    "text": "die Familie",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w004.mp3",
+    "text": "der Bruder",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w005.mp3",
+    "text": "die Schwester",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w006.mp3",
+    "text": "das Kind",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w007.mp3",
+    "text": "der Freund",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w008.mp3",
+    "text": "die Freundin",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w009.mp3",
+    "text": "der Mann",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w010.mp3",
+    "text": "die Frau",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w011.mp3",
+    "text": "das Haus",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w012.mp3",
+    "text": "die Wohnung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w013.mp3",
+    "text": "das Zimmer",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w014.mp3",
+    "text": "das Buch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w015.mp3",
+    "text": "der Tisch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w016.mp3",
+    "text": "der Stuhl",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w017.mp3",
+    "text": "das Fenster",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w018.mp3",
+    "text": "die Tür",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w019.mp3",
+    "text": "das Wasser",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w020.mp3",
+    "text": "der Tag",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w021.mp3",
+    "text": "das Brot",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w022.mp3",
+    "text": "die Butter",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w023.mp3",
+    "text": "der Käse",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w024.mp3",
+    "text": "das Ei",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w025.mp3",
+    "text": "der Apfel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w026.mp3",
+    "text": "der Kaffee",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w027.mp3",
+    "text": "der Tee",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w028.mp3",
+    "text": "die Milch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w029.mp3",
+    "text": "das Bier",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w030.mp3",
+    "text": "das Mittagessen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w031.mp3",
+    "text": "das Frühstück",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w032.mp3",
+    "text": "das Abendessen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w033.mp3",
+    "text": "das Restaurant",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w034.mp3",
+    "text": "der Supermarkt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w035.mp3",
+    "text": "der Markt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w036.mp3",
+    "text": "das Geld",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w037.mp3",
+    "text": "der Preis",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w038.mp3",
+    "text": "die Rechnung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w039.mp3",
+    "text": "die Uhr",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w040.mp3",
+    "text": "die Woche",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w041.mp3",
+    "text": "der Monat",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w042.mp3",
+    "text": "das Jahr",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w043.mp3",
+    "text": "der Morgen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w044.mp3",
+    "text": "der Abend",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w045.mp3",
+    "text": "die Nacht",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w046.mp3",
+    "text": "die Stadt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w047.mp3",
+    "text": "das Land",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w048.mp3",
+    "text": "die Straße",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w049.mp3",
+    "text": "der Platz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w050.mp3",
+    "text": "die Schule",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w051.mp3",
+    "text": "das Wetter",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w052.mp3",
+    "text": "die Sonne",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w053.mp3",
+    "text": "der Regen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w054.mp3",
+    "text": "der Schnee",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w055.mp3",
+    "text": "der Bahnhof",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w056.mp3",
+    "text": "die Universität",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w057.mp3",
+    "text": "der Student",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w058.mp3",
+    "text": "die Vorlesung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w059.mp3",
+    "text": "das Seminar",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w060.mp3",
+    "text": "die Prüfung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w061.mp3",
+    "text": "die Sprache",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w062.mp3",
+    "text": "das Wort",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w063.mp3",
+    "text": "der Satz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w064.mp3",
+    "text": "die Grammatik",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w065.mp3",
+    "text": "die Hausaufgabe",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w066.mp3",
+    "text": "die Bibliothek",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w067.mp3",
+    "text": "der Lehrer",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w068.mp3",
+    "text": "die Note",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w069.mp3",
+    "text": "die Frage",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w070.mp3",
+    "text": "die Antwort",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w071.mp3",
+    "text": "die Übung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w072.mp3",
+    "text": "das Wörterbuch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w073.mp3",
+    "text": "der Kurs",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w074.mp3",
+    "text": "der Zug",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w075.mp3",
+    "text": "die U-Bahn",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w076.mp3",
+    "text": "der Bus",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w077.mp3",
+    "text": "das Fahrrad",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w078.mp3",
+    "text": "die Fahrkarte",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w079.mp3",
+    "text": "die Küche",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w080.mp3",
+    "text": "das Bad",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w081.mp3",
+    "text": "das Schlafzimmer",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w082.mp3",
+    "text": "die Miete",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w083.mp3",
+    "text": "der Schlüssel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w084.mp3",
+    "text": "aufräumen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w085.mp3",
+    "text": "einkaufen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w086.mp3",
+    "text": "kochen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w087.mp3",
+    "text": "waschen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w088.mp3",
+    "text": "schlafen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w089.mp3",
+    "text": "frühstücken",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w090.mp3",
+    "text": "die Wäsche",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w091.mp3",
+    "text": "der Nachbar",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w092.mp3",
+    "text": "der Vermieter",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w093.mp3",
+    "text": "die Reise",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w094.mp3",
+    "text": "der Urlaub",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w095.mp3",
+    "text": "das Hotel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w096.mp3",
+    "text": "der Flughafen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w097.mp3",
+    "text": "das Flugzeug",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w098.mp3",
+    "text": "die Karte",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w099.mp3",
+    "text": "das Gepäck",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w100.mp3",
+    "text": "das Meer",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w101.mp3",
+    "text": "der Berg",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w102.mp3",
+    "text": "der See",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w103.mp3",
+    "text": "das Museum",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w104.mp3",
+    "text": "das Konzert",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w105.mp3",
+    "text": "der Film",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w106.mp3",
+    "text": "die Musik",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w107.mp3",
+    "text": "der Sport",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w108.mp3",
+    "text": "reisen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w109.mp3",
+    "text": "schwimmen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w110.mp3",
+    "text": "besuchen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w111.mp3",
+    "text": "die Arbeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w112.mp3",
+    "text": "der Beruf",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w113.mp3",
+    "text": "das Unternehmen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w114.mp3",
+    "text": "der Mitarbeiter",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w115.mp3",
+    "text": "das Büro",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w116.mp3",
+    "text": "das Gehalt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w117.mp3",
+    "text": "die Bewerbung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w118.mp3",
+    "text": "das Vorstellungsgespräch",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w119.mp3",
+    "text": "die Erfahrung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w120.mp3",
+    "text": "die Aufgabe",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w121.mp3",
+    "text": "der Termin",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w122.mp3",
+    "text": "die Besprechung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w123.mp3",
+    "text": "die Nachricht",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w124.mp3",
+    "text": "die Zeitung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w125.mp3",
+    "text": "die Werbung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w126.mp3",
+    "text": "die Meinung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w127.mp3",
+    "text": "die Entscheidung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w128.mp3",
+    "text": "die Verantwortung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w129.mp3",
+    "text": "die Möglichkeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w130.mp3",
+    "text": "der Vorteil",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w131.mp3",
+    "text": "der Nachteil",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w132.mp3",
+    "text": "die Lösung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w133.mp3",
+    "text": "das Ziel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w134.mp3",
+    "text": "der Plan",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w135.mp3",
+    "text": "die Zukunft",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w136.mp3",
+    "text": "sich bewerben",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w137.mp3",
+    "text": "entscheiden",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w138.mp3",
+    "text": "erreichen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w139.mp3",
+    "text": "die Gesundheit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w140.mp3",
+    "text": "die Krankheit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w141.mp3",
+    "text": "der Arzt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w142.mp3",
+    "text": "das Krankenhaus",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w143.mp3",
+    "text": "das Medikament",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w144.mp3",
+    "text": "der Schmerz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w145.mp3",
+    "text": "die Bewegung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w146.mp3",
+    "text": "die Ernährung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w147.mp3",
+    "text": "die Umwelt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w148.mp3",
+    "text": "der Klimawandel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w149.mp3",
+    "text": "die Energie",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w150.mp3",
+    "text": "der Müll",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w151.mp3",
+    "text": "der Verkehr",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w152.mp3",
+    "text": "die Gesellschaft",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w153.mp3",
+    "text": "die Bildung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w154.mp3",
+    "text": "die Regierung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w155.mp3",
+    "text": "die Freiheit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w156.mp3",
+    "text": "der Frieden",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w157.mp3",
+    "text": "die Kultur",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w158.mp3",
+    "text": "das Problem",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w159.mp3",
+    "text": "die Ursache",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w160.mp3",
+    "text": "die Folge",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w161.mp3",
+    "text": "die Entwicklung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w162.mp3",
+    "text": "schützen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w163.mp3",
+    "text": "vermeiden",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w164.mp3",
+    "text": "verbessern",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w165.mp3",
+    "text": "sich erholen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w166.mp3",
+    "text": "die Technologie",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w167.mp3",
+    "text": "die Digitalisierung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w168.mp3",
+    "text": "die Wirtschaft",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w169.mp3",
+    "text": "die Forschung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w170.mp3",
+    "text": "die Wissenschaft",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w171.mp3",
+    "text": "der Einfluss",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w172.mp3",
+    "text": "die Herausforderung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w173.mp3",
+    "text": "die Maßnahme",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w174.mp3",
+    "text": "die Nachfrage",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w175.mp3",
+    "text": "das Angebot",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w176.mp3",
+    "text": "die Kosten",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w177.mp3",
+    "text": "der Gewinn",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w178.mp3",
+    "text": "der Markt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w179.mp3",
+    "text": "die Branche",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w180.mp3",
+    "text": "der Wettbewerb",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w181.mp3",
+    "text": "die Innovation",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w182.mp3",
+    "text": "die Vielfalt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w183.mp3",
+    "text": "die Globalisierung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w184.mp3",
+    "text": "die Nachhaltigkeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w185.mp3",
+    "text": "der Fortschritt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w186.mp3",
+    "text": "die Voraussetzung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w187.mp3",
+    "text": "der Zusammenhang",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w188.mp3",
+    "text": "berücksichtigen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w189.mp3",
+    "text": "ermöglichen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w190.mp3",
+    "text": "erfordern",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w191.mp3",
+    "text": "die Zusammenarbeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w192.mp3",
+    "text": "die Kommunikation",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w193.mp3",
+    "text": "die Vereinbarung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w194.mp3",
+    "text": "die Frist",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w195.mp3",
+    "text": "die Absicht",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w196.mp3",
+    "text": "die Auswirkung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w197.mp3",
+    "text": "die Anforderung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w198.mp3",
+    "text": "die Fähigkeit",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w199.mp3",
+    "text": "die Kenntnis",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w200.mp3",
+    "text": "die Erkenntnis",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w201.mp3",
+    "text": "der Vorschlag",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w202.mp3",
+    "text": "die Kritik",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w203.mp3",
+    "text": "die Kompetenz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w204.mp3",
+    "text": "der Erfolg",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w205.mp3",
+    "text": "das Risiko",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w206.mp3",
+    "text": "der Nutzen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w207.mp3",
+    "text": "der Nachweis",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w208.mp3",
+    "text": "der Vergleich",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w209.mp3",
+    "text": "die Abteilung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w210.mp3",
+    "text": "die Leitung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w211.mp3",
+    "text": "verwirklichen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w212.mp3",
+    "text": "nachvollziehen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w213.mp3",
+    "text": "veranlassen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w214.mp3",
+    "text": "überzeugen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w215.mp3",
+    "text": "abstimmen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w216.mp3",
+    "text": "die These",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w217.mp3",
+    "text": "die Hypothese",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w218.mp3",
+    "text": "die Schlussfolgerung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w219.mp3",
+    "text": "die Begründung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w220.mp3",
+    "text": "der Aspekt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w221.mp3",
+    "text": "der Faktor",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w222.mp3",
+    "text": "die Tendenz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w223.mp3",
+    "text": "der Rückgang",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w224.mp3",
+    "text": "der Anstieg",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w225.mp3",
+    "text": "die Diskrepanz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w226.mp3",
+    "text": "die Tragweite",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w227.mp3",
+    "text": "die Voraussetzung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w228.mp3",
+    "text": "der Sachverhalt",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w229.mp3",
+    "text": "die Maßgabe",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w230.mp3",
+    "text": "die Auseinandersetzung",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w231.mp3",
+    "text": "in Betracht ziehen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w232.mp3",
+    "text": "zur Verfügung stellen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w233.mp3",
+    "text": "in Anspruch nehmen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w234.mp3",
+    "text": "außer Kraft setzen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w235.mp3",
+    "text": "in Frage stellen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w236.mp3",
+    "text": "differenzieren",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w237.mp3",
+    "text": "hervorheben",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w238.mp3",
+    "text": "erörtern",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w239.mp3",
+    "text": "voraussetzen",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w240.mp3",
+    "text": "widerspiegeln",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w241.mp3",
+    "text": "erheblich",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w242.mp3",
+    "text": "unverzichtbar",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w243.mp3",
+    "text": "nachvollziehbar",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w244.mp3",
+    "text": "vorwiegend",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w245.mp3",
+    "text": "zunehmend",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w246.mp3",
+    "text": "unerlässlich",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w247.mp3",
+    "text": "maßgeblich",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w248.mp3",
+    "text": "ambivalent",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w249.mp3",
+    "text": "plausibel",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w250.mp3",
+    "text": "restriktiv",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w251.mp3",
+    "text": "die Ambivalenz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w252.mp3",
+    "text": "die Kohärenz",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w253.mp3",
+    "text": "die Kontroverse",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w254.mp3",
+    "text": "die Implikation",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/vocab/w255.mp3",
+    "text": "die Synthese",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r01.mp3",
+    "text": "Ich heiße Lukas und komme aus Hangzhou. Heute ist mein erster Tag in Berlin. Ich wohne in einer kleinen Wohnung im Zentrum. Die Wohnung ist nicht groß, aber sie ist hell und sauber.\n\nAm Morgen gehe ich in ein kleines Café und esse ein Brötchen mit Käse. Ich trinke einen Kaffee und lese den Stadtplan. Dann fahre ich mit der U-Bahn zum Brandenburger Tor. Viele Menschen machen dort Fotos.\n\nAm Abend schreibe ich meiner Familie eine Nachricht: „Berlin ist wunderschön! Ich bin glücklich.“",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r02.mp3",
+    "text": "Es ist Samstag. Familie Weber steht um acht Uhr auf. Frau Weber frühstückt mit ihren zwei Kindern in der Küche. Herr Weber trinkt Tee und liest die Zeitung.\n\nAm Vormittag geht die Familie auf den Markt. Sie kauft frisches Gemüse, Äpfel und Blumen. Die Kinder möchten auch einen Kuchen. Frau Weber kauft einen Apfelkuchen.\n\nNachmittags spielen die Kinder im Garten Fußball. Am Abend kommen die Großeltern zu Besuch. Alle essen zusammen und sprechen viel. Um zehn Uhr gehen die Kinder ins Bett.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r03.mp3",
+    "text": "Anna möchte am Freitag nach München fahren. Sie kauft am Dienstag eine Fahrkarte im Internet. Die Fahrt kostet neunundvierzig Euro und dauert drei Stunden.\n\nDer Zug fährt um neun Uhr fünfzehn von Gleis drei ab. Anna kommt früh zum Bahnhof und kauft noch ein Wasser. Im Zug sitzt sie am Fenster und hört Musik.\n\nIn München regnet es leider. Anna nimmt die U-Bahn zum Hotel und besucht am Nachmittag ein berühmtes Museum.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r04.mp3",
+    "text": "Münster ist eine Universitätsstadt im Nordwesten Deutschlands. Die Stadt ist klein, aber sehr lebendig. Besonders bekannt ist Münster für seine Fahrräder: Hier gibt es mehr Räder als Einwohner.\n\nViele Studenten fahren jeden Tag mit dem Fahrrad zur Universität. Auch ältere Menschen nutzen das Rad für den Einkauf oder für einen Ausflug in den Park. Rund um die Altstadt gibt es einen beliebten Fahrradring.\n\nAutos sind in der Innenstadt oft langsam, weil die engen Straßen für Fahrräder und Fußgänger reserviert sind. Wer nach Münster kommt, kann sich leicht ein Rad ausleihen und die Stadt auf eigene Faust entdecken.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r05.mp3",
+    "text": "In Deutschland bezahlt man beim Kauf vieler Getränkeflaschen ein zusätzliches „Pfand“. Das bedeutet: Wenn man eine Plastikflasche oder eine Glasflasche kauft, zahlt man zum Beispiel 25 Cent zusätzlich.\n\nWenn die Flasche leer ist, bringt man sie in den Supermarkt zurück. Dort steht ein Automat, der das Pfand erkennt. An der Kasse bekommt man das Geld zurück oder einen Gutschein.\n\nDieses System funktioniert sehr gut. Fast 98 Prozent der Pfandflaschen werden recycelt. Die Flaschen sind oft aus Mehrwegplastik oder Glas und können viele Male neu befüllt werden. So entsteht weniger Müll und die Umwelt wird geschont.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r06.mp3",
+    "text": "In Deutschland gibt es nicht nur Universitäten, sondern auch ein sehr bekanntes Berufsbildungssystem: die duale Ausbildung. „Dual“ heißt „aus zwei Teilen“: Die Jugendlichen lernen an zwei Orten gleichzeitig.\n\nEin Teil der Woche findet in einem Betrieb statt. Dort arbeiten die Auszubildenden praktisch mit und verdienen schon ein kleines Gehalt. An einigen Tagen gehen sie in die Berufsschule und lernen Theorie, Deutsch, Mathematik und Fachkunde.\n\nDie Ausbildung dauert meistens zwei bis dreieinhalb Jahre. Am Ende machen die Jugendlichen eine Prüfung. Viele bleiben danach in ihrer Firma. Dieses System zeigt, warum Deutschland viele gut ausgebildete Fachkräfte hat.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r07.mp3",
+    "text": "Deutschland hat sich zum Ziel gesetzt, seine Stromversorgung schrittweise auf erneuerbare Energien umzustellen. Diesen Prozess nennt man „Energiewende“. Windräder an der Küste, Solaranlagen auf den Dächern und Biogasanlagen auf dem Land spielen dabei eine zentrale Rolle.\n\nEin wichtiger Grund für die Energiewende ist der Klimaschutz. Kohle- und Gaskraftwerke setzen große Mengen Kohlendioxid frei, das den Treibhauseffekt verstärkt. Indem man auf Wind- und Sonnenenergie setzt, will man diese Emissionen deutlich senken.\n\nAllerdings bringt die Umstellung auch Herausforderungen mit sich. Strom aus Wind und Sonne schwankt je nach Wetter, deshalb müssen Netze ausgebaut und Speicher entwickelt werden. Zudem empfinden manche Verbraucher die Strompreise als hoch. Trotzdem unterstützt eine Mehrheit der Bevölkerung den Ausbau erneuerbarer Energien.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r08.mp3",
+    "text": "Seit der Corona-Pandemie hat sich die Arbeitswelt in vielen deutschen Unternehmen verändert. Während früher fast alle Mitarbeiter täglich ins Büro fuhren, gehört das Homeoffice heute für viele Berufstätige zum Alltag.\n\nViele Arbeitnehmer schätzen die neue Flexibilität. Sie sparen Zeit und Geld, weil der Arbeitsweg wegfällt, und können ihre Arbeit besser mit dem Familienleben vereinbaren. Außerdem berichten manche, dass sie zu Hause ungestörter arbeiten können als in einem Großraumbüro.\n\nAuf der anderen Seite klagen nicht wenige Beschäftigte über die fehlende Trennung zwischen Beruf und Freizeit. Wer keinen festen Feierabend einhält, arbeitet leicht zu viel. Hinzu kommt, dass der persönliche Kontakt zu Kollegen und der informelle Austausch in der Kaffeeküche verloren gehen. Deshalb setzen viele Firmen inzwischen auf hybride Modelle, bei denen man einige Tage im Büro und andere Tage zu Hause arbeitet.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r09.mp3",
+    "text": "Wer bereits gut Englisch spricht, hat beim Deutschlernen einen großen Startvorteil. Beide Sprachen gehören zur germanischen Sprachfamilie und teilen viele verwandte Wörter: „house“ und „Haus“, „book“ und „Buch“, „water“ und „Wasser“ sind nur einige Beispiele. Auch die Satzstellung mit dem Verb an zweiter Stelle erinnert an frühere englische Sprachstufen.\n\nDennoch sollte man sich nicht täuschen lassen. Die deutsche Grammatik verlangt ein Bewusstsein für grammatische Fälle, das im modernen Englisch weitgehend verschwunden ist. Im Englischen hört man nur noch bei Pronomen wie „he“ und „him“, ob ein Wort Subjekt oder Objekt ist; im Deutschen verändert sich fast jede Artikelform.\n\nBesonders tückisch sind „falsche Freunde“: „bekommen“ heißt nicht „become“, sondern „to receive“, und „Gift“ bedeutet auf Deutsch „poison“. Wer diese Unterschiede gezielt lernt, macht schnell große Fortschritte – vor allem, wenn er regelmäßig laut liest und kurze Texte auf Deutsch schreibt.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r10.mp3",
+    "text": "Künstliche Intelligenz ist längst keine Zukunftsvision mehr, sondern ein fester Bestandteil unseres Alltags. Ob Sprachassistenten auf dem Smartphone, personalisierte Empfehlungen beim Online-Einkauf oder automatische Übersetzungsprogramme – Algorithmen entscheiden mit, welche Informationen wir sehen und wie wir kommunizieren.\n\nDie Vorteile liegen auf der Hand: Routineaufgaben lassen sich effizienter erledigen, medizinische Diagnosen können präziser gestellt und große Datenmengen schneller analysiert werden. Insbesondere in der Forschung eröffnen sich dadurch Möglichkeiten, die noch vor wenigen Jahrzehnten undenkbar waren.\n\nZugleich wachsen die Bedenken. Wer verantwortet Fehler, wenn ein autonomes Fahrzeug einen Unfall verursacht? Welche Rolle spielen verzerrte Trainingsdaten, die bestehende Vorurteile reproduzieren? Kritiker fordern deshalb verbindliche Transparenzregeln und eine gesellschaftliche Debatte darüber, wo der Einsatz von KI klare Grenzen haben muss. Nur wenn technischer Fortschritt mit ethischer Reflexion einhergeht, kann das Vertrauen der Bevölkerung langfristig erhalten bleiben.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r11.mp3",
+    "text": "In Metropolen wie München, Frankfurt oder Berlin ist bezahlbarer Wohnraum knapp geworden. Wer heute eine Wohnung sucht, steht häufig vor langen Wartelisten und überfüllten Besichtigungsterminen. Die Mieten sind in den vergangenen Jahren deutlich schneller gestiegen als die Einkommen vieler Haushalte.\n\nAls Reaktion auf diese Entwicklung haben einige Städte Maßnahmen ergriffen. Dazu zählen Mietpreisbremsen, strengere Vorgaben für Kurzzeitvermietungen sowie der verstärkte Bau von Sozialwohnungen. Befürworter argumentieren, dass der Staat den Markt regulieren muss, um soziale Spaltung zu verhindern.\n\nÖkonomen warnen jedoch vor den Nebenwirkungen. Wenn Mieten künstlich niedrig gehalten werden, sinke die Bereitschaft privater Investoren, neuen Wohnraum zu schaffen; dadurch verschärfe sich die Knappheit langfristig sogar noch. Eine tragfähige Lösung erfordere daher beides: Investitionen in den Neubau sowie eine gezielte Förderung einkommensschwacher Familien.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r12.mp3",
+    "text": "Sprachkurse trainieren vor allem Alltagssituationen: Bestellungen im Restaurant, Fragen im Zug oder kurze E-Mails. Wer eine Sprache jedoch wirklich beherrschen will – etwa für das Studium oder den Beruf –, kommt an authentischen literarischen Texten kaum vorbei. Romane und Kurzgeschichten enthalten zwar seltene Wörter, zugleich aber verdichten sie Rhythmus, Bildsprache und stilistische Nuancen.\n\nBeim Lesen auf Deutsch lernt man nicht bloß Vokabeln isoliert, sondern beobachtet, wie Wörter im Satz zusammenwirken. Ein Verb mit einer bestimmten Präposition, ein Adjektiv mit ungewöhnlichem Kasus, eine Partizipialkonstruktion – durch das wiederholte Begegnen in sinnvollen Kontexten verankert sich die Struktur im Gedächtnis.\n\nVor allem aber vermittelt Literatur Einblicke in die kulturelle Prägung. Begriffe wie „Feierabend“, „Vereinsleben“ oder „Gemütlichkeit“ lassen sich zwar übersetzen, ihre Konnotationen erschließen sich erst durch Geschichten. Für Englisch- und Germanistikstudierende ist die vergleichende Lektüre daher doppelt wertvoll.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r13.mp3",
+    "text": "Die gegenwärtige Bildungspolitik steht unter dem Druck, Ausbildungsgänge möglichst effizient auf die Anforderungen des Arbeitsmarktes zuzuschneiden. Studiengänge werden verkürzt, Praxisanteile ausgebaut und Kompetenzen in standardisierten Modulen erfasst. Dieser Trend ist nachvollziehbar, verspricht er doch Planbarkeit und wirtschaftliche Verwertbarkeit.\n\nDoch greift eine rein ökonomische Betrachtung zu kurz. Bildung erschöpft sich nicht darin, kurzfristig verwertbares Wissen zu vermitteln. Wer lernt, komplexe Texte zu lesen, unterschiedliche Perspektiven gegeneinander abzuwägen und Widersprüche auszuhalten, erwirbt genau jene Fähigkeiten, die in einer ungewissen Zukunft unverzichtbar sind.\n\nHinzu kommt: Sprachen und Geisteswissenschaften schulen nicht nur technisches Können, sondern auch historisches Bewusstsein und empathische Urteilskraft. Angesichts einer zunehmend polarisierten Öffentlichkeit könnte die Fähigkeit, sich in fremde Argumente einzudenken, an gesellschaftlichem Wert gewinnen. Eine vorausschauende Bildungspolitik sollte daher weder auf reine Nützlichkeit noch auf abgehobene Idealbildung setzen, sondern beides miteinander vermitteln.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/reading/r14.mp3",
+    "text": "Es war einmal ein kleines Mädchen, das hatten alle Leute lieb, die es nur ansahen, am allerliebsten aber hatte es seine Großmutter; die wußte gar nicht, was sie dem Kinde alles geben sollte. Einmal schenkte sie ihm ein Käppchen von rotem Sammet, und weil ihm das so wohl stand und es nichts anders mehr tragen wollte, hieß es nur das Rotkäppchen.\n\nDa sprach die Mutter: „Komm, Rotkäppchen, da hast du ein Stück Kuchen und eine Flasche Wein, bring das der Großmutter hinaus; sie ist krank und schwach und wird sich daran laben. Mach dich auf, bevor es heiß wird, und wenn du hinauskommst, so geh hübsch sittsam und lauf nicht vom Wege ab, sonst fällst du und zerbrichst das Glas, und die Großmutter hat nichts.“",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l01.mp3",
+    "text": "Guten Tag! Was möchten Sie bestellen? — Ich möchte gern einen Kaffee und ein Stück Apfelkuchen, bitte. — Mit Milch und Zucker? — Nur mit Milch, ohne Zucker. — Sehr gern. Das macht sechs Euro fünfzig. — Kann ich mit Karte bezahlen? — Ja, natürlich. Bitte schön!",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l02.mp3",
+    "text": "Entschuldigung, wo ist der Bahnhof? — Gehen Sie hier geradeaus bis zur Ampel. Dann biegen Sie links ab. Der Bahnhof ist auf der rechten Seite, direkt neben dem Hotel. — Ist es weit? — Nein, nur fünf Minuten zu Fuß. — Vielen Dank! — Gern geschehen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l03.mp3",
+    "text": "Ich heiße Mia und arbeite in einer Buchhandlung. Ich stehe jeden Tag um sechs Uhr dreißig auf. Zuerst frühstücke ich und trinke einen Tee. Um acht Uhr fahre ich mit dem Bus zur Arbeit. Die Buchhandlung öffnet um neun Uhr. Mittags esse ich mit meinen Kollegen in einem kleinen Restaurant. Um achtzehn Uhr bin ich wieder zu Hause.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l04.mp3",
+    "text": "Guten Tag, ich interessiere mich für die Zweizimmerwohnung. — Herzlich willkommen! Die Wohnung ist 58 Quadratmeter groß und liegt im zweiten Stock. Sie hat einen Balkon und eine Einbauküche. — Wie hoch ist die Miete? — Die Kaltmiete beträgt 650 Euro, dazu kommen 120 Euro Nebenkosten. — Ist die Wohnung ab dem ersten Mai frei? — Ja, genau. Die Kaution beträgt zwei Monatsmieten.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l05.mp3",
+    "text": "Was führt Sie heute zu mir? — Ich fühle mich seit drei Tagen nicht gut. Ich habe Halsschmerzen, Husten und leichte Kopfschmerzen. — Haben Sie auch Fieber gemessen? — Ja, heute Morgen hatte ich 38,2 Grad. — Bitte öffnen Sie den Mund. Ihr Hals ist stark gerötet. Sie haben eine Erkältung. Bleiben Sie drei Tage im Bett und trinken Sie viel Wasser. Ich verschreibe Ihnen ein Medikament gegen die Schmerzen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l06.mp3",
+    "text": "Hast du schon Pläne für das lange Wochenende? — Ja, wir fahren mit dem Zug nach Lübeck und weiter an die Ostsee. — Wie schön! Wo wollt ihr übernachten? — In einer kleinen Pension direkt am Strand. Wir wollen Fahrräder ausleihen und jeden Tag am Meer spazieren gehen. — Glaubst du, das Wetter wird gut? — Die Vorhersage sagt Sonne und zwanzig Grad. Nur am Sonntagabend soll es regnen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l07.mp3",
+    "text": "Frau Chen, vielen Dank, dass Sie zu uns gekommen sind. Können Sie uns kurz etwas über Ihren Werdegang erzählen? — Sehr gern. Ich habe in China Germanistik studiert und anschließend zwei Jahre als Übersetzerin bei einem Technologieunternehmen gearbeitet. Jetzt möchte ich mein Wissen im internationalen Projektmanagement einsetzen. — Was ist für Sie die größte Herausforderung bei dieser Stelle? — Ich denke, die unterschiedlichen Erwartungen der Kunden zu koordinieren und gleichzeitig die Termine einzuhalten. — Und warum sollten wir uns für Sie entscheiden? — Weil ich nicht nur sprachlich sicher bin, sondern auch strukturiert arbeite und unter Druck ruhig bleibe.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l08.mp3",
+    "text": "Achtung, eine Information für alle Reisenden: Der ICE 572 nach Frankfurt am Main hat leider zwanzig Minuten Verspätung. Grund dafür ist eine technische Störung im Bereich Fulda. Reisende mit Anschlusszügen wenden sich bitte an den Servicepunkt auf Gleis sieben. Außerdem bitten wir Sie zu beachten, dass der Wagen zwölf heute außer Betrieb ist. Wir entschuldigen uns für die Unannehmlichkeiten.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l09.mp3",
+    "text": "Kaum ist der November vorbei, öffnen in fast jeder deutschen Stadt die Weihnachtsmärkte. Überall riecht es nach gebrannten Mandeln, Zimtsternen und Glühwein. Die Stände mit handgefertigtem Holzschmuck und Lebkuchen ziehen jedes Jahr Millionen Besucher an. Ursprünglich entstanden diese Märkte im Mittelalter, um den Bürgern vor Weihnachten Waren für den Winter zu verkaufen. Heute stehen jedoch weniger Einkäufe, sondern das gemeinschaftliche Beisammensein und die festliche Atmosphäre im Mittelpunkt.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l10.mp3",
+    "text": "Immer mehr europäische Städte diskutieren darüber, ihre Innenstädte weitgehend vom Autoverkehr zu befreien. Befürworter verweisen auf eine bessere Luftqualität, mehr Platz für Fußgänger und eine höhere Aufenthaltsqualität in den Einkaufsstraßen. Händler äußern hingegen Sorge, dass Kunden aus dem Umland wegbleiben könnten, wenn sie nicht direkt vor dem Geschäft parken dürfen. Studien aus mehreren Städten deuten allerdings darauf hin, dass Fußgängerzonen langfristig sogar den Umsatz steigern, weil Passanten häufiger spontan einkaufen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l11.mp3",
+    "text": "Soziale Netzwerke ermöglichen es heute jedem Einzelnen, Nachrichten in Sekundenschnelle zu verbreiten. Diese Demokratisierung der Kommunikation hat zweifellos Vorteile, erleichtert jedoch zugleich die Verbreitung gezielter Falschinformationen. Besonders problematisch ist, dass Algorithmen emotionale Inhalte bevorzugen, weil sie mehr Klicks und Reaktionen erzeugen. Medienpädagogen empfehlen daher, Quellen konsequent zu prüfen, Bilder zurückzusuchen und bei scheinbar eindeutigen Schlagzeilen zunächst innezuhalten, bevor man sie teilt.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/listening/l12.mp3",
+    "text": "Lange Zeit galt Mehrsprachigkeit in manchen Bildungssystemen eher als Hindernis denn als Bereicherung. Neuere neurowissenschaftliche Untersuchungen zeichnen jedoch ein anderes Bild: Wer regelmäßig zwischen mehreren Sprachen wechselt, trainiert ständig exekutive Kontrollprozesse wie Aufmerksamkeitssteuerung und Inhibition. Zudem erweitert jede weitere Sprache nicht nur den Wortschatz, sondern auch das Repertoire an Perspektiven. Entscheidend ist allerdings, dass Sprachen nicht gegeneinander ausgespielt werden; nachhaltige Mehrsprachigkeit entsteht durch Wertschätzung und kontinuierliche Nutzung.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/daily/d1.mp3",
+    "text": "Sprachen sind Brücken zwischen Kulturen und Denkweisen.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/daily/d2.mp3",
+    "text": "Übung macht den Meister – auch bei den vier Fällen.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/daily/d3.mp3",
+    "text": "Wer eine Sprache lernt, gewinnt eine neue Perspektive auf die Welt.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/daily/d4.mp3",
+    "text": "Heute ist der beste Tag, um mit dem ersten Kapitel zu beginnen.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/daily/d5.mp3",
+    "text": "Kleine tägliche Schritte führen sicher zum großen Ziel.",
+    "voice": "de-DE-ConradNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g01_1.mp3",
+    "text": "Der Mann liest ein Buch.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g01_2.mp3",
+    "text": "Die Stadt hat ein Museum.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g01_3.mp3",
+    "text": "Das Kind spielt im Garten.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g02_1.mp3",
+    "text": "Ich lerne Deutsch an der Universität.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g02_2.mp3",
+    "text": "Arbeitest du heute im Büro?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g02_3.mp3",
+    "text": "Wie heißt du?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g03_1.mp3",
+    "text": "Ich bin Student und wohne in Hangzhou.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g03_2.mp3",
+    "text": "Haben Sie einen Moment Zeit?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g03_3.mp3",
+    "text": "Es wird kälter.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g04_1.mp3",
+    "text": "Der Lehrer erklärt den Studenten den Text.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g04_2.mp3",
+    "text": "Ich sehe einen schwarzen Hund im Park.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g04_3.mp3",
+    "text": "Hast du einen Kugelschreiber?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g05_1.mp3",
+    "text": "Das Buch liegt auf dem Tisch. (Wo?)",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g05_2.mp3",
+    "text": "Ich lege das Buch auf den Tisch. (Wohin?)",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g05_3.mp3",
+    "text": "Wir fahren in die Stadt und bleiben im Hotel.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g06_1.mp3",
+    "text": "Das ist nicht mein Regenschirm.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g06_2.mp3",
+    "text": "Ich habe keine Zeit.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g06_3.mp3",
+    "text": "Sie kommt heute nicht.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g07_1.mp3",
+    "text": "Am Montag stehe ich immer um sieben Uhr auf.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g07_2.mp3",
+    "text": "Ich muss heute meine Hausaufgaben machen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g07_3.mp3",
+    "text": "Darf ich Sie etwas fragen?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g08_1.mp3",
+    "text": "Heute lernen wir die deutsche Grammatik.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g08_2.mp3",
+    "text": "Wann fährt der nächste Zug nach München?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g08_3.mp3",
+    "text": "Sprechen Sie Englisch? — Ja, ein bisschen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g09_1.mp3",
+    "text": "Gestern habe ich einen Film gesehen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g09_2.mp3",
+    "text": "Wir sind letzten Sommer nach Wien gefahren.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g09_3.mp3",
+    "text": "Hast du schon gefrühstückt?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g10_1.mp3",
+    "text": "Als Kind lebte ich in einer kleinen Stadt.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g10_2.mp3",
+    "text": "Früher war alles einfacher.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g10_3.mp3",
+    "text": "Er konnte gestern nicht kommen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g11_1.mp3",
+    "text": "Kannst du mir bitte helfen?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g11_2.mp3",
+    "text": "Das Geschenk gefällt meiner Mutter sehr.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g11_3.mp3",
+    "text": "Ich gebe dem Lehrer die Hausaufgaben.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g12_1.mp3",
+    "text": "Seit einem Jahr wohne ich in Hangzhou.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g12_2.mp3",
+    "text": "Nach dem Frühstück fahre ich mit dem Fahrrad zur Arbeit.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g12_3.mp3",
+    "text": "Ohne meinen Ausweis kann ich nicht einchecken.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g13_1.mp3",
+    "text": "Ich freue mich auf das Wochenende.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g13_2.mp3",
+    "text": "Wir treffen uns vor dem Bahnhof.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g13_3.mp3",
+    "text": "Putzt du dir die Zähne?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g14_1.mp3",
+    "text": "Ich lerne Deutsch, weil ich in Deutschland studieren möchte.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g14_2.mp3",
+    "text": "Er sagt, dass er morgen keine Zeit hat.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g14_3.mp3",
+    "text": "Ich möchte keinen Tee, sondern einen Kaffee.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g15_1.mp3",
+    "text": "Berlin ist größer als Hamburg.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g15_2.mp3",
+    "text": "Ich trinke lieber Tee als Kaffee.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g15_3.mp3",
+    "text": "Das ist der höchste Berg in Deutschland.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g16_1.mp3",
+    "text": "Eine gute Freundin hat mir ein tolles Buch empfohlen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g16_2.mp3",
+    "text": "Mit kaltem Wasser wäscht er sich das Gesicht.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g16_3.mp3",
+    "text": "Die neuen Studenten wohnen in einem modernen Gebäude.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g17_1.mp3",
+    "text": "Das ist der Mann, der neben mir wohnt.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g17_2.mp3",
+    "text": "Die Frau, der ich geholfen habe, ist meine Nachbarin.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g17_3.mp3",
+    "text": "Die Stadt, in der ich studiert habe, liegt am Rhein.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g18_1.mp3",
+    "text": "In Deutschland wird viel Bier getrunken.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g18_2.mp3",
+    "text": "Das Museum wurde 1830 eröffnet.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g18_3.mp3",
+    "text": "Das Fenster ist bereits geöffnet.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g19_1.mp3",
+    "text": "Wenn ich in Berlin wohnen würde, wäre ich jeden Tag im Museum.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g19_2.mp3",
+    "text": "Könnten Sie mir bitte den Weg zum Bahnhof zeigen?",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g19_3.mp3",
+    "text": "An deiner Stelle würde ich das Angebot annehmen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g20_1.mp3",
+    "text": "Worauf wartest du? — Ich warte auf meinen Freund.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g20_2.mp3",
+    "text": "Ich freue mich sehr über Ihre Hilfe.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g20_3.mp3",
+    "text": "Ob wir wandern gehen, hängt vom Wetter ab.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g21_1.mp3",
+    "text": "Wegen des schlechten Wetters bleiben wir zu Hause.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g21_2.mp3",
+    "text": "Trotz der Kälte schwimmen sie im See.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g21_3.mp3",
+    "text": "Das Wetter war schlecht, deshalb haben wir das Picknick abgesagt.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g22_1.mp3",
+    "text": "Die ständig steigenden Lebenshaltungskosten belasten viele Familien.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g22_2.mp3",
+    "text": "Der gestern aus Tokio angekommene Flug hat Verspätung.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g22_3.mp3",
+    "text": "Das in Fachkreisen viel diskutierte Gesetz tritt bald in Kraft.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g23_1.mp3",
+    "text": "Diese Frage lässt sich nicht in zwei Sätzen beantworten.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g23_2.mp3",
+    "text": "Die Formulare sind vollständig und leserlich auszufüllen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g23_3.mp3",
+    "text": "Für Studenten ist der Eintritt häufig kostenlos, sodass das Museum gut erreichbar ist.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g24_1.mp3",
+    "text": "Die zunehmende Digitalisierung verändert die Arbeitswelt grundlegend.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g24_2.mp3",
+    "text": "Die Teilnahme an der Konferenz setzt gute Deutschkenntnisse voraus.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g24_3.mp3",
+    "text": "Die Verbesserung der Luftqualität ist eine dringende Aufgabe.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g25_1.mp3",
+    "text": "Je intensiver man eine Sprache nutzt, desto schneller vergisst man sie nicht.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g25_2.mp3",
+    "text": "Obwohl es stark regnete, besuchten wir das Freilichtmuseum.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g25_3.mp3",
+    "text": "Man fördert kritisches Denken, indem man offene Fragen stellt.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g26_1.mp3",
+    "text": "Der Experte betont, die Digitalisierung sei eine Chance für den Mittelstand.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g26_2.mp3",
+    "text": "Die Polizei meldete, der Fahrer habe nicht angehalten.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g26_3.mp3",
+    "text": "Viele Forscher fordern, mehr in erneuerbare Energien zu investieren.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g27_1.mp3",
+    "text": "Wenn wir früher losgefahren wären, hätten wir den Zug noch erreicht.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g27_2.mp3",
+    "text": "Ohne deine Unterstützung hätte ich das Projekt nicht abschließen können.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g28_1.mp3",
+    "text": "Streng genommen erfüllt der Entwurf nicht alle Kriterien.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g28_2.mp3",
+    "text": "Gemessen an den Erwartungen fiel die Bilanz überraschend positiv aus.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g29_1.mp3",
+    "text": "Bei der Planung sollte man auch ökologische Faktoren in Betracht ziehen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g29_2.mp3",
+    "text": "Die Hochschule stellt den Studierenden moderne Labore zur Verfügung.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g30_1.mp3",
+    "text": "Aufgrund der zunehmenden Urbanisierung verschärft sich die Wohnungsknappheit in Großstädten.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g30_2.mp3",
+    "text": "Zwar bringt die Digitalisierung Effizienzgewinne, jedoch birgt sie auch soziale Herausforderungen.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  },
+  {
+    "out": "assets/audio/sentences/g30_3.mp3",
+    "text": "Zusammenfassend lässt sich festhalten, dass lebenslanges Lernen an Bedeutung gewinnt.",
+    "voice": "de-DE-KatjaNeural",
+    "rate": "-8%"
+  }
+]

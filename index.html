@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小黑喵德语学习室 · Schwarzkatze Deutsch</title>
+  <meta name="description" content="黑喵德语：四等级 A1–C1 交互式德语学习与全真模拟测评。">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/views.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="side-brand" id="sideBrand" role="button" tabindex="0" aria-label="总览">
+        <div class="side-brand-mark"><img src="assets/img/logo-mark.png" alt="黑喵德语"></div>
+        <span class="side-brand-name">小黑喵德语学习室</span>
+      </div>
+
+      <nav class="side-nav" aria-label="学习模块">
+        <div class="side-group-label">学习</div>
+        <button type="button" class="nav-item" data-route="home" data-tip="总览" aria-label="总览"><span class="nav-ico" data-ico="home"></span><span class="nav-label">总览</span></button>
+        <button type="button" class="nav-item" data-route="courses" data-tip="主题课程" aria-label="主题课程"><span class="nav-ico" data-ico="bookOpen"></span><span class="nav-label">课程</span><span class="nav-count" id="navCoursesCount">16</span></button>
+        <button type="button" class="nav-item" data-route="srs" data-tip="间隔复习" aria-label="间隔复习"><span class="nav-ico" data-ico="target"></span><span class="nav-label">复习</span><span class="nav-count" id="navSrsCount">0</span></button>
+        <button type="button" class="nav-item" data-route="phonetics" data-tip="语音室" aria-label="语音室"><span class="nav-ico" data-ico="audio"></span><span class="nav-label">语音</span><span class="nav-count" id="navPhoneticsCount">31</span></button>
+        <button type="button" class="nav-item" data-route="grammar" data-tip="语法百科" aria-label="语法百科"><span class="nav-ico" data-ico="grammar"></span><span class="nav-label">语法</span><span class="nav-count" id="navGrammarCount">34</span></button>
+        <button type="button" class="nav-item" data-route="vocab" data-tip="核心词汇" aria-label="核心词汇"><span class="nav-ico" data-ico="vocab"></span><span class="nav-label">词汇</span><span class="nav-count" id="navVocabCount">—</span></button>
+
+        <div class="side-group-label">训练</div>
+        <button type="button" class="nav-item" data-route="reading" data-tip="分级阅读" aria-label="分级阅读"><span class="nav-ico" data-ico="reading"></span><span class="nav-label">阅读</span><span class="nav-count" id="navReadingCount">24</span></button>
+        <button type="button" class="nav-item" data-route="listening" data-tip="听力训练" aria-label="听力训练"><span class="nav-ico" data-ico="listening"></span><span class="nav-label">听力</span><span class="nav-count" id="navListeningCount">22</span></button>
+        <button type="button" class="nav-item" data-route="typing" data-tip="打字练习" aria-label="打字练习"><span class="nav-ico" data-ico="keyboard"></span><span class="nav-label">打字</span></button>
+        <button type="button" class="nav-item" data-route="writing" data-tip="写作与跟读" aria-label="写作与跟读"><span class="nav-ico" data-ico="fileText"></span><span class="nav-label">写作口语</span></button>
+
+        <div class="side-group-label">测评与资料</div>
+        <button type="button" class="nav-item" data-route="exam" data-tip="等级测评" aria-label="等级测评"><span class="nav-ico" data-ico="exam"></span><span class="nav-label">测评</span><span class="nav-count" id="navExamCount">20</span></button>
+        <button type="button" class="nav-item" data-route="report" data-tip="学习报告" aria-label="学习报告"><span class="nav-ico" data-ico="sparkles"></span><span class="nav-label">报告</span></button>
+        <button type="button" class="nav-item" data-route="materials" data-tip="专业教材" aria-label="专业教材"><span class="nav-ico" data-ico="library"></span><span class="nav-label">教材</span><span class="nav-count">25+</span></button>
+        <button type="button" class="nav-item" data-route="corpus" data-tip="真实语料" aria-label="真实语料"><span class="nav-ico" data-ico="corpus"></span><span class="nav-label">语料</span><span class="nav-count">5.8k</span></button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="side-stat" title="连续学习天数">
+          <span class="nav-ico" data-ico="flame"></span>
+          <span>连续</span>
+          <strong id="sideStreak" style="font-family:var(--font-mono);margin-left:auto;color:var(--text)">1 天</strong>
+        </div>
+        <div class="side-stat" title="今日练习进度">
+          <span>进度</span>
+          <div class="bar"><i id="sideFill"></i></div>
+          <span id="sideGoal" style="font-family:var(--font-mono);font-size:0.72rem">0/30</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="ibtn menu-btn" id="menuBtn" title="导航" aria-label="导航"><span data-ico="menu"></span></button>
+        <button type="button" class="ibtn collapse-btn" id="collapseBtn" title="收起侧栏" aria-label="收起侧栏"></button>
+        <span class="topbar-title" id="topbarTitle">总览</span>
+        <div class="topbar-right">
+          <select class="level-select" id="tierSelect" title="学习等级" aria-label="学习等级">
+            <option value="1">L1 入门 A1–A2</option>
+            <option value="2">L2 进阶 B1</option>
+            <option value="3">L3 高阶 B2</option>
+            <option value="4">L4 精通 C1</option>
+          </select>
+          <button type="button" class="ibtn bordered" id="replayIntroBtn" title="等级引导" aria-label="等级引导"></button>
+          <button type="button" class="ibtn bordered" id="themeBtn" title="暗夜模式" aria-label="暗夜模式"></button>
+        </div>
+      </header>
+
+      <main class="content" id="viewRoot" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <span>© 2026 小黑喵德语学习室 · Schwarzkatze Deutsch</span>
+        <div class="f-links">
+          <a href="#/materials">资料来源</a>
+          <a href="#/exam">考试指南</a>
+          <a href="#/corpus">开放语料</a>
+        </div>
+        <div class="f-right">
+          <a href="#" id="backTopBtn">返回顶部 ↑</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Open corpora & reference data -->
+  <script src="assets/data/tatoeba_de_cmn.js"></script>
+  <script src="assets/data/tatoeba_de_eng.js"></script>
+  <script src="assets/data/grimm_grammar.js"></script>
+  <script src="assets/data/coerll_audio_list.js"></script>
+  <!-- Course data -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/tts.js"></script>
+  <script src="assets/js/srs.js"></script>
+  <script src="assets/js/data-phonetics.js"></script>
+  <script src="assets/js/data-grammar.js"></script>
+  <script src="assets/js/data-grammar-extra.js"></script>
+  <script src="assets/js/data-grammar-more.js"></script>
+  <script src="assets/js/data-vocab.js"></script>
+  <script src="assets/js/data-reading-listening.js"></script>
+  <script src="assets/js/data-reading-listening-extra.js"></script>
+  <script src="assets/js/data-reading-long.js"></script>
+  <script src="assets/js/data-reading-more.js"></script>
+  <script src="assets/js/data-reading-more2.js"></script>
+  <script src="assets/js/data-listening-more.js"></script>
+  <script src="assets/js/data-listening-more2.js"></script>
+  <script src="assets/js/data-phonetics-extra.js"></script>
+  <script src="assets/js/data-phonetics-more.js"></script>
+  <script src="assets/js/data-exam-materials.js"></script>
+  <script src="assets/js/data-exam-bank.js"></script>
+  <script src="assets/js/data-exam-writing-extra.js"></script>
+  <script src="assets/js/data-exams.js"></script>
+  <script src="assets/js/data-courses.js"></script>
+  <script src="assets/js/data-dictionary.js"></script>
+  <script src="assets/js/data-dict-full.js"></script>
+  <script src="assets/js/data-vocab-audio-real.js"></script>
+  <script src="assets/js/data-authentic.js"></script>
+  <!-- App & views -->
+  <script src="assets/js/views-dashboard.js"></script>
+  <script src="assets/js/views-learning.js"></script>
+  <script src="assets/js/views-typing.js"></script>
+  <script src="assets/js/views-exam.js"></script>
+  <script src="assets/js/views-courses.js"></script>
+  <script src="assets/js/views-output.js"></script>
+  <script src="assets/js/onboarding.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

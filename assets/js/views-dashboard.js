@@ -1,0 +1,219 @@
+/* ==========================================================================
+   View: Dashboard · Minimalist Studio Home
+   ========================================================================== */
+(function () {
+  const DAILY = [
+    {
+      de: 'Sprachen sind Brücken zwischen Kulturen und Denkweisen.',
+      zh: '语言是文化与思维方式之间的桥梁。',
+      audio: 'assets/audio/daily/d1.mp3'
+    },
+    {
+      de: 'Übung macht den Meister – auch bei den vier Fällen.',
+      zh: '熟能生巧——德语四格也是如此。',
+      audio: 'assets/audio/daily/d2.mp3'
+    },
+    {
+      de: 'Wer eine Sprache lernt, gewinnt eine neue Perspektive auf die Welt.',
+      zh: '学习一门语言，就获得了一种看世界的新视角。',
+      audio: 'assets/audio/daily/d3.mp3'
+    },
+    {
+      de: 'Heute ist der beste Tag, um mit dem ersten Kapitel zu beginnen.',
+      zh: '今天就是翻开第一章的最佳日子。',
+      audio: 'assets/audio/daily/d4.mp3'
+    },
+    {
+      de: 'Kleine tägliche Schritte führen sicher zum großen Ziel.',
+      zh: '每天迈出一小步，必将稳健抵达大目标。',
+      audio: 'assets/audio/daily/d5.mp3'
+    }
+  ];
+
+  const TIER_RECS = {
+    1: ['phonetics', 'grammar', 'vocab', 'typing'],
+    2: ['grammar', 'reading', 'listening', 'typing'],
+    3: ['grammar', 'reading', 'listening', 'exam'],
+    4: ['grammar', 'reading', 'listening', 'corpus']
+  };
+
+  const MODULES = [
+    { route: 'courses', icon: 'bookOpen', name: '主题课程', meta: '四等级主线单元 · 诊断分班' },
+    { route: 'srs', icon: 'target', name: '间隔复习', meta: 'SRS 记忆调度 · 到期复习' },
+    { route: 'phonetics', icon: 'audio', name: '语音室', meta: '音素卡片 · 字母表 · 听辨自测' },
+    { route: 'grammar', icon: 'grammar', name: '语法百科', meta: '卡片式 · 性数格到 C1 学术语法' },
+    { route: 'vocab', icon: 'vocab', name: '核心词汇', meta: '词典式详情 · 首字母/主题 · 复习本' },
+    { route: 'reading', icon: 'reading', name: '分级阅读', meta: 'A1–C1 分级长文 · 译文 · 朗读' },
+    { route: 'listening', icon: 'listening', name: '听力训练', meta: '对话 · 广播 · 讲座 · 双语字幕' },
+    { route: 'typing', icon: 'keyboard', name: '打字练习', meta: '词义 · 听音 · 语境 · 句子 · 听写 · 复习' },
+    { route: 'writing', icon: 'fileText', name: '写作与跟读', meta: '写作诊断 · 录音跟读' },
+    { route: 'exam', icon: 'exam', name: '等级测评', meta: '全真模拟卷 · 随机组卷' },
+    { route: 'report', icon: 'sparkles', name: '学习报告', meta: '数据图表 · 导入导出' },
+    { route: 'materials', icon: 'library', name: '专业教材', meta: '开放授权教材与讲义' },
+    { route: 'corpus', icon: 'corpus', name: '真实语料', meta: 'Tatoeba 德中 / 德英双语' }
+  ];
+
+  window.Views = window.Views || {};
+  window.Views.home = function (root) {
+    const { icon, escHtml, TIERS, tierOf, matchTier } = window.Utils;
+    const App = window.App;
+    const p = App.state.progress;
+    const tier = App.state.tier || 1;
+    const daily = DAILY[new Date().getDate() % DAILY.length];
+
+    const gAll = window.DATA_GRAMMAR, vAll = window.DATA_VOCAB, rAll = window.DATA_READING, lAll = window.DATA_LISTENING;
+    const gSet = new Set(p.grammarMastered || []);
+    const vSet = new Set(p.vocabMastered || []);
+    const rSet = new Set(p.readingDone || []);
+    const lSet = new Set(p.listeningDone || []);
+
+    const tierStats = (t) => {
+      const tg = gAll.filter(x => matchTier(x.level, t)).length;
+      const td = gAll.filter(x => matchTier(x.level, t) && gSet.has(x.id)).length;
+      const tv = vAll.filter(x => matchTier(x.level, t)).length;
+      const tvd = vAll.filter(x => matchTier(x.level, t) && vSet.has(x.id)).length;
+      const tr = rAll.filter(x => matchTier(x.level, t)).length;
+      const trd = rAll.filter(x => matchTier(x.level, t) && rSet.has(x.id)).length;
+      const tl = lAll.filter(x => matchTier(x.level, t)).length;
+      const tld = lAll.filter(x => matchTier(x.level, t) && lSet.has(x.id)).length;
+      const total = tg + tv + tr + tl;
+      const done = td + tvd + trd + tld;
+      return { tg, td, tv, tvd, tr, trd, tl, tld, total, done, pct: total ? Math.round(done / total * 100) : 0 };
+    };
+
+    const recs = TIER_RECS[tier] || TIER_RECS[1];
+    const focusRoute = recs.find(r => r !== 'typing' && r !== 'exam' && r !== 'corpus') || recs[0];
+    const focusMod = MODULES.find(m => m.route === focusRoute) || MODULES[0];
+    const focusMeta = {
+      phonetics: '22 音素 · 长短元音与 ä ö ü',
+      grammar: `${TIERS[tier].range} 语法精讲与测验`,
+      vocab: `${TIERS[tier].range} 核心词汇 · 带发音`,
+      reading: `${TIERS[tier].range} 分级阅读与译文`,
+      listening: `${TIERS[tier].range} 听力精练与字幕`,
+      typing: '词汇、句子与听写训练',
+      exam: '限时模拟与逐题解析',
+      corpus: '5,837 句对检索与打字'
+    }[focusRoute] || '';
+
+    const visitedRoutes = { phonics: 'phonetics', grammar: 'grammar', vocab: 'vocab', reading: 'reading', listening: 'listening', typing: 'typing', exam: 'exam' };
+
+    root.innerHTML = `
+      <div class="dash-top">
+        <section class="today-card">
+          <div class="today-head">
+            <span class="card-kicker">${icon('sparkles', 13)} 每日一句</span>
+            <button class="ibtn bordered" id="dPlay" data-tip="朗读" aria-label="朗读">${icon('volume', 15)}</button>
+          </div>
+          <div class="today-de">${escHtml(daily.de)}</div>
+          <div class="today-zh">${escHtml(daily.zh)}</div>
+          <div class="today-row">
+            <button class="btn btn-sm btn-primary" id="dType">${icon('keyboard', 14)} 打字</button>
+            <button class="btn btn-sm" data-go="corpus">${icon('corpus', 14)} 语料库</button>
+            <button class="btn btn-sm" data-go="listening">${icon('listening', 14)} 听力</button>
+          </div>
+        </section>
+
+        <section class="focus-card">
+          <div class="focus-main">
+            <div class="focus-ico">${icon(focusMod.icon, 20)}</div>
+            <div style="min-width:0;flex:1">
+              <div class="card-kicker">${icon('target', 12)} 当前推荐 · ${TIERS[tier].code} ${TIERS[tier].label}</div>
+              <div class="focus-title">${focusMod.name}</div>
+              <div class="focus-meta">${escHtml(focusMeta)}</div>
+            </div>
+          </div>
+          <div class="today-row">
+            <button class="btn btn-primary btn-sm" id="focusGo">${icon('play', 13)} 开始</button>
+            <button class="btn btn-sm" id="focusChange">${icon('shuffle', 13)} 推荐内容</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><span class="v">${gSet.size}<small style="font-weight:400;color:var(--text-3)">/${gAll.length}</small></span><span class="k">语法</span></div>
+        <div class="stat-box"><span class="v">${vSet.size}<small style="font-weight:400;color:var(--text-3)">/${vAll.length}</small></span><span class="k">词汇</span></div>
+        <div class="stat-box"><span class="v">${rSet.size + lSet.size}<small style="font-weight:400;color:var(--text-3)">/${rAll.length + lAll.length}</small></span><span class="k">读写听</span></div>
+        <div class="stat-box"><span class="v">${p.typingBest.wpm || 0}<small style="font-weight:400;color:var(--text-3)"> WPM</small></span><span class="k">打字最佳</span></div>
+      </div>
+
+      <div class="today-loop panel panel-pad" style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div><strong style="font-family:var(--font-display);font-size:1.05rem">今日学习闭环</strong> <span class="meta-text" style="margin-left:8px">到期复习 ${window.SRS ? window.SRS.stats().due : 0} · 待学 ${window.SRS ? window.SRS.stats().new : 0}</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-go="srs">${icon('target', 12)} 间隔复习</button>
+            <button type="button" class="chip" data-go="courses">${icon('bookOpen', 12)} 主题课程</button>
+            <button type="button" class="chip" data-go="writing">${icon('fileText', 12)} 写作 / 跟读</button>
+            <button type="button" class="chip" data-go="placement">${icon('sparkles', 12)} 等级诊断</button>
+            <button type="button" class="chip" data-go="report">${icon('target', 12)} 学习报告</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h3>四等级路径</h3><span class="meta-text">点击切换当前等级</span></div>
+      <div class="tiers-grid">
+        ${[1, 2, 3, 4].map(id => {
+          const t = TIERS[id];
+          const st = tierStats(id);
+          return `
+            <button class="tier-card ${id === tier ? 'active' : ''}" data-tier="${id}">
+              <div class="tier-card-top">
+                <span class="tier-tag t${id}">${t.code} · ${t.range}</span>
+                <span class="tc-range">${st.pct}%</span>
+              </div>
+              <h4>${t.label}</h4>
+              <div class="tc-bar"><i style="width:${st.pct}%"></i></div>
+              <div class="tc-sub">${st.done}/${st.total} · ${t.short}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="sec-head"><h3>学习模块</h3></div>
+      <div class="mod-grid">
+        ${MODULES.map(m => `
+          <button class="mod-tile" data-go="${m.route}">
+            <span class="mod-tile-ico">${icon(m.icon, 17)}</span>
+            <span class="mod-tile-body">
+              <span class="mod-tile-name" style="display:block">${m.name}</span>
+              <span class="mod-tile-meta">${m.meta}</span>
+            </span>
+            ${icon('arrowRight', 14)}
+          </button>
+        `).join('')}
+      </div>
+
+      ${(p.lastVisited || []).length ? `
+        <div class="sec-head"><h3>最近</h3></div>
+        <div class="chips">
+          ${p.lastVisited.slice(0, 6).map(x => `<button class="chip" data-go="${visitedRoutes[x.kind] || 'home'}">${icon('clock', 12)} ${escHtml(x.title || x.kind)}</button>`).join('')}
+        </div>
+      ` : ''}
+    `;
+
+    root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => App.navigate(b.dataset.go)));
+    root.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => {
+      App.state.tier = parseInt(b.dataset.tier, 10);
+      const sel = document.getElementById('tierSelect');
+      if (sel) sel.value = String(App.state.tier);
+      App.saveState();
+      App.navigate('home');
+    }));
+
+    root.querySelector('#focusGo')?.addEventListener('click', () => App.navigate(focusRoute));
+    root.querySelector('#focusChange')?.addEventListener('click', () => {
+      const idx = recs.indexOf(focusRoute);
+      const nextRoute = recs[(idx + 1) % recs.length];
+      App.navigate(nextRoute);
+    });
+
+    root.querySelector('#dPlay')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      window.AudioEngine.playLocal(daily.audio, btn).then(ok => {
+        if (!ok && !btn.classList.contains('is-playing')) window.AudioEngine.speakFallback(daily.de, btn);
+      });
+    });
+    root.querySelector('#dType')?.addEventListener('click', () => {
+      App.navigate('typing', { mode: 'sentence', customSentence: daily.de, customZh: daily.zh });
+    });
+  };
+})();
