@@ -241,18 +241,18 @@
         `)}
         <div class="write-layout">
           <section class="panel write-main">
-            <div class="filters" style="margin-bottom:10px">
+            <div class="filters" style="margin-bottom:14px">
               <div class="seg" role="group">
                 ${samples.map((x, i) => `<button type="button" class="seg-btn ${i === idx ? 'active' : ''}" data-sample="${i}">${esc(x.title.split(' · ')[0])}</button>`).join('')}
               </div>
-              <span style="margin-left:auto;font-size:0.82rem;color:var(--text-2)"><strong>${esc(s.title)}</strong></span>
+              <span style="margin-left:auto;font-size:0.9rem;color:var(--text-2)"><strong>${esc(s.title)}</strong></span>
             </div>
-            <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-2)">${esc(s.prompt)}</p>
-            <textarea id="wrText" class="input" style="width:100%;height:240px;padding:12px;font-family:var(--font-body);font-size:1.02rem;line-height:1.75;resize:vertical" placeholder="用德语在这里写作…">${esc(text)}</textarea>
-            <div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">
-              <button type="button" class="btn btn-primary btn-sm" id="wrCheck">${icon('check', 14)} 诊断</button>
-              <button type="button" class="btn btn-sm" id="wrClear">清空</button>
-              <span class="meta-text" style="margin-left:auto">${d.wc} 词 · 目标 ≥ ${s.minWords} 词</span>
+            <p class="write-prompt">${esc(s.prompt)}</p>
+            <textarea id="wrText" class="input write-textarea" placeholder="用德语在这里写作…">${esc(text)}</textarea>
+            <div class="write-bar">
+              <button type="button" class="btn btn-primary" id="wrCheck">${icon('check', 14)} 诊断</button>
+              <button type="button" class="btn" id="wrClear">清空</button>
+              <span class="meta-text" style="margin-left:auto;font-size:0.88rem">${d.wc} 词 · 目标 ≥ ${s.minWords} 词</span>
             </div>
             ${report ? `<div class="type-result" style="margin-top:12px;background:${report.score >= 80 ? 'var(--ok-soft)' : 'var(--warn-soft)'};border-color:${report.score >= 80 ? 'color-mix(in srgb,var(--ok) 40%,transparent)' : 'color-mix(in srgb,var(--warn) 40%,transparent)'}">
               <h4 style="color:${report.score >= 80 ? 'var(--ok)' : 'var(--warn)'}">诊断得分 ${report.score} / 100</h4>
@@ -269,7 +269,7 @@
           <aside class="write-side">
             <div class="panel side-panel">
               <h4>诊断规则</h4>
-              <div class="meta-text" style="line-height:1.7;font-size:0.78rem">检查：词数达标、句数与句长、逻辑连接词覆盖、句子首字母大写、名词大写、英语混写、标点与高频重复词。</div>
+              <div class="rules-text">检查：词数达标、句数与句长、逻辑连接词覆盖、句子首字母大写、名词大写、英语混写、标点与高频重复词。</div>
             </div>
             ${history.length ? `<div class="panel side-panel"><h4>历史记录</h4>${history.slice(0, 6).map(h => `<div class="stat-line"><span>${esc(h.title)}</span><strong>${h.score} 分</strong></div>`).join('')}</div>` : ''}
           </aside>

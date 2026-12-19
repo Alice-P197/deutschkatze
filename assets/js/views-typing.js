@@ -769,32 +769,34 @@
 
       if (state.mode === 'dictation') {
         return `
+          <div class="type-body">
           <div class="type-prompt">
             <div class="tp-meta">
               <span>听写 · 听音频写出完整德语</span>
               <span class="spacer"></span>
-              <button type="button" class="ibtn" id="tpPlay" title="播放发音" aria-label="播放发音">${icon('volume', 16)}</button>
+              <button type="button" class="ibtn bordered" id="tpPlay" title="播放发音" aria-label="播放发音">${icon('volume', 16)}</button>
               ${lvBadge}
             </div>
             <div class="tp-main">${esc(item.target.length ? '仔细听辨元音长短、词尾与空格' : '')}</div>
             <div class="tp-sub">按 Enter 核对</div>
           </div>
-          <div style="position:relative;margin-bottom:10px">
-            <input type="text" class="input" id="tpDictInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(state.dictInput)}" placeholder="输入听到的德语..." style="width:100%;height:46px;font-family:var(--font-mono);font-size:1.22rem;padding:0 14px">
+          <div style="position:relative">
+            <input type="text" class="input" id="tpDictInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(state.dictInput)}" placeholder="输入听到的德语..." style="width:100%;height:64px;font-family:var(--font-mono);font-size:1.5rem;padding:0 20px">
           </div>
           <div class="umlaut-bar">
             ${['ä','ö','ü','ß','Ä','Ö','Ü'].map(c => `<button type="button" class="umlaut-key" data-ch="${c}">${c}</button>`).join('')}
-            <button type="button" class="umlaut-key" data-ch=" " title="空格" aria-label="空格" style="min-width:46px">␣</button>
-            <button type="button" class="umlaut-key" data-ch="BACKSPACE" title="退格" aria-label="退格">${icon('backspace', 14)}</button>
+            <button type="button" class="umlaut-key" data-ch=" " title="空格" aria-label="空格" style="min-width:54px">␣</button>
+            <button type="button" class="umlaut-key" data-ch="BACKSPACE" title="退格" aria-label="退格">${icon('backspace', 15)}</button>
           </div>
           <div class="type-fb" id="tpFb"></div>
           <div class="type-foot">
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-primary btn-sm" id="tpCheck" ${state.dictChecked ? 'disabled' : ''}>核对</button>
               <button type="button" class="btn btn-sm" id="tpReveal" ${state.dictChecked ? 'disabled' : ''}>看答案</button>
               <button type="button" class="btn btn-ghost btn-sm" id="tpSkip">跳过</button>
             </div>
             <button type="button" class="btn btn-sm" id="tpNext" disabled>下一题 ${icon('right', 14)}</button>
+          </div>
           </div>
         `;
       }
@@ -810,7 +812,7 @@
       } else if (state.mode === 'cloze') {
         promptTitle = item.clozeText || `______（${item.zh}）`;
         promptSub = item.zh ? `词义：${item.zh}` : '';
-        titleStyle = 'font-family:var(--font-body);font-weight:600;font-size:1.08rem;';
+        titleStyle = 'font-family:var(--font-body);font-weight:600;font-size:1.38rem;';
       } else if (state.mode === 'sentence') {
         promptTitle = item.zh || item.en || '跟打句子';
         promptSub = item.zh && item.en ? item.en : (item.level ? `${item.level} 句子` : '');
@@ -822,12 +824,13 @@
       const showHintBtn = !!item.masked && state.mode !== 'sentence';
 
       return `
+        <div class="type-body">
         <div class="type-prompt">
           <div class="tp-meta">
             <span>${state.mode === 'meaning' ? '看释义写德语' : state.mode === 'audio' ? '听音拼写' : state.mode === 'cloze' ? '语境填空' : state.mode === 'sentence' ? '句子跟打' : '复习本回想'}</span>
             <span class="spacer"></span>
-            <button type="button" class="ibtn" id="tpPlay" title="播放发音" aria-label="播放发音">${icon('volume', 16)}</button>
-            ${showHintBtn ? `<button type="button" class="ibtn" id="tpHintBtn" title="提示下一个字母" aria-label="提示下一个字母">${icon('info', 16)}</button>` : ''}
+            <button type="button" class="ibtn bordered" id="tpPlay" title="播放发音" aria-label="播放发音">${icon('volume', 16)}</button>
+            ${showHintBtn ? `<button type="button" class="ibtn bordered" id="tpHintBtn" title="提示下一个字母" aria-label="提示下一个字母">${icon('info', 16)}</button>` : ''}
             ${lvBadge}
           </div>
           <div class="tp-main" style="${titleStyle}">${esc(promptTitle)}</div>
@@ -839,17 +842,18 @@
 
         <div class="umlaut-bar">
           ${['ä','ö','ü','ß','Ä','Ö','Ü'].map(c => `<button type="button" class="umlaut-key" data-ch="${c}">${c}</button>`).join('')}
-          <button type="button" class="umlaut-key" data-ch=" " title="空格" aria-label="空格" style="min-width:46px">␣</button>
-          <button type="button" class="umlaut-key" data-ch="BACKSPACE" title="退格" aria-label="退格">${icon('backspace', 14)}</button>
+          <button type="button" class="umlaut-key" data-ch=" " title="空格" aria-label="空格" style="min-width:54px">␣</button>
+          <button type="button" class="umlaut-key" data-ch="BACKSPACE" title="退格" aria-label="退格">${icon('backspace', 15)}</button>
         </div>
 
         <div class="type-fb" id="tpFb"></div>
         <div class="type-foot">
           <span class="meta-text">已输入 <strong id="tpTyped">${state.typed.length}</strong> / ${item.target.length} 字符${state.hinted ? ` · 已用提示 ${state.hinted} 次` : ''}</span>
-          <div style="display:flex;gap:6px">
+          <div style="display:flex;gap:8px">
             <button type="button" class="btn btn-ghost btn-sm" id="tpSkip">跳过</button>
             <button type="button" class="btn btn-sm" id="tpNext" disabled>下一题 ${icon('right', 14)}</button>
           </div>
+        </div>
         </div>
       `;
     }
