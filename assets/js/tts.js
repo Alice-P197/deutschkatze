@@ -45,12 +45,14 @@
 
   /**
    * Play a local audio file. Returns Promise resolving on end or null if failed.
+   * opts: { onTime(t, dur), onStop(), startAt(seconds), restart }
    */
-  function playLocal(src, btnEl) {
+  function playLocal(src, btnEl, opts) {
+    opts = opts || {};
     if (!src) return Promise.resolve(false);
     const isSame = state.currentAudio && state.currentAudio.dataset.src === src && !state.currentAudio.paused;
     stopCurrent();
-    if (isSame) return Promise.resolve(false);
+    if (isSame && !opts.restart) return Promise.resolve(false);
 
     const audio = new Audio();
     audio.dataset.src = src;
@@ -58,15 +60,34 @@
     audio.volume = state.volume;
     audio.playbackRate = getRate();
 
+    let rafId = 0;
+    let settled = false;
+    const callOpt = (name, a, b) => {
+      if (typeof opts[name] === 'function') {
+        try { opts[name](a, b); } catch (e) {}
+      }
+    };
+    const stopFrame = () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    };
+    const frame = () => {
+      if (state.currentAudio !== audio || audio.paused || audio.ended) { rafId = 0; return; }
+      callOpt('onTime', audio.currentTime || 0, isFinite(audio.duration) ? audio.duration : 0);
+      rafId = requestAnimationFrame(frame);
+    };
+    const startFrame = () => {
+      stopFrame();
+      if (typeof opts.onTime === 'function') rafId = requestAnimationFrame(frame);
+    };
+
     const restoreBtn = () => {
+      if (state.currentAudio !== audio) return;
       if (btnEl) {
         btnEl.classList.remove('is-playing');
         btnEl.textContent = btnEl.dataset.origIcon || '▶';
       }
-      if (state.currentAudio === audio) {
-        state.currentAudio = null;
-        state.currentBtn = null;
-      }
+      state.currentAudio = null;
+      state.currentBtn = null;
     };
 
     if (btnEl) {
@@ -78,17 +99,46 @@
     state.currentBtn = btnEl || null;
 
     return new Promise((resolve) => {
-      audio.addEventListener('ended', () => { restoreBtn(); resolve(true); });
-      audio.addEventListener('error', () => { restoreBtn(); resolve(false); });
-      audio.addEventListener('pause', () => {
-        if (audio.currentTime === 0 || audio.ended) restoreBtn();
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        stopFrame();
+        callOpt('onStop');
+        resolve(ok);
+      };
+      audio.addEventListener('play', startFrame);
+      audio.addEventListener('playing', () => {
+        if (!rafId) callOpt('onTime', audio.currentTime || 0, isFinite(audio.duration) ? audio.duration : 0);
+        startFrame();
       });
+      audio.addEventListener('timeupdate', () => {
+        if (!rafId) callOpt('onTime', audio.currentTime || 0, isFinite(audio.duration) ? audio.duration : 0);
+      });
+      audio.addEventListener('ended', () => { restoreBtn(); finish(true); });
+      audio.addEventListener('error', () => { restoreBtn(); finish(false); });
+      audio.addEventListener('pause', () => {
+        if (audio.ended) return;
+        restoreBtn();
+        finish(false);
+      });
+      const seekStart = () => {
+        if (opts.startAt > 0) {
+          try { audio.currentTime = opts.startAt; } catch (e) {}
+        }
+      };
+      if (opts.startAt > 0) {
+        audio.addEventListener('loadedmetadata', seekStart, { once: true });
+        if (audio.readyState >= 1) seekStart();
+      }
       audio.src = src;
       const p = audio.play();
       if (p && typeof p.then === 'function') {
-        p.catch(() => {
+        p.then(() => {
+          if (opts.startAt > 0 && audio.readyState >= 1 && audio.currentTime < 0.05) seekStart();
+          startFrame();
+        }).catch(() => {
           restoreBtn();
-          resolve(false);
+          finish(false);
         });
       }
     });

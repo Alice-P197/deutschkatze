@@ -15,18 +15,18 @@
      1. SPEAKING · 跟读/口语输出与录音自评
      ====================================================================== */
   const SPEAK_SET = [
-    { id: 'sp01', lv: 'A1', de: 'Guten Morgen! Wie geht es Ihnen?', zh: '早上好！您好吗？', audio: 'assets/audio/sentences/g08_1.mp3', tip: '注意 Guten Morgen 中元音的平稳与句尾降调。' },
-    { id: 'sp02', lv: 'A1', de: 'Ich heiße Anna und komme aus China.', zh: '我叫安娜，来自中国。', audio: 'assets/audio/sentences/g02_1.mp3', tip: 'heißen 中 ei 读 [aɪ̯]，ch 读 [ç]。' },
-    { id: 'sp03', lv: 'A1', de: 'Der Tisch ist neu, die Lampe ist alt und das Fenster ist groß.', zh: '桌子是新的，台灯是旧的，窗户很大。', audio: 'assets/audio/sentences/g00a_1.mp3', tip: '注意 der/die/das 的清晰区分。' },
-    { id: 'sp04', lv: 'A1', de: 'Am Montag stehe ich immer um sieben Uhr auf.', zh: '周一我总是七点起床。', audio: 'assets/audio/sentences/g07_1.mp3', tip: '可分动词前缀 auf 在句尾重读。' },
-    { id: 'sp05', lv: 'A2', de: 'Gestern habe ich einen Film gesehen.', zh: '昨天我看了一部电影。', audio: 'assets/audio/sentences/g09_1.mp3', tip: 'gesehen 第二音节重读，长音 e 要到位。' },
-    { id: 'sp06', lv: 'A2', de: 'Kannst du mir bitte helfen?', zh: '你能帮我一下吗？', audio: 'assets/audio/sentences/g11_1.mp3', tip: 'helfen 中 h 送气，词尾 -en 轻读。' },
-    { id: 'sp07', lv: 'B1', de: 'Ich lerne Deutsch, weil ich in Deutschland studieren möchte.', zh: '我学德语，因为我想去德国读书。', audio: 'assets/audio/sentences/g14_1.mp3', tip: 'weil 从句尾位动词 möchte 降调收尾。' },
-    { id: 'sp08', lv: 'B1', de: 'In Deutschland wird viel Bier getrunken.', zh: '在德国人们喝很多啤酒。', audio: 'assets/audio/sentences/g18_1.mp3', tip: 'getrunken 中 tr 送气、词尾 -en 轻读。' },
-    { id: 'sp09', lv: 'B2', de: 'Die ständig steigenden Lebenshaltungskosten belasten viele Familien.', zh: '持续攀升的生活成本让许多家庭不堪重负。', audio: 'assets/audio/sentences/g22_1.mp3', tip: '长名词短语要划分意群，steigenden 的 st 读 [ʃt]。' },
-    { id: 'sp10', lv: 'B2', de: 'Das Problem lässt sich leicht lösen.', zh: '这个问题很容易解决。', audio: 'assets/audio/sentences/g23_2.mp3', tip: 'lösen 中 ö 先发 e 再圆唇。' },
-    { id: 'sp11', lv: 'C1', de: 'Streng genommen erfüllt der Entwurf nicht alle Anforderungen der Ausschreibung.', zh: '严格来说，这份方案并未满足招标的所有要求。', audio: 'assets/audio/sentences/g47_1.mp3', tip: '注意 erfüllt 中 ü 的圆唇与词尾 t 清音。' },
-    { id: 'sp12', lv: 'C1', de: 'Je intensiver man eine Sprache nutzt, desto schneller vergisst man sie nicht.', zh: '一门语言用得越频繁，就越不容易忘记。', audio: 'assets/audio/sentences/g25_1.mp3', tip: 'desto 后比较级需重读，注意语速与停顿。' }
+    { id: 'sp01', lv: 'A1', de: 'Guten Morgen! Wie geht es Ihnen?', zh: '早上好！您好吗？', audio: 'assets/audio/speaking/sp01.mp3', tip: '注意 Guten Morgen 中元音的平稳与句尾降调。' },
+    { id: 'sp02', lv: 'A1', de: 'Ich heiße Anna und komme aus China.', zh: '我叫安娜，来自中国。', audio: 'assets/audio/speaking/sp02.mp3', tip: 'heißen 中 ei 读 [aɪ̯]，ch 读 [ç]。' },
+    { id: 'sp03', lv: 'A1', de: 'Der Tisch ist neu, die Lampe ist alt und das Fenster ist groß.', zh: '桌子是新的，台灯是旧的，窗户很大。', audio: 'assets/audio/speaking/sp03.mp3', tip: '注意 der/die/das 的清晰区分。' },
+    { id: 'sp04', lv: 'A1', de: 'Am Montag stehe ich immer um sieben Uhr auf.', zh: '周一我总是七点起床。', audio: 'assets/audio/speaking/sp04.mp3', tip: '可分动词前缀 auf 在句尾重读。' },
+    { id: 'sp05', lv: 'A2', de: 'Gestern habe ich einen Film gesehen.', zh: '昨天我看了一部电影。', audio: 'assets/audio/speaking/sp05.mp3', tip: 'gesehen 第二音节重读，长音 e 要到位。' },
+    { id: 'sp06', lv: 'A2', de: 'Kannst du mir bitte helfen?', zh: '你能帮我一下吗？', audio: 'assets/audio/speaking/sp06.mp3', tip: 'helfen 中 h 送气，词尾 -en 轻读。' },
+    { id: 'sp07', lv: 'B1', de: 'Ich lerne Deutsch, weil ich in Deutschland studieren möchte.', zh: '我学德语，因为我想去德国读书。', audio: 'assets/audio/speaking/sp07.mp3', tip: 'weil 从句尾位动词 möchte 降调收尾。' },
+    { id: 'sp08', lv: 'B1', de: 'In Deutschland wird viel Bier getrunken.', zh: '在德国人们喝很多啤酒。', audio: 'assets/audio/speaking/sp08.mp3', tip: 'getrunken 中 tr 送气、词尾 -en 轻读。' },
+    { id: 'sp09', lv: 'B2', de: 'Die ständig steigenden Lebenshaltungskosten belasten viele Familien.', zh: '持续攀升的生活成本让许多家庭不堪重负。', audio: 'assets/audio/speaking/sp09.mp3', tip: '长名词短语要划分意群，steigenden 的 st 读 [ʃt]。' },
+    { id: 'sp10', lv: 'B2', de: 'Das Problem lässt sich leicht lösen.', zh: '这个问题很容易解决。', audio: 'assets/audio/speaking/sp10.mp3', tip: 'lösen 中 ö 先发 e 再圆唇。' },
+    { id: 'sp11', lv: 'C1', de: 'Streng genommen erfüllt der Entwurf nicht alle Anforderungen der Ausschreibung.', zh: '严格来说，这份方案并未满足招标的所有要求。', audio: 'assets/audio/speaking/sp11.mp3', tip: '注意 erfüllt 中 ü 的圆唇与词尾 t 清音。' },
+    { id: 'sp12', lv: 'C1', de: 'Je intensiver man eine Sprache nutzt, desto schneller vergisst man sie nicht.', zh: '一门语言用得越频繁，就越不容易忘记。', audio: 'assets/audio/speaking/sp12.mp3', tip: 'desto 后比较级需重读，注意语速与停顿。' }
   ];
 
   window.Views.speaking = function (root) {
@@ -104,8 +104,9 @@
         draw();
       }));
       root.querySelector('#spPlay')?.addEventListener('click', e => {
-        window.AudioEngine.playLocal(item.audio, e.currentTarget).then(ok => {
-          if (!ok && !e.currentTarget.classList.contains('is-playing')) window.AudioEngine.speakFallback(item.de, e.currentTarget);
+        const btn = e.currentTarget;
+        window.AudioEngine.playLocal(item.audio, btn).then(ok => {
+          if (!ok && !btn.classList.contains('is-playing')) window.AudioEngine.speakFallback(item.de, btn);
         });
       });
       root.querySelectorAll('.sp-rate').forEach(b => b.addEventListener('click', () => {
@@ -275,7 +276,7 @@
         </div>
       `;
 
-      root.querySelector('#toggleSpeak')?.addEventListener('click', () => { speaking = true; draw(); });
+      root.querySelector('#toggleSpeak')?.addEventListener('click', () => { window.AudioEngine.stopCurrent(); speaking = true; draw(); });
       root.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', () => { idx = parseInt(b.dataset.sample, 10); report = null; draw(); }));
       const ta = root.querySelector('#wrText');
       ta?.addEventListener('input', () => { text = ta.value; localStorage.setItem('sk_writing_draft', text); });
@@ -341,11 +342,12 @@
           </article>
         </div>
       `;
-      root.querySelector('#toggleWrite')?.addEventListener('click', () => { speaking = false; draw(); });
-      root.querySelectorAll('[data-sid]').forEach(b => b.addEventListener('click', () => { stopRec(true); activeSp = b.dataset.sid; draw(); }));
+      root.querySelector('#toggleWrite')?.addEventListener('click', () => { window.AudioEngine.stopCurrent(); speaking = false; draw(); });
+      root.querySelectorAll('[data-sid]').forEach(b => b.addEventListener('click', () => { window.AudioEngine.stopCurrent(); stopRec(true); activeSp = b.dataset.sid; draw(); }));
       root.querySelector('#spPlay')?.addEventListener('click', e => {
-        window.AudioEngine.playLocal(item.audio, e.currentTarget).then(ok => {
-          if (!ok && !e.currentTarget.classList.contains('is-playing')) window.AudioEngine.speakFallback(item.de, e.currentTarget);
+        const btn = e.currentTarget;
+        window.AudioEngine.playLocal(item.audio, btn).then(ok => {
+          if (!ok && !btn.classList.contains('is-playing')) window.AudioEngine.speakFallback(item.de, btn);
         });
       });
       root.querySelectorAll('.sp-rate').forEach(b => b.addEventListener('click', () => {

@@ -514,11 +514,37 @@
   border-left: 3px solid var(--accent);
   border-radius: 0 6px 6px 0;
   margin: 12px 0;
+  text-align: justify;
+  text-justify: inter-word;
+  overflow-wrap: break-word;
 }
-.de-text p { margin: 0 0 11px; }
+.de-text p {
+  margin: 0 0 11px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
 .de-text p:last-child { margin: 0; }
 .gloss { border-bottom: 1.5px dotted var(--accent); cursor: help; }
 .gloss:hover { background: var(--accent-soft); }
+
+/* ---------- Reading audio sync (karaoke-style followed highlight) ---------- */
+.de-text .rt-w {
+  border-radius: 4px;
+  padding: 0.04em 0.14em;
+  margin: -0.04em -0.14em;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.de-text.has-sync p { cursor: pointer; }
+.de-text .rt-w.is-speaking,
+.de-text .rt-w.is-speaking:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--accent), 0 3px 10px color-mix(in srgb, var(--accent) 30%, transparent);
+  border-bottom-color: transparent;
+}
+.de-text p.is-speaking-p { color: var(--text); }
 .zh-block {
   font-size: 0.9rem;
   line-height: 1.78;
@@ -528,7 +554,7 @@
   color: var(--text-2);
   margin-bottom: 12px;
 }
-.zh-block p { margin: 0 0 7px; }
+.zh-block p { margin: 0 0 7px; text-align: justify; text-justify: inter-word; }
 .zh-block p:last-child { margin: 0; }
 
 .transcript {

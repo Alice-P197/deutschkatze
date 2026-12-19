@@ -711,6 +711,7 @@
     let showZh = false;
 
     function draw() {
+      if (window.AudioEngine) window.AudioEngine.stopCurrent();
       const list = all.filter(r => filterLv === 'ALL' || U.matchTier(r.level, filterLv === '1' ? 'L1' : filterLv === '2' ? 'L2' : filterLv === '3' ? 'L3' : 'L4'));
       if (!list.find(r => r.id === activeId)) activeId = list[0]?.id;
       const a = all.find(r => r.id === activeId) || all[0];
@@ -721,14 +722,41 @@
       const hasGlossary = (a.glossary || []).length > 0;
       const hasQuestions = (a.questions || []).length > 0;
 
-      const highlight = (txt) => {
-        let s = esc(txt);
+      const timing = (window.DATA_READING_TIMING || {})[a.id] || null;
+      const TOKEN_RE = /[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu;
+
+      // Render paragraphs as word-level spans so audio playback can mark the exact word being read.
+      let wordBase = 0;
+      const renderPara = (txt, pIdx) => {
+        const ranges = [];
         (a.glossary || []).forEach(g => {
-          const term = g.de.replace(/^(der|die|das)\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const term = (g.de || '').replace(/^(der|die|das)\s+/i, '').trim();
           if (!term) return;
-          s = s.replace(new RegExp(term, 'gi'), `<span class="gloss" title="${esc(g.de)}：${esc(g.zh)}">$&</span>`);
+          const pat = term.split(/\s+/).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+          let re;
+          try { re = new RegExp(pat, 'gi'); } catch (e) { return; }
+          let m, guard = 0;
+          while ((m = re.exec(txt)) && guard++ < 300) {
+            if (!m[0].length) { re.lastIndex++; continue; }
+            ranges.push({ s: m.index, e: m.index + m[0].length, g });
+          }
         });
-        return s;
+        let out = '', last = 0, wi = wordBase;
+        TOKEN_RE.lastIndex = 0;
+        let m;
+        while ((m = TOKEN_RE.exec(txt))) {
+          if (m.index > last) out += esc(txt.slice(last, m.index));
+          const s = m.index, e = s + m[0].length;
+          const hit = ranges.find(r => s < r.e && e > r.s);
+          const cls = 'rt-w' + (hit ? ' gloss' : '');
+          const tip = hit ? ` title="${esc(hit.g.de + '：' + hit.g.zh + (hit.g.en ? ' · ' + hit.g.en : ''))}"` : '';
+          out += `<span class="${cls}" data-w="${wi++}"${tip}>${esc(m[0])}</span>`;
+          last = e;
+        }
+        if (last < txt.length) out += esc(txt.slice(last));
+        const start = wordBase;
+        wordBase = wi;
+        return `<p data-p="${pIdx}" lang="de"${wi > start ? ` data-ws="${start}" data-we="${wi - 1}"` : ''}>${out}</p>`;
       };
 
       root.innerHTML = `
@@ -765,13 +793,13 @@
 
             ${hasAudio ? `<div class="audio-bar">
               <button type="button" class="audio-play" id="rPlay" title="播放全文" aria-label="播放全文">${icon('play', 15)}</button>
-              <div class="audio-info"><div class="audio-title">全文朗读</div><div class="audio-sub">${esc(a.source)}</div></div>
+              <div class="audio-info"><div class="audio-title">全文朗读</div><div class="audio-sub">${esc(a.source)}${timing ? ' · 点击正文单词可从该处朗读' : ''}</div></div>
               <div class="seg">
                 ${[0.75, 1, 1.25].map(r => `<button type="button" class="seg-btn r-rate ${window.AudioEngine.getRate() === r ? 'active' : ''}" data-rate="${r}">${r}x</button>`).join('')}
               </div>
             </div>` : ''}
 
-            <div class="de-text">${a.paragraphs.map(p => `<p>${highlight(p)}</p>`).join('')}</div>
+            <div class="de-text${timing ? ' has-sync' : ''}" lang="de">${a.paragraphs.map((p, pi) => renderPara(p, pi)).join('')}</div>
             ${(showZh && hasZh) ? `<div class="zh-block">${a.zhParagraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
 
             ${hasGlossary ? `<div class="chips" style="margin:10px 0 14px">
@@ -792,10 +820,110 @@
       root.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { filterLv = b.dataset.lv; draw(); }));
       root.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', () => { activeId = b.dataset.rid; showZh = false; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
       root.querySelector('#rZh')?.addEventListener('click', () => { showZh = !showZh; draw(); });
-      root.querySelector('#rPlay')?.addEventListener('click', e => {
-        window.AudioEngine.playLocal(a.audio, e.currentTarget).then(ok => {
-          if (!ok && !e.currentTarget.classList.contains('is-playing')) window.AudioEngine.speakFallback(a.paragraphs.join(' '), e.currentTarget);
+
+      const playBtn = root.querySelector('#rPlay');
+      const deBox = root.querySelector('.de-text');
+      const wordEls = deBox ? [...deBox.querySelectorAll('.rt-w')] : [];
+      const normWord = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').replace(/ß/g, 'ss');
+      const tToEl = [];
+      const elToT = new Array(wordEls.length).fill(-1);
+      if (timing && wordEls.length) {
+        const tNorm = timing.map(w => normWord(w[2] || ''));
+        const tokNorm = wordEls.map(el => normWord(el.textContent || ''));
+        let ti = 0, ei = 0;
+        while (ti < tNorm.length && ei < tokNorm.length) {
+          const b = tNorm[ti];
+          if (!b) { tToEl[ti] = -1; ti++; continue; }
+          if (tokNorm[ei] === b) { tToEl[ti] = ei; ti++; ei++; continue; }
+          let found = -1;
+          for (let k = ei + 1; k < Math.min(tokNorm.length, ei + 5); k++) {
+            if (tokNorm[k] === b) { found = k; break; }
+          }
+          if (found > ei) { tToEl[ti] = found; ei = found + 1; ti++; continue; }
+          // TTS may merge consecutive short words into one boundary ("Frau Bauer" -> "Fraubauer"); match 1-4 tokens.
+          let acc = tokNorm[ei] || '', mergedEnd = -1;
+          for (let k = ei + 1; k < Math.min(tokNorm.length, ei + 4); k++) {
+            acc += tokNorm[k];
+            if (acc === b) { mergedEnd = k; break; }
+            if (acc.length >= b.length) break;
+          }
+          if (mergedEnd > ei) { tToEl[ti] = ei; ei = mergedEnd + 1; ti++; continue; }
+          tToEl[ti] = -1;
+          ti++;
+        }
+        while (ti < tNorm.length) { tToEl[ti] = -1; ti++; }
+        tToEl.forEach((elIdx, tIdx) => { if (elIdx >= 0 && elToT[elIdx] < 0) elToT[elIdx] = tIdx; });
+      }
+
+      let session = 0;
+      let curTi = -2, curEl = null, curPara = null;
+      const clearSpeak = () => {
+        if (curEl) curEl.classList.remove('is-speaking');
+        if (curPara) curPara.classList.remove('is-speaking-p');
+        curEl = null; curPara = null; curTi = -2;
+      };
+      const setWord = (ti) => {
+        if (ti === curTi) return;
+        curTi = ti;
+        if (curEl) curEl.classList.remove('is-speaking');
+        const ei = (ti >= 0 && ti < tToEl.length) ? tToEl[ti] : -1;
+        curEl = ei >= 0 ? wordEls[ei] : null;
+        if (curEl) {
+          curEl.classList.add('is-speaking');
+          const p = curEl.closest('p');
+          if (p && p !== curPara) {
+            if (curPara) curPara.classList.remove('is-speaking-p');
+            curPara = p;
+            curPara.classList.add('is-speaking-p');
+          }
+          const r = curEl.getBoundingClientRect();
+          if (r.top < 96 || r.bottom > window.innerHeight - 96) {
+            curEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+        } else if (curPara) {
+          curPara.classList.remove('is-speaking-p');
+          curPara = null;
+        }
+      };
+      const onTime = (sec) => {
+        if (!timing || !timing.length) return;
+        const ms = sec * 1000;
+        let lo = 0, hi = timing.length - 1, idx = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (timing[mid][0] <= ms) { idx = mid; lo = mid + 1; } else { hi = mid - 1; }
+        }
+        setWord(idx);
+      };
+
+      const startReadingAudio = (startAt) => {
+        if (!playBtn) return;
+        const wasPlaying = playBtn.classList.contains('is-playing');
+        if (startAt != null) window.AudioEngine.stopCurrent();
+        clearSpeak();
+        const my = ++session;
+        const opts = {
+          onTime: (t) => { if (my === session) onTime(t); },
+          onStop: () => { if (my === session) clearSpeak(); }
+        };
+        if (startAt != null && startAt > 0) { opts.startAt = startAt; opts.restart = true; }
+        window.AudioEngine.playLocal(a.audio, playBtn, opts).then(ok => {
+          if (my !== session) return;
+          clearSpeak();
+          if (!ok && startAt == null && !wasPlaying && !playBtn.classList.contains('is-playing')) {
+            window.AudioEngine.speakFallback(a.paragraphs.join(' '), playBtn);
+          }
         });
+      };
+      playBtn?.addEventListener('click', () => startReadingAudio(null));
+      deBox?.addEventListener('click', ev => {
+        if (!timing) return;
+        const w = ev.target.closest('.rt-w');
+        if (!w) return;
+        const ei = parseInt(w.dataset.w, 10);
+        const ti = elToT[ei];
+        if (ti == null || ti < 0) return;
+        startReadingAudio(timing[ti][0] / 1000);
       });
       root.querySelectorAll('.r-rate').forEach(b => b.addEventListener('click', () => {
         window.AudioEngine.setRate(parseFloat(b.dataset.rate));
