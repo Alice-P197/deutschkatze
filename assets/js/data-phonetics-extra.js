@@ -29,10 +29,10 @@
     { ch: 'X x', name: 'ix', ipa: '[ɪks]', audio: 'assets/audio/phonetics/coerll/pho_01_25_x.mp3', hint: '读 [ks]' },
     { ch: 'Y y', name: 'ypsilon', ipa: '[ˈʏpsilɔn]', audio: 'assets/audio/phonetics/coerll/pho_01_26_y.mp3', hint: '读 [yː] 或 [ʏ]' },
     { ch: 'Z z', name: 'zett', ipa: '[tsɛt]', audio: 'assets/audio/phonetics/coerll/pho_01_27_z.mp3', hint: '永远读 [ts]' },
-    { ch: 'Ä ä', name: 'ä', ipa: '[ɛː]', audio: 'assets/audio/phonetics/coerll/pho_02_01_awoeue.mp3', hint: '变元音，开口较长 e' },
-    { ch: 'Ö ö', name: 'ö', ipa: '[øː]', audio: 'assets/audio/phonetics/coerll/pho_02_01_awoeue.mp3', hint: '圆唇前元音，先发 e 再圆唇' },
-    { ch: 'Ü ü', name: 'ü', ipa: '[yː]', audio: 'assets/audio/phonetics/coerll/pho_02_01_awoeue.mp3', hint: '圆唇前元音，先发 i 再圆唇' },
-    { ch: 'ß', name: 'Eszett', ipa: '[ɛsˈtsɛt]', audio: 'assets/audio/phonetics/coerll/pho_03_01_strassenbahn.mp3', hint: '清音 [s]，永不位于词首' }
+    { ch: 'Ä ä', name: 'ä', ipa: '[ɛː]', audio: 'assets/audio/phonetics/alpha_ae.mp3', hint: '变元音，开口较长 e' },
+    { ch: 'Ö ö', name: 'ö', ipa: '[øː]', audio: 'assets/audio/phonetics/alpha_oe.mp3', hint: '圆唇前元音，先发 e 再圆唇' },
+    { ch: 'Ü ü', name: 'ü', ipa: '[yː]', audio: 'assets/audio/phonetics/alpha_ue.mp3', hint: '圆唇前元音，先发 i 再圆唇' },
+    { ch: 'ß', name: 'Eszett', ipa: '[ɛsˈtsɛt]', audio: 'assets/audio/phonetics/alpha_ss.mp3', hint: '清音 [s]，永不位于词首' }
   ];
 
   const EXTRA_PHONETICS = [

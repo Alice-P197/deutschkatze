@@ -46,7 +46,7 @@
         { de: 'der Apfel', zh: '苹果（pf）', audio: 'assets/audio/phonetics/p34_4.mp3' }
       ],
       minimalPairs: [
-        { a: 'die Zeit [tsaɪ̯t] 时间', b: 'das Seit (seit) [zaɪ̯t] 自从', tip: 'z [ts] vs s [z]' },
+        { a: 'die Zeit [tsaɪ̯t] 时间', b: 'seit [zaɪ̯t] 自从', tip: 'z 读 [ts]，词首 s 浊化读 [z]' },
         { a: 'der Pfad [pfaːt] 小径', b: 'der Faden [ˈfaːdn̩] 线', tip: 'pf vs f' }
       ],
       coerllAudio: 'assets/audio/phonetics/coerll/pho_03_03_das-z.mp3'
@@ -63,7 +63,7 @@
       ],
       minimalPairs: [
         { a: 'die Straße [ˈʃtʁaːsə] 街', b: 'die Trasse [ˈtʁasə] 路线', tip: '词首 st 读 [ʃt]' },
-        { a: 'die Kasse [ˈkasə] 收银台', b: 'die Kasse?', tip: 'ss 前短元音' }
+        { a: 'das Schloss [ʃlɔs] 城堡', b: 'die Rose [ˈʁoːzə] 玫瑰', tip: '词尾 ss 读清音 [s]，元音间 s 浊化读 [z]' }
       ],
       coerllAudio: 'assets/audio/phonetics/coerll/pho_03_02_das-s.mp3'
     },
@@ -127,7 +127,7 @@
       ],
       minimalPairs: [
         { a: 'sechs [zɛks] 六', b: 'Sex [sɛks] 性', tip: 'chs 与 x 同音' },
-        { a: 'das Knie [kniː] 膝', b: 'die Knie?', tip: '词首 kn 两个辅音都发' }
+        { a: 'das Knie [kniː] 膝盖', b: 'der Knopf [knɔpf] 纽扣', tip: '词首 kn 两个辅音都要读出 [kn]' }
       ],
       coerllAudio: 'assets/audio/phonetics/coerll/pho_03_08_das-kn.mp3'
     },
