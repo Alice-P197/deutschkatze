@@ -33,6 +33,10 @@ python serve.py
 | **专业教材库 Lehrwerke** | 33 项开放授权资料，站内预览/下载：Deutsch im Blick 全 10 章 PDF、UW-Madison 阅读教程、Goethe A2 官方词表 PDF、deutschunddeutlich.de 语法讲义、格林童话全本 TXT、COERLL 原版语音/词汇包、Tatoeba 与 Aspekte C1 数据等 |
 | **真实语料 Korpus** | 24,000 组 Tatoeba 德中/德英真实双语句对（各 12,000 句，覆盖 A1–C1 五级）检索、朗读并一键送入句子打字 |
 
+## 开发与素材构建（`scripts/`）
+
+`scripts/` 里是开发期用的构建、抓取与测试脚本，网页运行时不加载：`scripts/build/` 为当前一代内容构建管线（Tatoeba 语料、阅读逐词时间轴、词汇扩充与音频），`scripts/tests/` 为 Playwright 端到端回归测试，`scripts/archive/` 为早期脚本留档；详见 [`scripts/README.md`](scripts/README.md)。中间数据放在 `scripts/_work/`（已 gitignore）。
+
 ## 本地开放教材与资料（`assets/materials/`）
 
 1. **Deutsch im Blick (2nd Ed.)** — COERLL · UT Austin · **CC BY 4.0**：10 章完整 PDF + 语音/词汇原版音频包（65+91 MP3）+ Grimm Grammar 98 专题离线索引

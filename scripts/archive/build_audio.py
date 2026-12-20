@@ -8,7 +8,7 @@ import os
 import sys
 import edge_tts
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MANIFEST = os.path.join(ROOT, 'scripts', 'audio_manifest.json')
 
 
